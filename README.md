@@ -42,6 +42,11 @@ streamlit run app.py
 ```
 Trained weights are in `models/` and sample test images in `samples/`, so the app runs straight away.
 
+## Deploy a public link (Streamlit Community Cloud, free)
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. **Create app → Deploy a public app from GitHub**, pick this repo, branch `main`, main file `app.py`.
+3. Under *Advanced settings* choose Python 3.12, then **Deploy**. The first build takes a few minutes.
+
 ## Retrain
 
 1. Put the raw datasets in `../data/` with the folder layout listed in `config.py` (or edit the paths there).
