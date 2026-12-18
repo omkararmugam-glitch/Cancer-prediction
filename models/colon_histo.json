@@ -1,0 +1,87 @@
+{
+ "arch": "efficientnet_b0",
+ "classes": [
+  "Adenocarcinoma",
+  "Benign tissue"
+ ],
+ "positive": [
+  "Adenocarcinoma"
+ ],
+ "n_train": 1584,
+ "n_val": 198,
+ "n_test": 199,
+ "test_accuracy": 1.0,
+ "test_macro_f1": 1.0,
+ "test_cancer_auc": 1.0,
+ "test_cancer_sensitivity": 1.0,
+ "test_cancer_specificity": 1.0,
+ "confusion_matrix": [
+  [
+   99,
+   0
+  ],
+  [
+   0,
+   100
+  ]
+ ],
+ "report": {
+  "Adenocarcinoma": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 99.0
+  },
+  "Benign tissue": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 100.0
+  },
+  "accuracy": 1.0,
+  "macro avg": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 199.0
+  },
+  "weighted avg": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 199.0
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.30128178391793764,
+   "val_acc": 0.9949494949494949,
+   "val_f1": 0.9949493661199398
+  },
+  {
+   "epoch": 2,
+   "loss": 0.15412535330261848,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  },
+  {
+   "epoch": 3,
+   "loss": 0.1341171549125151,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  },
+  {
+   "epoch": 4,
+   "loss": 0.12774470463545637,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  },
+  {
+   "epoch": 5,
+   "loss": 0.12236660146954084,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  }
+ ]
+}

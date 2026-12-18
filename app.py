@@ -1,0 +1,224 @@
+"""OncoVision: multi-organ cancer detection from medical images (research demo).
+
+Run:  streamlit run app.py
+"""
+import io, json
+import altair as alt
+import numpy as np
+import pandas as pd
+import streamlit as st
+import torch
+from PIL import Image
+
+from common import build_model, eval_tf
+from config import MODELS, MODULES, ROOT
+from gradcam import gradcam, overlay
+
+st.set_page_config(page_title="OncoVision · Cancer detection", page_icon="🩺", layout="wide")
+torch.set_num_threads(4)
+
+BLUE, GRAY, RED = "#257de0", "#b8b8b8", "#ec4647"
+
+
+# ---------------------------------------------------------------- loading
+@st.cache_resource(show_spinner="Loading model…")
+def load(key):
+    meta = json.loads((MODELS / f"{key}.json").read_text())
+    model = build_model(len(meta["classes"]))
+    model.load_state_dict(torch.load(MODELS / f"{key}.pt", map_location="cpu"))
+    return model.eval(), meta
+
+
+def available():
+    return [k for k in MODULES if (MODELS / f"{k}.pt").exists() and (MODELS / f"{k}.json").exists()]
+
+
+@torch.no_grad()
+def predict(model, img, tta):
+    x = eval_tf(img).unsqueeze(0)
+    p = model(x).softmax(1)
+    if tta:  # average with a horizontally flipped copy
+        p = (p + model(torch.flip(x, dims=[3])).softmax(1)) / 2
+    return p[0].numpy()
+
+
+# ---------------------------------------------------------------- charts
+def prob_chart(classes, probs, pred):
+    df = pd.DataFrame({"Class": classes, "Probability": probs, "Predicted": [c == pred for c in classes]})
+    base = alt.Chart(df).encode(
+        y=alt.Y("Class:N", sort="-x", title=None),
+        x=alt.X("Probability:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", grid=False), title=None),
+        tooltip=[alt.Tooltip("Class:N"), alt.Tooltip("Probability:Q", format=".1%")],
+    )
+    bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
+        color=alt.condition("datum.Predicted", alt.value(BLUE), alt.value(GRAY)))
+    text = base.mark_text(align="left", dx=4).encode(text=alt.Text("Probability:Q", format=".1%"))
+    return (bars + text).properties(height=34 * len(classes))
+
+
+def confusion_chart(classes, cm):
+    rows = [{"Actual": a, "Predicted": p, "Count": cm[i][j], "Row %": cm[i][j] / max(1, sum(cm[i]))}
+            for i, a in enumerate(classes) for j, p in enumerate(classes)]
+    df = pd.DataFrame(rows)
+    base = alt.Chart(df).encode(
+        x=alt.X("Predicted:N", sort=classes, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("Actual:N", sort=classes),
+        tooltip=["Actual", "Predicted", "Count", alt.Tooltip("Row %:Q", format=".0%")],
+    )
+    heat = base.mark_rect(stroke="white", strokeWidth=2).encode(
+        color=alt.Color("Row %:Q", scale=alt.Scale(scheme="blues", domain=[0, 1]), legend=None))
+    text = base.mark_text(fontSize=14).encode(
+        text="Count:Q", color=alt.condition("datum['Row %'] > 0.5", alt.value("white"), alt.value("#191919")))
+    return (heat + text).properties(height=70 * len(classes))
+
+
+def history_chart(hist):
+    df = pd.DataFrame(hist).melt("epoch", ["val_acc", "val_f1"], "Metric", "Score")
+    df["Metric"] = df["Metric"].map({"val_acc": "Validation accuracy", "val_f1": "Validation macro-F1"})
+    return alt.Chart(df).mark_line(point=alt.OverlayMarkDef(size=60), strokeWidth=2).encode(
+        x=alt.X("epoch:Q", title="Epoch", axis=alt.Axis(tickMinStep=1, grid=False)),
+        y=alt.Y("Score:Q", scale=alt.Scale(zero=False), axis=alt.Axis(format="%")),
+        color=alt.Color("Metric:N", scale=alt.Scale(range=[BLUE, "#f47230"]), legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["Metric", "epoch", alt.Tooltip("Score:Q", format=".1%")],
+    ).properties(height=260)
+
+
+# ---------------------------------------------------------------- sidebar
+ready = available()
+st.sidebar.title("🩺 OncoVision")
+st.sidebar.caption("Deep-learning cancer screening from medical images")
+if not ready:
+    st.error("No trained models found in `models/`. Run `python train.py <module>` first.")
+    st.stop()
+key = st.sidebar.radio("Detection module", ready, format_func=lambda k: f"{MODULES[k]['icon']}  {MODULES[k]['title']}")
+mod = MODULES[key]
+model, meta = load(key)
+classes, positive = meta["classes"], meta["positive"]
+
+st.sidebar.divider()
+show_cam = st.sidebar.toggle("Grad-CAM heatmap", value=True, help="Highlights the regions that most influenced the prediction.")
+tta = st.sidebar.toggle("Test-time augmentation", value=True, help="Averages predictions over the image and its mirror.")
+thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, 0.50, 0.05,
+                           help="Flag the image when the summed probability of the cancer classes reaches this value. "
+                                "Lower = more sensitive, more false alarms.")
+st.sidebar.divider()
+st.sidebar.warning("**Research demo, not a medical device.** Results must not be used for diagnosis. "
+                   "Always consult a qualified clinician.", icon="⚠️")
+
+# ---------------------------------------------------------------- main
+st.title(f"{mod['icon']} {mod['title']}")
+st.caption(mod["about"])
+tab_an, tab_perf, tab_about = st.tabs(["🔍 Analyze", "📊 Model performance", "ℹ️ About"])
+
+def read_upload(f):
+    """Open an uploaded image; DICOM (.dcm) is supported when pydicom is installed."""
+    data = f.getvalue()
+    if f.name.lower().endswith(".dcm"):
+        import pydicom
+        arr = pydicom.dcmread(io.BytesIO(data)).pixel_array.astype(np.float32)
+        arr = (arr - arr.min()) / max(1e-6, float(arr.max() - arr.min())) * 255
+        return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
+    return Image.open(io.BytesIO(data)).convert("RGB")
+
+
+with tab_an:
+    st.subheader("📤 Upload an image")
+    source = st.radio("Image source", ["Upload files", "Camera", "Sample image"], horizontal=True,
+                      key=f"src_{key}", label_visibility="collapsed")
+    images = []
+    if source == "Upload files":
+        files = st.file_uploader(
+            f"Drag and drop one or more {mod['modality'].lower()} images (JPG, PNG, BMP, TIFF or DICOM)",
+            type=["jpg", "jpeg", "png", "bmp", "tif", "tiff", "webp", "dcm"],
+            accept_multiple_files=True, key=f"up_{key}")
+        for f in files or []:
+            try:
+                images.append((f.name, read_upload(f)))
+            except Exception as e:  # unreadable or corrupt file
+                st.error(f"Could not read **{f.name}**: {e}")
+    elif source == "Camera":
+        shot = st.camera_input("Take a photo", key=f"cam_{key}")
+        if shot:
+            images.append(("camera photo", Image.open(shot).convert("RGB")))
+    else:
+        samples = sorted((ROOT / "samples" / key).glob("*"))
+        pick = st.selectbox("Held-out test image (never seen in training)", [p.name for p in samples], key=f"s_{key}")
+        images.append((f"sample: {pick}", Image.open(ROOT / "samples" / key / pick).convert("RGB")))
+    if not images:
+        st.info(f"Upload a {mod['modality'].lower()} to get a prediction. The model expects the same kind of image it was trained on.")
+
+    summary = []
+    for name, img in images:
+        probs = predict(model, img, tta)
+        i = int(probs.argmax()); pred = classes[i]
+        risk = float(sum(probs[classes.index(c)] for c in positive))
+        flagged = risk >= thresh
+        summary.append({"Image": name, "Prediction": pred, "Confidence": probs[i], "Cancer probability": risk,
+                        "Flag": "⚠️ Suspicious" if flagged else "✅ Not flagged"})
+
+        st.divider()
+        st.markdown(f"#### {name}")
+        a, b, c = st.columns([1, 1, 1.2])
+        a.image(img, caption="Input", width="stretch")
+        if show_cam:
+            x = eval_tf(img).unsqueeze(0).requires_grad_(False)
+            cam = gradcam(model, x, i)
+            b.image(overlay(np.array(img), cam), caption=f"Grad-CAM for “{pred}”", width="stretch")
+        with c:
+            if flagged:
+                st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
+            else:
+                st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
+            st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence", delta_color="off")
+            if probs[i] < 0.6:
+                st.warning("Low confidence. The image may be ambiguous or not the expected modality.", icon="🤔")
+            st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
+
+    if len(summary) > 1:
+        st.divider(); st.subheader("Batch summary")
+        df = pd.DataFrame(summary)
+        st.dataframe(df, hide_index=True, width="stretch", column_config={
+            "Confidence": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
+            "Cancer probability": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1)})
+        st.download_button("Download CSV", df.to_csv(index=False), f"{key}_predictions.csv", "text/csv")
+
+with tab_perf:
+    st.caption(f"EfficientNet-B0 fine-tuned from ImageNet. Trained on {meta['n_train']} images, "
+               f"model selected on {meta['n_val']}, scored once on {meta['n_test']} held-out test images.")
+    m = st.columns(5)
+    m[0].metric("Test accuracy", f"{meta['test_accuracy']:.1%}")
+    m[1].metric("Macro F1", f"{meta['test_macro_f1']:.1%}")
+    m[2].metric("Cancer AUC", f"{meta['test_cancer_auc']:.3f}")
+    m[3].metric("Sensitivity", f"{meta['test_cancer_sensitivity']:.1%}", help="Share of cancer images flagged (at 0.5).")
+    m[4].metric("Specificity", f"{meta['test_cancer_specificity']:.1%}", help="Share of non-cancer images not flagged (at 0.5).")
+    l, r = st.columns(2)
+    with l:
+        st.markdown("**Confusion matrix (test set)**")
+        st.altair_chart(confusion_chart(classes, meta["confusion_matrix"]), width="stretch")
+    with r:
+        st.markdown("**Training curve**")
+        st.altair_chart(history_chart(meta["history"]), width="stretch")
+    rep = pd.DataFrame(meta["report"]).T.loc[classes, ["precision", "recall", "f1-score", "support"]]
+    st.markdown("**Per-class report**")
+    st.dataframe(rep.style.format({"precision": "{:.1%}", "recall": "{:.1%}", "f1-score": "{:.1%}", "support": "{:.0f}"}),
+                 width="stretch")
+
+with tab_about:
+    st.markdown(f"""
+**Classes:** {', '.join(classes)}  ·  **Counted as cancer:** {', '.join(positive)}
+
+**Data source:** {mod['source']}
+
+**How it works**
+1. The image is resized to 224×224 and normalised with ImageNet statistics.
+2. An EfficientNet-B0 CNN (transfer learning from ImageNet) outputs a probability per class.
+3. The probabilities of the cancer classes are summed into a *cancer probability* and compared with the alert threshold.
+4. Grad-CAM back-propagates the predicted class score to the last convolutional layer to show where the network looked.
+
+**Limitations**
+- Public datasets are small and come from a few hospitals; accuracy on other scanners or populations will be lower.
+- Each model only understands its own modality. A photo uploaded to the MRI module will still get an answer, so check the input.
+- Grad-CAM shows the skin model sometimes relies on dermoscopy rulers and the lung model on areas outside the body, both dataset shortcuts.
+- LC25000 histopathology images are augmented copies of fewer originals, and the oral 'normal' photos differ in style from the clinical ones, so those scores are inflated.
+- CT slices from the same patient (lung, kidney) can appear in both training and test sets, so the lung scores are likely optimistic.
+""")

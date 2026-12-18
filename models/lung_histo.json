@@ -1,0 +1,108 @@
+{
+ "arch": "efficientnet_b0",
+ "classes": [
+  "Adenocarcinoma",
+  "Benign tissue",
+  "Squamous cell carcinoma"
+ ],
+ "positive": [
+  "Adenocarcinoma",
+  "Squamous cell carcinoma"
+ ],
+ "n_train": 2369,
+ "n_val": 296,
+ "n_test": 298,
+ "test_accuracy": 0.9966442953020134,
+ "test_macro_f1": 0.9966329107466265,
+ "test_cancer_auc": 1.0,
+ "test_cancer_sensitivity": 1.0,
+ "test_cancer_specificity": 1.0,
+ "confusion_matrix": [
+  [
+   98,
+   0,
+   1
+  ],
+  [
+   0,
+   100,
+   0
+  ],
+  [
+   0,
+   0,
+   99
+  ]
+ ],
+ "report": {
+  "Adenocarcinoma": {
+   "precision": 1.0,
+   "recall": 0.98989898989899,
+   "f1-score": 0.9949238578680203,
+   "support": 99.0
+  },
+  "Benign tissue": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 100.0
+  },
+  "Squamous cell carcinoma": {
+   "precision": 0.99,
+   "recall": 1.0,
+   "f1-score": 0.9949748743718593,
+   "support": 99.0
+  },
+  "accuracy": 0.9966442953020134,
+  "macro avg": {
+   "precision": 0.9966666666666667,
+   "recall": 0.9966329966329966,
+   "f1-score": 0.9966329107466265,
+   "support": 298.0
+  },
+  "weighted avg": {
+   "precision": 0.9966778523489933,
+   "recall": 0.9966442953020134,
+   "f1-score": 0.9966442097038525,
+   "support": 298.0
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.52058954357648,
+   "val_acc": 0.9493243243243243,
+   "val_f1": 0.9490637337845461
+  },
+  {
+   "epoch": 2,
+   "loss": 0.29020157804867547,
+   "val_acc": 0.9797297297297297,
+   "val_f1": 0.9796907216494845
+  },
+  {
+   "epoch": 3,
+   "loss": 0.2543807893475685,
+   "val_acc": 0.9662162162162162,
+   "val_f1": 0.9660882737726365
+  },
+  {
+   "epoch": 4,
+   "loss": 0.21766918980657626,
+   "val_acc": 0.9763513513513513,
+   "val_f1": 0.976289342239875
+  },
+  {
+   "epoch": 5,
+   "loss": 0.20958294607808994,
+   "val_acc": 0.9966216216216216,
+   "val_f1": 0.9966159052453468
+  },
+  {
+   "epoch": 6,
+   "loss": 0.1982959281447166,
+   "val_acc": 0.9932432432432432,
+   "val_f1": 0.9932316360887791
+  }
+ ]
+}

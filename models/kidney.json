@@ -1,0 +1,135 @@
+{
+ "arch": "efficientnet_b0",
+ "classes": [
+  "Cyst",
+  "Normal",
+  "Stone",
+  "Tumor"
+ ],
+ "positive": [
+  "Tumor"
+ ],
+ "n_train": 3153,
+ "n_val": 395,
+ "n_test": 396,
+ "test_accuracy": 0.9974747474747475,
+ "test_macro_f1": 0.9974999374984375,
+ "test_cancer_auc": 1.0,
+ "test_cancer_sensitivity": 0.99,
+ "test_cancer_specificity": 1.0,
+ "confusion_matrix": [
+  [
+   96,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   100,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   100,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   99
+  ]
+ ],
+ "report": {
+  "Cyst": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 96.0
+  },
+  "Normal": {
+   "precision": 0.9900990099009901,
+   "recall": 1.0,
+   "f1-score": 0.9950248756218906,
+   "support": 100.0
+  },
+  "Stone": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 100.0
+  },
+  "Tumor": {
+   "precision": 1.0,
+   "recall": 0.99,
+   "f1-score": 0.9949748743718593,
+   "support": 100.0
+  },
+  "accuracy": 0.9974747474747475,
+  "macro avg": {
+   "precision": 0.9975247524752475,
+   "recall": 0.9975,
+   "f1-score": 0.9974999374984375,
+   "support": 396.0
+  },
+  "weighted avg": {
+   "precision": 0.9974997499749976,
+   "recall": 0.9974747474747475,
+   "f1-score": 0.997474684341856,
+   "support": 396.0
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.7029978082722949,
+   "val_acc": 0.8658227848101265,
+   "val_f1": 0.8592291474423844
+  },
+  {
+   "epoch": 2,
+   "loss": 0.31313376422159794,
+   "val_acc": 0.9696202531645569,
+   "val_f1": 0.9694550678861645
+  },
+  {
+   "epoch": 3,
+   "loss": 0.26160488250026465,
+   "val_acc": 0.9822784810126582,
+   "val_f1": 0.9823153699563331
+  },
+  {
+   "epoch": 4,
+   "loss": 0.22571658947771783,
+   "val_acc": 0.9949367088607595,
+   "val_f1": 0.9949355651778777
+  },
+  {
+   "epoch": 5,
+   "loss": 0.2166815161128442,
+   "val_acc": 0.9974683544303797,
+   "val_f1": 0.9974356276794403
+  },
+  {
+   "epoch": 6,
+   "loss": 0.20734427741717204,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  },
+  {
+   "epoch": 7,
+   "loss": 0.20759744310791137,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  },
+  {
+   "epoch": 8,
+   "loss": 0.20706224453343386,
+   "val_acc": 1.0,
+   "val_f1": 1.0
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+streamlit>=1.40
+altair>=5
+scikit-learn>=1.4
+opencv-python-headless>=4.9
+pandas
+numpy
+pillow
+pydicom  # optional, for .dcm uploads
