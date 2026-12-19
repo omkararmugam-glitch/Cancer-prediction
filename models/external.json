@@ -1,0 +1,28 @@
+{
+ "brain": {
+  "dataset": "Br35H (brain MRI, tumour vs no tumour)",
+  "url": "https://github.com/Chamoth/DS3",
+  "images": 2411,
+  "removed_as_near_copies_of_ours": 589,
+  "cancer_images": 1351,
+  "non_cancer_images": 1060,
+  "cancer_auc": 0.9104,
+  "sensitivity": 0.6936,
+  "specificity": 0.9698,
+  "threshold": 0.5,
+  "internal_cancer_auc": 1.0
+ },
+ "lung": {
+  "dataset": "Chest CT-Scan images (cancer vs normal)",
+  "url": "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning",
+  "images": 1000,
+  "removed_as_near_copies_of_ours": 0,
+  "cancer_images": 785,
+  "non_cancer_images": 215,
+  "cancer_auc": 0.8124,
+  "sensitivity": 0.9669,
+  "specificity": 0.5628,
+  "threshold": 0.45,
+  "internal_cancer_auc": 1.0
+ }
+}

@@ -1,7 +1,16 @@
-"""Retrieval eval for the assistant: hit@1 / hit@3 on in-scope questions, rejection of off-topic ones.
+"""Retrieval eval for the assistant.
 
-usage: python tests/rag_eval.py
+Three question sets: 30 tuning questions (used while building the retriever), 15 held-out questions
+(written after tuning) and 30 more held-out questions written in Dec 2026 together with the metrics below,
+before the retriever was run on them. Metrics: hit@1, Recall@3, mean reciprocal rank (MRR), off-topic
+refusal rate, and citation support of the free extractive answer (share of its sentences backed by the
+cited passage, via rag.check_answer).
+
+usage: python tests/rag_eval.py               # tuning set
+       python tests/rag_eval.py --held-out    # both held-out sets
+       python tests/rag_eval.py --all --json  # everything, saved to models/rag_eval.json
 """
+import json
 import sys
 from pathlib import Path
 
@@ -51,29 +60,35 @@ OFF_TOPIC = [
 ]
 
 
-def run(search):
+def run(search, questions=None, name="tuning"):
+    questions = IN_SCOPE if questions is None else questions
     h1 = h3 = 0
-    misses = []
-    for q, m, last, want in IN_SCOPE:
-        heads = [c.heading for c, _ in search(q, m, last)]
+    rr, support, misses = [], [], []
+    for q, m, last, want in questions:
+        hits = search(q, m, last)
+        heads = [c.heading for c, _ in hits]
         good = lambda h: any(w.lower() in h.lower() for w in want.split("|"))  # noqa: E731
         ok1 = bool(heads) and good(heads[0])
         ok3 = any(good(h) for h in heads[:3])
         h1 += ok1
         h3 += ok3
+        rr.append(next((1 / (i + 1) for i, h in enumerate(heads) if good(h)), 0.0))
+        if hits:
+            support.append(rag.check_answer(rag.extractive_answer(hits), hits)["supported_share"])
         if not ok1:
             misses.append((q, heads[:2]))
     rejected = sum(not search(q, m, last) for q, m, last in OFF_TOPIC)
-    n = len(IN_SCOPE)
-    print(f"hit@1 {h1}/{n} ({h1/n:.0%})  hit@3 {h3}/{n} ({h3/n:.0%})  off-topic rejected {rejected}/{len(OFF_TOPIC)}")
+    n = len(questions)
+    res = {"set": name, "questions": n, "hit_at_1": round(h1 / n, 4), "recall_at_3": round(h3 / n, 4),
+           "mrr": round(float(sum(rr) / n), 4), "off_topic_refused": round(rejected / len(OFF_TOPIC), 4),
+           "answer_sentences_supported": round(float(sum(support) / max(1, len(support))), 4)}
+    print(f"[{name}] hit@1 {h1}/{n} ({h1/n:.0%})  recall@3 {h3}/{n} ({h3/n:.0%})  MRR {res['mrr']:.3f}  "
+          f"off-topic refused {rejected}/{len(OFF_TOPIC)}  answer support {res['answer_sentences_supported']:.0%}")
     for q, heads in misses:
         print("  miss:", q, "->", heads)
-    return h1, h3, rejected
+    return res
 
 
-if __name__ == "__main__" and "--held-out" not in sys.argv:
-    kb = rag.KnowledgeBase()
-    run(lambda q, m, last: kb.search(q, m, last))
 
 
 # Written after tuning, never used to adjust the retriever: an honest held-out check.
@@ -95,7 +110,50 @@ HELD_OUT = [
     ("my mouth won't open fully", "oral", "Pre-cancer", "Pre-cancerous|warning"),
 ]
 
-if __name__ == "__main__" and "--held-out" in sys.argv:
-    IN_SCOPE[:] = HELD_OUT
-    print("held-out set:")
-    run(lambda q, m, last: rag.KnowledgeBase().search(q, m, last))
+# Written in Dec 2026 with the metrics above, before running the retriever on them; never used for tuning.
+HELD_OUT_2 = [
+    ("can a glioma come back after surgery", "brain", "Glioma", "Glioma|next steps|living"),
+    ("what scan comes after an abnormal brain MRI result", "brain", "Meningioma", "next steps"),
+    ("does a clear MRI mean my headaches are nothing", "brain", "No tumor", "No tumor"),
+    ("which hormone problems does a pituitary adenoma cause", "brain", "Pituitary", "Pituitary"),
+    ("who treats a pituitary tumour", "brain", "Pituitary", "specialist"),
+    ("what is melanoma", "skin", "Malignant", "Malignant skin"),
+    ("are moles on the back more risky", "skin", "Benign", "ABCDE|causes|self-check"),
+    ("what happens at a skin biopsy", "skin", "Malignant", "next steps"),
+    ("does fair skin raise skin cancer risk", "skin", "Benign", "causes"),
+    ("what does a normal breast ultrasound mean", "breast", "Normal", "Normal breast"),
+    ("how do I examine my own breasts", "breast", "Normal", "self-care"),
+    ("which doctor do I see for a breast lump", "breast", "Benign", "specialist"),
+    ("why do benign breast cysts form", "breast", "Benign", "Benign breast"),
+    ("does air pollution cause lung cancer", "lung", "Malignant", "causes"),
+    ("I have chest pain and shortness of breath", "lung", "Malignant", "symptoms"),
+    ("what tests follow a malignant lung CT", "lung", "Malignant", "next steps"),
+    ("who is a pulmonologist", "lung", "Benign", "specialist"),
+    ("what does benign lung tissue mean", "lung_histo", "Benign tissue", "Benign lung"),
+    ("is lung adenocarcinoma common in non-smokers", "lung_histo", "Adenocarcinoma", "Adenocarcinoma"),
+    ("is a simple kidney cyst dangerous", "kidney", "Cyst", "cyst"),
+    ("does obesity raise kidney cancer risk", "kidney", "Tumor", "causes"),
+    ("blood in urine and flank pain", "kidney", "Tumor", "symptoms"),
+    ("what foods prevent kidney stones", "kidney", "Stone", "stone|care"),
+    ("what does a normal kidney CT show", "kidney", "Normal", "Normal kidney"),
+    ("how is colon adenocarcinoma treated", "colon_histo", "Adenocarcinoma", "next steps"),
+    ("does exercise lower colon cancer risk", "colon_histo", "Benign tissue", "prevention|causes"),
+    ("which doctor does a colonoscopy", "colon_histo", "Adenocarcinoma", "specialist"),
+    ("does HPV cause mouth cancer", "oral", "Oral cancer", "causes"),
+    ("red patch in my mouth", "oral", "Pre-cancer", "Pre-cancerous|warning"),
+    ("how often should I see a dentist", "oral", "Normal", "self-care|Normal mouth"),
+]
+
+
+if __name__ == "__main__":
+    kb = rag.KnowledgeBase()
+    search = lambda q, m, last: kb.search(q, m, last)  # noqa: E731
+    sets = []
+    if "--held-out" not in sys.argv or "--all" in sys.argv:
+        sets.append(run(search, IN_SCOPE, "tuning"))
+    if "--held-out" in sys.argv or "--all" in sys.argv:
+        sets.append(run(search, HELD_OUT, "held-out (15)"))
+        sets.append(run(search, HELD_OUT_2, "held-out 2 (30)"))
+    if "--json" in sys.argv:
+        out = Path(__file__).resolve().parent.parent / "models" / "rag_eval.json"
+        out.write_text(json.dumps({"embeddings": kb.emb is not None, "sets": sets}, indent=1))

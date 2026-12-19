@@ -1,0 +1,134 @@
+"""Leakage-free re-split: keep near-copies of the same patient, scan or tissue tile on one side of the split.
+
+For every module the image pool stays exactly the one used before (the files listed in the old random
+splits), so old and new scores compare like for like. Steps:
+
+1. Group images whose 64x64 normalised cross-correlation is >= 0.95 (tools/near_dups.py), chaining
+   neighbours, so the slices of one CT scan end up in one group. Rotated/flipped copies count for
+   the LC25000 tissue tiles, which were made by rotating and flipping 250 originals per class.
+2. Merge in published group lists where they exist:
+   - LC25000: the original-tile `group_id` from LC25000-clean (Batchkala, Li & Rittscher, MICCAI DEMI 2024).
+   - Kidney CT: the `pseudo_scan_group` from hossaincse/CT-Kidney-Group-Disjoint-Split.
+3. Split groups 80/10/10 with StratifiedGroupKFold (seed 42): no group is in two splits.
+
+The old random splits are kept in splits/random/. Writes splits/{key}_{train,val,test}.csv,
+splits/{key}_groups.csv and the leakage audit in models/leakage.json.
+
+usage: python tools/group_split.py [module ...]   (needs ../data and, for step 2, ../ext)
+"""
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from sklearn.model_selection import StratifiedGroupKFold
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
+from config import DATA, MODELS, MODULES, SPLITS  # noqa: E402
+from near_dups import groups, similarity, vector  # noqa: E402
+
+EXT = ROOT.parent / "ext"
+THRESHOLD = 0.95
+ROTATE = {"lung_histo", "colon_histo"}
+SPLIT_NAMES = ("train", "val", "test")
+
+
+def read(path):
+    return list(csv.DictReader(open(path)))
+
+
+def external_links(key, paths):
+    """(i, j) pairs that a published group list says belong together."""
+    tag = {}
+    if key in ROTATE:
+        f = EXT / "LC25000-clean/kaggle/lc25000_image_groups.csv"
+        if f.exists():
+            g = {r["filename"]: (r["label"], r["group_id"]) for r in read(f)}
+            tag = {i: g.get(Path(p).name) for i, p in enumerate(paths)}
+    elif key == "kidney":
+        f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
+        if f.exists():
+            g = {r["image_id"]: r["pseudo_scan_group"] for r in read(f)}
+            tag = {i: g.get("/".join(Path(p).parts[-2:])) for i, p in enumerate(paths)}
+    first, links = {}, []
+    for i, t in tag.items():
+        if t is None:
+            continue
+        if t in first:
+            links.append((first[t], i))
+        else:
+            first[t] = i
+    return links, ("published list" if tag else None)
+
+
+def leak_rate(V, labels_split, rotate):
+    """Share of test images with a near-copy (NCC >= THRESHOLD) in train."""
+    tr = np.array([s == "train" for s in labels_split]); te = np.array([s == "test" for s in labels_split])
+    S = similarity(V[te], V[tr], rotate)
+    return float((S.max(1) >= THRESHOLD).mean()), te, S.max(1) >= THRESHOLD
+
+
+def main(keys):
+    (SPLITS / "random").mkdir(exist_ok=True)
+    audit_path = MODELS / "leakage.json"
+    audit = json.loads(audit_path.read_text()) if audit_path.exists() else {}
+    for key in keys:
+        for s in SPLIT_NAMES:  # keep the old random split once, never overwrite it
+            if not (SPLITS / "random" / f"{key}_{s}.csv").exists():
+                shutil.copy(SPLITS / f"{key}_{s}.csv", SPLITS / "random" / f"{key}_{s}.csv")
+        old = {s: read(SPLITS / "random" / f"{key}_{s}.csv") for s in SPLIT_NAMES}
+        rows = [r for s in SPLIT_NAMES for r in old[s]]
+        old_split = [s for s in SPLIT_NAMES for _ in old[s]]
+        paths = [r["path"] for r in rows]; y = np.array([int(r["label"]) for r in rows])
+        with ThreadPoolExecutor(8) as ex:
+            V = np.stack(list(ex.map(lambda p: vector(DATA / p), paths)))
+        rot = key in ROTATE
+        links, ext_name = external_links(key, paths)
+        g = groups(V, THRESHOLD, rot, links)
+        _, g = np.unique(g, return_inverse=True)
+
+        # LC25000 copies are not all caught by NCC (crops/zoom), so also count published-group leaks
+        old_rate, old_te_mask, old_leaky = leak_rate(V, old_split, rot)
+        tr_groups = {g[i] for i, s in enumerate(old_split) if s == "train"}
+        old_group_leak = float(np.mean([g[i] in tr_groups for i, s in enumerate(old_split) if s == "test"]))
+
+        sgkf = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42)
+        folds = [te for _, te in sgkf.split(np.zeros(len(y)), y, g)]
+        new_split = np.array(["train"] * len(y), dtype=object)
+        new_split[folds[0]] = "test"; new_split[folds[1]] = "val"
+        for s in SPLIT_NAMES:
+            with open(SPLITS / f"{key}_{s}.csv", "w", newline="") as f:
+                w = csv.writer(f); w.writerow(("path", "label"))
+                w.writerows((paths[i], int(y[i])) for i in np.flatnonzero(new_split == s))
+        with open(SPLITS / f"{key}_groups.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(("path", "group"))
+            w.writerows(zip(paths, map(int, g)))
+        new_rate, _, _ = leak_rate(V, list(new_split), rot)
+        # which old-test images were 'clean' (no near-copy and no shared group in old train): used to
+        # score the old models on the part of the old test set that did not leak
+        clean_old_test = [paths[i] for k, i in enumerate(np.flatnonzero(old_te_mask))
+                          if not old_leaky[k] and g[i] not in tr_groups]
+        sizes = np.bincount(g)
+        audit[key] = {
+            "images": len(y), "groups": int(len(sizes)), "largest_group": int(sizes.max()),
+            "threshold_ncc": THRESHOLD, "rotations_checked": rot, "published_groups": ext_name,
+            "old_test_with_near_copy_in_train": round(old_rate, 4),
+            "old_test_sharing_group_with_train": round(old_group_leak, 4),
+            "new_test_with_near_copy_in_train": round(new_rate, 4),
+            "split_sizes": {s: int((new_split == s).sum()) for s in SPLIT_NAMES},
+            "old_test_clean": clean_old_test,
+        }
+        print(f"{key:12s} {len(y)} images -> {len(sizes)} groups (largest {sizes.max()}); old test leaking "
+              f"{old_group_leak:.1%} (near-copy {old_rate:.1%}); new {new_rate:.1%}; sizes {audit[key]['split_sizes']}",
+              flush=True)
+        audit_path.write_text(json.dumps(audit, indent=1))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(MODULES))

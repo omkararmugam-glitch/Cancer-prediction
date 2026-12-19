@@ -1,0 +1,133 @@
+{
+ "brain": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.6367,
+   "model_balanced_accuracy": 0.9599,
+   "chance": 0.25,
+   "top_features": [
+    "file_kb",
+    "height",
+    "p75"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": 0.2251,
+   "images": 20
+  }
+ },
+ "skin": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.79,
+   "model_balanced_accuracy": 0.9006,
+   "chance": 0.5,
+   "top_features": [
+    "g_mean",
+    "p75",
+    "b_mean"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": -0.1174,
+   "images": 20
+  }
+ },
+ "breast": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.4338,
+   "model_balanced_accuracy": 0.7152,
+   "chance": 0.3333,
+   "top_features": [
+    "p75",
+    "p25",
+    "height"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": 0.2429,
+   "images": 20
+  }
+ },
+ "lung": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.8374,
+   "model_balanced_accuracy": 0.6626,
+   "chance": 0.3333,
+   "top_features": [
+    "file_kb",
+    "p50",
+    "p25"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": 0.3598,
+   "images": 20,
+   "lung_focus_score": 0.1582,
+   "lung_area_share": 0.1138,
+   "lung_masks_found": 20
+  }
+ },
+ "kidney": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.5764,
+   "model_balanced_accuracy": 0.9104,
+   "chance": 0.25,
+   "top_features": [
+    "height",
+    "entropy",
+    "width"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": 0.073,
+   "images": 20
+  }
+ },
+ "lung_histo": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.9125,
+   "model_balanced_accuracy": 0.9933,
+   "chance": 0.3333,
+   "top_features": [
+    "r_std",
+    "g_std",
+    "p1"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": -0.075,
+   "images": 20
+  }
+ },
+ "colon_histo": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.9899,
+   "model_balanced_accuracy": 1.0,
+   "chance": 0.5,
+   "top_features": [
+    "entropy",
+    "r_mean",
+    "p75"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": -0.0964,
+   "images": 20
+  }
+ },
+ "oral": {
+  "shortcut": {
+   "probe_balanced_accuracy": 0.571,
+   "model_balanced_accuracy": 0.587,
+   "chance": 0.3333,
+   "top_features": [
+    "file_kb",
+    "edges",
+    "aspect"
+   ]
+  },
+  "gradcam": {
+   "randomisation_rank_correlation": -0.0474,
+   "images": 20
+  }
+ }
+}

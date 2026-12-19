@@ -14,7 +14,7 @@ torch.set_num_threads(4)
 
 class DS(torch.utils.data.Dataset):
     def __init__(self, key, split, tf):
-        with open(SPLITS / f"{key}_{split}.csv") as f:
+        with open(SPLITS / f"{key}_{split}.csv") as f:  # key may carry a sub-folder, e.g. cv/lung_f0
             self.rows = [(r["path"], int(r["label"])) for r in csv.DictReader(f)]
         self.tf = tf
 
@@ -44,15 +44,18 @@ def main():
     ap.add_argument("--arch", default="efficientnet_b0")
     ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--tag", default="", help="suffix for output files, e.g. _b2 (keeps the existing model)")
+    ap.add_argument("--splits", default=None, help="split files to use instead of splits/{module}_*.csv, e.g. cv/lung_f0")
     a = ap.parse_args()
     m = MODULES[a.module]; classes = list(m["dirs"])
-    mk = lambda s, tf, sh: torch.utils.data.DataLoader(DS(a.module, s, tf), a.bs, shuffle=sh, num_workers=4, persistent_workers=True)
+    # workers stay alive only for the training loader: 3 persistent loaders x 3 workers ran out of memory with B2
+    mk = lambda s, tf, sh: torch.utils.data.DataLoader(DS(a.splits or a.module, s, tf), a.bs, shuffle=sh,
+                                                       num_workers=3 if sh else 2, persistent_workers=sh)
     etf = make_eval_tf(a.img)
     tr, va, te = mk("train", train_tf(a.module, a.img), True), mk("val", etf, False), mk("test", etf, False)
 
     counts = np.bincount([y for _, y in tr.dataset.rows], minlength=len(classes))
     w = torch.tensor(counts.sum() / (len(classes) * counts), dtype=torch.float32)  # balance rare classes
-    model = build_model(len(classes), a.weights, a.arch)
+    model = build_model(len(classes), a.weights, a.arch).to(memory_format=torch.channels_last)  # ~1.4x faster on CPU
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(tr), pct_start=0.15)
     crit = nn.CrossEntropyLoss(weight=w, label_smoothing=0.05)

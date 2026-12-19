@@ -14,6 +14,7 @@ from PIL import Image, ImageOps  # noqa: E402
 
 from common import build_model, make_eval_tf  # noqa: E402
 from config import MODELS, MODULES  # noqa: E402
+import trust  # noqa: E402
 
 FOLDER_TO_MODULE = {"brain_mri": "brain", "skin_lesion": "skin", "breast_ultrasound": "breast", "lung_ct": "lung",
                     "kidney_ct": "kidney", "lung_histopathology": "lung_histo",
@@ -62,7 +63,7 @@ def main():
         for cdir in sorted(p for p in folder.iterdir() if p.is_dir()):
             true = by_name[cdir.name]
             for f in sorted(cdir.iterdir()):
-                probs = APP["predict"](members, APP["read_upload"](Upload(f)), not a.no_tta)
+                probs = trust.decide(APP["predict"](members, APP["read_upload"](Upload(f)), not a.no_tta), meta)[0]
                 pred = classes[int(probs.argmax())]
                 risk = float(sum(probs[classes.index(c)] for c in positive))
                 per_class[true][0] += pred == true; per_class[true][1] += 1

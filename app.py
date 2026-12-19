@@ -14,6 +14,7 @@ from common import build_model, make_eval_tf
 from config import MODELS, MODULES, ROOT
 from gradcam import gradcam, overlay
 import rag
+import trust
 
 st.set_page_config(page_title="OncoVision · Cancer detection", page_icon="🩺", layout="wide")
 torch.set_num_threads(4)
@@ -40,12 +41,34 @@ def load(key):
     return members, meta
 
 
+@st.cache_resource(show_spinner="Loading image check…")
+def gate():
+    try:
+        return trust.Gate()
+    except Exception:  # gate files missing: the app still works, without the check
+        return None
+
+
+@st.cache_resource(show_spinner=False)
+def cases(key):
+    try:
+        return trust.Cases(key)
+    except Exception:
+        return None
+
+
+@st.cache_data
+def report(name):
+    return trust.json_or_empty(name)
+
+
 def available():
     return [k for k in MODULES if (MODELS / f"{k}.pt").exists() and (MODELS / f"{k}.json").exists()]
 
 
 @torch.no_grad()
 def predict(members, img, tta):
+    """(n_members, n_classes) probabilities; the app averages and calibrates them with trust.decide."""
     probs = []
     for model, tf in members:
         x = tf(img).unsqueeze(0)
@@ -53,7 +76,7 @@ def predict(members, img, tta):
         if tta:  # average with a horizontally flipped copy
             p = (p + model(torch.flip(x, dims=[3])).softmax(1)) / 2
         probs.append(p[0])
-    return torch.stack(probs).mean(0).numpy()
+    return torch.stack(probs).numpy()
 
 
 # ---------------------------------------------------------------- charts
@@ -97,6 +120,97 @@ def history_chart(hist):
     ).properties(height=260)
 
 
+def line_chart(df, x, y, color, x_title, y_title, diagonal=False):
+    base = alt.Chart(df).mark_line(point=alt.OverlayMarkDef(size=40), strokeWidth=2).encode(
+        x=alt.X(f"{x}:Q", title=x_title, scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", grid=False)),
+        y=alt.Y(f"{y}:Q", title=y_title, scale=alt.Scale(zero=False), axis=alt.Axis(format="%")),
+        color=alt.Color(f"{color}:N", scale=alt.Scale(range=[GRAY, BLUE]), legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=[color, alt.Tooltip(f"{x}:Q", format=".0%"), alt.Tooltip(f"{y}:Q", format=".1%")])
+    if diagonal:
+        ref = alt.Chart(pd.DataFrame({"a": [0, 1], "b": [0, 1]})).mark_line(strokeDash=[4, 4], color="#999").encode(x="a:Q", y="b:Q")
+        return (ref + base).properties(height=240)
+    return base.properties(height=240)
+
+
+def pct(v):
+    return "–" if v is None else f"{v:.1%}"
+
+
+def performance_extras():
+    """Leakage report card, calibration, outside-hospital test and sanity checks for the active module."""
+    leak, ext, aud = report("leakage.json").get(key), report("external.json").get(key), report("audits.json").get(key)
+    if leak:
+        st.divider(); st.subheader("🧪 Leakage report card")
+        st.caption(f"{leak['images']} images form {leak['groups']} groups of near-copies (same scan, patient or tissue tile; "
+                   f"normalised cross-correlation ≥ {leak['threshold_ncc']}"
+                   + (", plus a published group list" if leak.get("published_groups") else "") +
+                   "). The current model is trained and tested on a split where no group crosses sides.")
+        old, clean = leak.get("old_model_on_old_test", {}), leak.get("old_model_on_clean_remnant", {})
+        rows = [
+            {"Evaluation": "Old random image split (what most papers report)", "Test images": old.get("n"),
+             "Test images with a near-copy in training": pct(leak["old_test_sharing_group_with_train"]),
+             "Accuracy": pct(old.get("accuracy")), "Macro F1": pct(old.get("macro_f1"))},
+            {"Evaluation": "Old model, only its leak-free test images", "Test images": clean.get("n"),
+             "Test images with a near-copy in training": "0%", "Accuracy": pct(clean.get("accuracy")), "Macro F1": pct(clean.get("macro_f1"))},
+            {"Evaluation": "New model, group split (this app)", "Test images": meta["n_test"],
+             "Test images with a near-copy in training": pct(leak["new_test_with_near_copy_in_train"]),
+             "Accuracy": pct(meta["test_accuracy"]), "Macro F1": pct(meta["test_macro_f1"])},
+        ]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        if clean.get("n", 99) < 30:
+            st.caption(f"Only {clean.get('n')} old test images were leak-free, too few to score reliably.")
+    cal = meta.get("calibration")
+    if cal:
+        st.divider(); st.subheader("🎯 Calibration and “not sure” answers")
+        c = st.columns(4)
+        c[0].metric("Calibration error (ECE)", f"{cal['test_ece_after']:.3f}", f"{cal['test_ece_after'] - cal['test_ece_before']:+.3f} vs uncalibrated",
+                    delta_color="inverse", help="Gap between stated confidence and actual accuracy on test images; lower is better.")
+        c[1].metric("Brier score", f"{cal['test_brier_after']:.3f}", f"{cal['test_brier_after'] - cal['test_brier_before']:+.3f}", delta_color="inverse")
+        c[2].metric("Answers given", pct(cal["test_coverage"]), help=f"Share of test images above the {cal['abstain_below']:.0%} confidence cut-off"
+                    + (" with both networks agreeing" if cal.get("abstain_if_members_disagree") else ""))
+        c[3].metric("Accuracy when answering", pct(cal["test_accuracy_when_answering"]), f"vs {meta['test_accuracy']:.1%} on all", delta_color="off")
+        l, r = st.columns(2)
+        rel = pd.DataFrame([{**d, "Model": "Before calibration"} for d in cal["reliability_before"]] +
+                           [{**d, "Model": f"After (temperature {cal['temperature']:.2f})"} for d in cal["reliability_after"]])
+        with l:
+            st.markdown("**Reliability: stated confidence vs actual accuracy**")
+            if len(rel):
+                st.altair_chart(line_chart(rel, "confidence", "accuracy", "Model", "Stated confidence", "Actual accuracy", diagonal=True), width="stretch")
+        rc = pd.DataFrame([d for d in cal["risk_coverage"] if d["accuracy"] is not None]).drop_duplicates("coverage")
+        rc["Model"] = "Test images"
+        with r:
+            st.markdown("**Answer fewer, answer better**")
+            if len(rc):
+                st.altair_chart(line_chart(rc, "coverage", "accuracy", "Model", "Share of images answered", "Accuracy on answered images"), width="stretch")
+        st.caption("Temperature, cut-off and alert threshold were chosen on validation images only; the test set was scored once.")
+    if ext:
+        st.divider(); st.subheader("🏥 Outside-hospital test")
+        st.markdown(f"Scored on **[{ext['dataset']}]({ext['url']})**, a collection the model never saw: {ext['images']} images "
+                    f"after removing {ext['removed_as_near_copies_of_ours']} near-copies of our own data.")
+        c = st.columns(4)
+        c[0].metric("Cancer AUC, outside", f"{ext['cancer_auc']:.3f}", f"{ext['cancer_auc'] - ext['internal_cancer_auc']:+.3f} vs our test set", delta_color="normal")
+        c[1].metric("Sensitivity", pct(ext["sensitivity"]))
+        c[2].metric("Specificity", pct(ext["specificity"]))
+        c[3].metric("Alert threshold", f"{ext['threshold']:.2f}")
+        st.caption("A drop here is normal: scanners, settings and patients differ between hospitals. Most published "
+                   "papers on these datasets never report it.")
+    if aud:
+        st.divider(); st.subheader("🔎 Sanity checks")
+        sc, gc = aud["shortcut"], aud["gradcam"]
+        msg = (f"**Shortcut probe:** a simple model that sees only 20 image statistics (size, brightness, colour, file type), "
+               f"never the anatomy, reaches {sc['probe_balanced_accuracy']:.0%} balanced accuracy (chance {sc['chance']:.0%}, our CNN "
+               f"{sc['model_balanced_accuracy']:.0%}). Strongest clues: {', '.join(sc['top_features'])}.")
+        (st.warning if sc["probe_balanced_accuracy"] - sc["chance"] > 0.5 * (sc["model_balanced_accuracy"] - sc["chance"]) else st.info)(msg)
+        if gc.get("randomisation_rank_correlation") is not None:
+            rho = gc["randomisation_rank_correlation"]
+            (st.info if rho < 0.5 else st.warning)(
+                f"**Grad-CAM randomisation test:** after scrambling the network's last layers the heatmaps keep a rank correlation of "
+                f"{rho:.2f} with the real ones ({'they depend on what the network learned' if rho < 0.5 else 'too similar: treat the heatmaps with caution'}).")
+        if gc.get("lung_focus_score") is not None:
+            st.info(f"**Lung focus score:** {gc['lung_focus_score']:.0%} of the Grad-CAM heat falls inside the lungs, which cover "
+                    f"{gc['lung_area_share']:.0%} of the image ({gc['lung_masks_found']} test slices).")
+
+
 # ---------------------------------------------------------------- sidebar
 ready = available()
 st.sidebar.title("🩺 OncoVision")
@@ -112,6 +226,9 @@ classes, positive = meta["classes"], meta["positive"]
 st.sidebar.divider()
 show_cam = st.sidebar.toggle("Grad-CAM heatmap", value=True, help="Highlights the regions that most influenced the prediction.")
 tta = st.sidebar.toggle("Test-time augmentation", value=True, help="Averages predictions over the image and its mirror.")
+check_input = st.sidebar.toggle("Wrong-image check", value=True,
+                                help="Refuses images that don't look like this module's training images "
+                                     "(for example a selfie in the brain MRI module) and suggests the right module.")
 thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, float(meta.get("threshold", 0.5)), 0.05,
                            key=f"thr_{key}",
                            help="Flag the image when the summed probability of the cancer classes reaches this value. "
@@ -144,18 +261,22 @@ tab_an, tab_chat, tab_perf, tab_about = st.tabs(["🔍 Analyze", "💬 Ask the a
 kb = knowledge_base()
 
 
-def show_explanation(pred, n, prob):
+def show_explanation(pred, n, prob, unsure=False):
     """RAG panel under a prediction: causes, care, next steps and specialist, with sources."""
     sections = kb.explain(key, pred)
     used = [(c, 1.0) for _, c in sections]
     with st.expander(f"🩺 About “{pred}”: why it happens, what to do, who to consult", expanded=(n == 0)):
         if use_llm and st.button(f"✨ Personalised explanation ({engine.split(' (')[0]})", key=f"llm_{key}_{n}"):
-            q = (f"The image was classified as '{pred}' ({prob:.0%} confidence) by the {mod['title']} model. "
+            q = (f"The image was classified as '{pred}' ({prob:.0%} calibrated confidence"
+                 f"{'; the model flagged itself as NOT SURE, so stress that this needs expert review' if unsure else ''}) "
+                 f"by the {mod['title']} model. "
                  "Explain what this means, why it happens, recommendations and next steps, how to take care, "
                  "and which specialist to consult.")
             with st.spinner("Writing explanation…"):
                 try:
-                    st.markdown(rag.generate(engine, q, used, f"{mod['title']}: {pred}", key=llm_key))
+                    ans = rag.generate(engine, q, used, f"{mod['title']}: {pred}", key=llm_key)
+                    st.markdown(ans)
+                    support_note(ans, used)
                 except Exception as e:
                     st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). The knowledge base is shown below.")
         for label, c in sections:
@@ -163,6 +284,20 @@ def show_explanation(pred, n, prob):
             st.markdown(c.text)
         st.caption("Sources: " + " · ".join(f"[{n_}]({u})" for n_, u in sections[0][1].sources) if sections else "")
         st.info(rag.DISCLAIMER, icon="ℹ️")
+
+def support_note(answer, hits):
+    """Under an LLM answer: how much of it the cited passages back up (rag.check_answer)."""
+    chk = rag.check_answer(answer, hits, kb.emb)
+    weak = [x for x, ok in chk["sentences"] if not ok]
+    if chk["bad_citations"]:
+        weak.append(f"cites passage(s) {chk['bad_citations']} that were not given to it")
+    if weak:
+        with st.expander(f"⚠️ {len(weak)} statement(s) not found in the sources: check these"):
+            for w in weak:
+                st.markdown(f"- {w}")
+    elif chk["sentences"]:
+        st.caption(f"✅ All {len(chk['sentences'])} statements are backed by the cited sources.")
+
 
 MAX_SIDE = 1600  # larger images are shrunk: the model sees 224 px anyway and display stays fast
 
@@ -250,16 +385,37 @@ with tab_an:
         st.info(f"Upload a {mod['modality'].lower()} to get a prediction. The model expects the same kind of image it was trained on.")
 
     summary = []
+    g = gate() if check_input else None
     for name, img in images:
-        probs = predict(members, img, tta)
+        st.divider()
+        st.markdown(f"#### {name}")
+        if g is not None:
+            chk = g.check(img)
+            if chk["unfamiliar"] or chk["module"] != key and chk["module_prob"] >= 0.8:
+                other = MODULES[chk["module"]]
+                a, b = st.columns([1, 2.2])
+                a.image(img, caption="Input", width="stretch")
+                if chk["unfamiliar"]:
+                    b.error(f"**This doesn't look like a {mod['modality'].lower()}.** It is unlike every image the "
+                            f"models were trained on, so any answer would be a guess. Please upload the original scan or photo.",
+                            icon="🚫")
+                else:
+                    b.error(f"**This looks like a {other['modality'].lower()}, not a {mod['modality'].lower()}** "
+                            f"({chk['module_prob']:.0%} sure). Switch to {other['icon']} *{other['title']}* in the sidebar.",
+                            icon="🔀")
+                b.caption("You can turn this check off in the sidebar (Wrong-image check) if you are sure the image is right.")
+                summary.append({"Image": name, "Prediction": "Refused: wrong image type", "Confidence": None,
+                                "Cancer probability": None, "Flag": "🚫 Not analysed"})
+                continue
+        member_probs = predict(members, img, tta)
+        probs, unsure, why = trust.decide(member_probs, meta)
         i = int(probs.argmax()); pred = classes[i]
         risk = float(sum(probs[classes.index(c)] for c in positive))
         flagged = risk >= thresh
-        summary.append({"Image": name, "Prediction": pred, "Confidence": probs[i], "Cancer probability": risk,
+        summary.append({"Image": name, "Prediction": f"Not sure (leaning {pred})" if unsure else pred,
+                        "Confidence": probs[i], "Cancer probability": risk,
                         "Flag": "⚠️ Suspicious" if flagged else "✅ Not flagged"})
 
-        st.divider()
-        st.markdown(f"#### {name}")
         a, b, c = st.columns([1, 1, 1.2])
         a.image(img, caption="Input", width="stretch")
         if show_cam:
@@ -271,19 +427,35 @@ with tab_an:
                 st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
             else:
                 st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
-            st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence", delta_color="off")
+            if unsure:
+                st.metric("Predicted class", "Not sure", f"leaning {pred}, {probs[i]:.1%}", delta_color="off")
+                st.warning(f"**The model is not sure** because {why}. On validation images, answering only above "
+                           "this cut-off halved the error rate. Treat this image as needing expert review.", icon="🤔")
+            else:
+                st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence (calibrated)", delta_color="off")
             if min(img.size) < 64:
                 st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
-            if probs[i] < 0.6:
-                st.warning("Low confidence. The image may be ambiguous or not the expected modality.", icon="🤔")
             st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
-        show_explanation(pred, len(summary) - 1, probs[i])
+        cs = cases(key)
+        if cs is not None:
+            with st.expander("🗂️ Most similar training cases", expanded=False):
+                cam_model, cam_tf = members[0]
+                near = cs.nearest(trust.Cases.embed(cam_model, cam_tf, img))
+                cols = st.columns(len(near))
+                for col, (thumb, lab, sim) in zip(cols, near):
+                    col.image(thumb, caption=f"{classes[lab]} · similarity {sim:.2f}", width="stretch")
+                if near and near[0][2] >= 0.98:
+                    st.caption("⚠️ Almost identical to a training image: the model may simply recognise it, so its answer here says little.")
+                else:
+                    st.caption("Confirmed training images that the model considers closest to this one, with their true labels.")
+        show_explanation(pred, len(summary) - 1, probs[i], unsure)
         st.session_state[f"last_pred_{key}"] = pred
+        st.session_state[f"last_detail_{key}"] = f"{pred} ({probs[i]:.0%} calibrated confidence{'; the model is NOT SURE' if unsure else ''})"
 
     if len(summary) > 1:
         st.divider(); st.subheader("Batch summary")
         df = pd.DataFrame(summary)
-        st.dataframe(df, hide_index=True, width="stretch", column_config={
+        st.dataframe(df, hide_index=True, width="stretch", column_config={  # refused images have no scores
             "Confidence": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
             "Cancer probability": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1)})
         st.download_button("Download CSV", df.to_csv(index=False), f"{key}_predictions.csv", "text/csv")
@@ -316,13 +488,17 @@ with tab_chat:
             if use_llm and hits:
                 with st.spinner("Thinking… free AI tiers can take up to a minute."):
                     try:
-                        answer = rag.generate(engine, question, hits, f"{mod['title']}: {last}" if last else None,
+                        detail = st.session_state.get(f"last_detail_{key}", last)
+                        answer = rag.generate(engine, question, hits, f"{mod['title']}: {detail}" if last else None,
                                               history, llm_key)
                     except Exception as e:
                         st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). "
                                    "Answering from the knowledge base.")
+            llm_answered = answer is not None
             answer = answer or rag.extractive_answer(hits)
             st.markdown(answer)
+            if llm_answered:
+                support_note(answer, hits)
             src = rag.sources_md(hits)
             if src:
                 with st.expander("Sources", expanded=False):
@@ -337,13 +513,17 @@ with tab_perf:
     model_desc = " + ".join(arch_name.get(m["arch"], m["arch"]) for m in meta.get("members", [{"arch": "efficientnet_b0"}]))
     st.caption(f"{model_desc}{' ensemble' if len(meta.get('members', [])) > 1 else ''} fine-tuned from ImageNet. "
                f"Default cancer alert threshold {meta.get('threshold', 0.5):.2f} (chosen on validation images). Trained on {meta['n_train']} images, "
-               f"model selected on {meta['n_val']}, scored once on {meta['n_test']} held-out test images.")
+               f"model selected on {meta['n_val']}, scored once on {meta['n_test']} held-out test images. "
+               "Split by patient/scan group, so no near-copy of a test image was seen in training.")
+    ci = meta.get("test_ci") or {}
     m = st.columns(5)
-    m[0].metric("Test accuracy", f"{meta['test_accuracy']:.1%}")
+    m[0].metric("Test accuracy", f"{meta['test_accuracy']:.1%}",
+                help=(f"95% interval {ci['accuracy_95ci'][0]:.0%}–{ci['accuracy_95ci'][1]:.0%} from resampling the "
+                      f"{ci['test_groups']} test groups." if ci.get("accuracy_95ci") else None))
     m[1].metric("Macro F1", f"{meta['test_macro_f1']:.1%}")
     m[2].metric("Cancer AUC", f"{meta['test_cancer_auc']:.3f}")
-    m[3].metric("Sensitivity", f"{meta['test_cancer_sensitivity']:.1%}", help="Share of cancer images flagged (at 0.5).")
-    m[4].metric("Specificity", f"{meta['test_cancer_specificity']:.1%}", help="Share of non-cancer images not flagged (at 0.5).")
+    m[3].metric("Sensitivity", f"{meta['test_cancer_sensitivity']:.1%}", help="Share of cancer images flagged at the default alert threshold.")
+    m[4].metric("Specificity", f"{meta['test_cancer_specificity']:.1%}", help="Share of non-cancer images not flagged at the default alert threshold.")
     l, r = st.columns(2)
     with l:
         st.markdown("**Confusion matrix (test set)**")
@@ -355,6 +535,7 @@ with tab_perf:
     st.markdown("**Per-class report**")
     st.dataframe(rep.style.format({"precision": "{:.1%}", "recall": "{:.1%}", "f1-score": "{:.1%}", "support": "{:.0f}"}),
                  width="stretch")
+    performance_extras()
 
 with tab_about:
     st.markdown(f"""
@@ -363,15 +544,27 @@ with tab_about:
 **Data source:** {mod['source']}
 
 **How it works**
-1. The image is resized to 224×224 and normalised with ImageNet statistics.
-2. An EfficientNet-B0 CNN (transfer learning from ImageNet) outputs a probability per class.
-3. The probabilities of the cancer classes are summed into a *cancer probability* and compared with the alert threshold.
-4. Grad-CAM back-propagates the predicted class score to the last convolutional layer to show where the network looked.
+1. A wrong-image check (a frozen ImageNet EfficientNet-B0 plus a distance test) refuses images unlike any training image and points to the right module.
+2. The image is resized and normalised; an EfficientNet (B0, or a B0 + B2 ensemble) outputs a probability per class.
+3. The probabilities are calibrated with temperature scaling, so "80% confident" means right about 80% of the time on validation images.
+4. When confidence is below a cut-off chosen on validation images, or the ensemble disagrees, the app says **not sure** instead of guessing.
+5. The cancer classes are summed into a *cancer probability* and compared with the alert threshold.
+6. Grad-CAM shows where the network looked, and the closest confirmed training cases are shown for comparison.
+
+**How it was tested**
+- Images were grouped into near-copies (same scan, patient or tissue tile) and split 80/10/10 **by group**, so no
+  patient or tile is in both training and test. Most published papers on these datasets split image by image,
+  which lets near-copies leak into the test set and inflates scores; the *Model performance* tab shows both numbers.
+- Every choice (model, temperature, thresholds, cut-offs) was made on validation images; the test set was scored once.
+- Where a free outside dataset exists (brain MRI, lung CT), the model was also scored on it.
 
 **Limitations**
-- Public datasets are small and come from a few hospitals; accuracy on other scanners or populations will be lower.
-- Each model only understands its own modality. A photo uploaded to the MRI module will still get an answer, so check the input.
-- Grad-CAM shows the skin model sometimes relies on dermoscopy rulers and the lung model on areas outside the body, both dataset shortcuts.
-- LC25000 histopathology images are augmented copies of fewer originals, and the oral 'normal' photos differ in style from the clinical ones, so those scores are inflated.
-- CT slices from the same patient (lung, kidney) can appear in both training and test sets, so the lung scores are likely optimistic.
+- Public datasets are small and come from a few hospitals; accuracy on other scanners or populations will be lower,
+  as the outside-hospital tests show.
+- The group split is built from image similarity because the datasets have no patient IDs, so a few same-patient
+  images may still cross the split.
+- On lung CT and skin, simple image statistics (file size, brightness, colour) already predict the class well: the
+  datasets contain shortcuts that a CNN can also exploit. See *Sanity checks* in the performance tab.
+- Small test sets (lung CT, breast, oral) make single scores swing widely; see the confidence intervals and the
+  5-fold cross-validation in the README.
 """)

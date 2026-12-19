@@ -1,5 +1,6 @@
 {
  "arch": "efficientnet_b0",
+ "img": 224,
  "classes": [
   "Adenocarcinoma",
   "Benign tissue"
@@ -55,33 +56,375 @@
  "history": [
   {
    "epoch": 1,
-   "loss": 0.30128178391793764,
+   "loss": 0.2828850660360221,
    "val_acc": 0.9949494949494949,
    "val_f1": 0.9949493661199398
   },
   {
    "epoch": 2,
-   "loss": 0.15412535330261848,
+   "loss": 0.16758890450000763,
    "val_acc": 1.0,
    "val_f1": 1.0
   },
   {
    "epoch": 3,
-   "loss": 0.1341171549125151,
+   "loss": 0.12711012845087533,
    "val_acc": 1.0,
    "val_f1": 1.0
   },
   {
    "epoch": 4,
-   "loss": 0.12774470463545637,
+   "loss": 0.12515246544522468,
    "val_acc": 1.0,
    "val_f1": 1.0
   },
   {
    "epoch": 5,
-   "loss": 0.12236660146954084,
+   "loss": 0.12012224621845013,
    "val_acc": 1.0,
    "val_f1": 1.0
   }
- ]
+ ],
+ "threshold": 0.5,
+ "test_ci": {
+  "accuracy_95ci": [
+   1.0,
+   1.0
+  ],
+  "cancer_auc_95ci": [
+   1.0,
+   1.0
+  ],
+  "test_groups": 50
+ },
+ "calibration": {
+  "temperature": 0.05,
+  "abstain_below": 0.4,
+  "abstain_if_members_disagree": false,
+  "val_error_full": 0.0,
+  "test_ece_before": 0.0339,
+  "test_ece_after": 0.0,
+  "test_brier_before": 0.0035,
+  "test_brier_after": 0.0,
+  "test_nll_before": 0.0348,
+  "test_nll_after": -0.0,
+  "test_coverage": 1.0,
+  "test_accuracy_when_answering": 1.0,
+  "reliability_after": [
+   {
+    "confidence": 1.0,
+    "accuracy": 1.0,
+    "n": 199
+   }
+  ],
+  "reliability_before": [
+   {
+    "confidence": 0.967,
+    "accuracy": 1.0,
+    "n": 198
+   }
+  ],
+  "risk_coverage": [
+   {
+    "cutoff": 0.4,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.41,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.42,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.43,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.44,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.45,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.46,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.48,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.49,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.5,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.51,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.52,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.53,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.54,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.55,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.56,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.57,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.58,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.59,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.6,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.61,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.62,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.63,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.64,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.65,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.66,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.67,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.68,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.69,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.7,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.71,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.72,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.73,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.74,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.75,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.76,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.77,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.78,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.79,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.8,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.81,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.82,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.83,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.84,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.85,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.86,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.87,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.88,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.89,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.9,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.91,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.92,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.93,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.94,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.95,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.96,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.97,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.98,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   },
+   {
+    "cutoff": 0.99,
+    "coverage": 1.0,
+    "accuracy": 1.0
+   }
+  ]
+ }
 }

@@ -17,35 +17,120 @@ Each model is an **EfficientNet** (B0, or B2/ensembles for brain, breast, lung C
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
 The app shows the predicted class, a combined *cancer probability* with an adjustable alert
 threshold, a **Grad-CAM** heatmap, optional test-time augmentation, image upload (multi-file drag-and-drop incl. DICOM, camera, or built-in samples) with CSV export,
-and a performance tab (confusion matrix, training curve, per-class report).
+and a performance tab (confusion matrix, training curve, per-class report, leakage report card, calibration,
+outside-hospital test and sanity checks). It refuses wrong image types and says "not sure" when it should.
 
-## Test-set results (held-out 10%, never used for training or model selection)
+## Results: honest, leakage-free evaluation (Dec 2026)
 
-| Module | Model | Accuracy | Macro F1 | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images |
-|---|---|---|---|---|---|---|---|---|
-| Brain MRI | B2 + B0 | 97.0% | 96.9% | 0.998 | 98.9% | 100.0% | 0.50 | 305 |
-| Skin | B0 | 90.3% | 90.2% | 0.968 | 90.0% | 90.6% | 0.50 | 330 |
-| Breast ultrasound | B2 | 91.1% | 91.7% | 0.964 | 90.5% | 89.7% | 0.20 | 79 |
-| Lung CT | B2 | 96.3% | 92.8% | 1.000 | 100.0% | 100.0% | 0.50 | 107 |
-| Kidney CT | B0 | 99.7% | 99.7% | 1.000 | 99.0% | 100.0% | 0.50 | 396 |
-| Lung histopathology | B0 | 99.7% | 99.7% | 1.000 | 100.0% | 100.0% | 0.50 | 298 |
-| Colon histopathology | B0 | 100.0% | 100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 |
-| Oral photo | B2 + B0 | 75.0% | 62.1% | 1.000 | 95.2% | 100.0% | 0.50 | 48 |
+Most published scores on these eight datasets (often 98–100%) come from splitting **image by image**. These datasets
+hold many near-copies: neighbouring slices of one CT scan, several photos of one lesion, or the rotated copies that
+LC25000 was built from. An image-level split puts near-copies of the same patient or tissue tile in both training
+and test, and the test then measures memory, not diagnosis. Audits published in 2026 show this for
+[brain MRI](https://arxiv.org/html/2610.00421v1), [BUSI](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7331273),
+[kidney CT](https://zenodo.org/records/23101877), [IQ-OTH/NCCD](https://github.com/Iraqi-ali/iq-oth-nccd-patient-level-benchmark)
+and [LC25000](https://github.com/GeorgeBatch/LC25000-clean).
 
-*Cancer AUC / sensitivity / specificity treat the tumor or malignant classes as positive, at the alert threshold shown.*
+So this project now evaluates the way a clinic would see it:
 
-**Model upgrade (Dec 2026).** Brain, breast, lung CT and oral were retrained with EfficientNet-B2 at 288 px.
-`tools/build_ensemble.py` then picks, **using only the validation split**, between the original B0, the B2, or
-their average, and picks an alert threshold that flags ≥95% of validation cancers. Test images were never used
-for any choice. Test-set change: brain 96.7% → 97.0%, breast 87.3% → 91.1% (cancers caught 85.7% → 90.5%),
-lung CT 96.3% → 96.3% (macro-F1 92.3% → 92.8%), oral 77.1% → 75.0% (validation set of 47 images is too small to
-choose reliably; pre-cancer vs cancer remains the hard case). `python tests/evaluate_test_images.py` re-scores
-the `test_images/` folder with the app's exact pipeline (220/237 = 93%).
+1. **Group split.** `tools/group_split.py` links images whose 64×64 normalised cross-correlation is ≥ 0.95
+   (rotations/flips too for tissue tiles), adds the published LC25000 tile groups and kidney scan groups,
+   and splits 80/10/10 **by group**, so no near-copy of a test image is in training.
+2. **Everything chosen on validation.** Model (B0, B2 or both), temperature, alert threshold and "not sure"
+   cut-off; the test split is scored once.
+3. **Uncertainty shown.** 95% intervals resample whole groups (patients/scans), not single images.
+4. **Outside-hospital tests** on free datasets the models never saw, after removing near-copies of our own data.
+5. **Sanity checks** for shortcuts and for Grad-CAM (see below).
 
-**Why not 100%?** The remaining errors are genuinely hard cases: glioma vs meningioma on a single slice, benign vs
-malignant breast masses that radiologists also send to biopsy, and pre-cancer vs cancer mouth lesions with only 66
-pre-cancer photos to learn from. The 100% modules (kidney, lung and colon tissue) are inflated by near-duplicate
-images in their datasets. Reaching 100% here would require training on the test images, which only fakes the score.
+| Module | Model | Old random split | Old model, leak-free part of old test | **New group split** | 95% CI (group bootstrap) | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images (groups) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Brain tumor (MRI) | B2 | 97.0% | 96.1% (n=232) | **95.4%** | 91.7%–98.3% | 1.000 | 99.3% | 100.0% | 0.50 | 303 (246) |
+| Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **89.7%** | 85.7%–93.4% | 0.967 | 98.0% | 76.7% | 0.20 | 330 (312) |
+| Breast cancer (ultrasound) | B2 | 91.1% | 91.1% (n=56) | **74.4%** | 60.7%–88.2% | 0.972 | 85.7% | 89.5% | 0.50 | 78 (61) |
+| Lung cancer (CT) | B2 | 96.3% | 83.3% (n=6) | **75.5%** | 41.5%–95.7% | 1.000 | 100.0% | 100.0% | 0.45 | 106 (16) |
+| Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
+| Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
+| Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **100.0%** | 100.0%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 (50) |
+| Oral cancer (mouth photo) | B0 | 75.0% | 74.4% (n=43) | **74.5%** | 60.4%–87.2% | 1.000 | 100.0% | 92.6% | 0.50 | 47 (43) |
+
+**Leakage, calibration and "not sure" answers (test split)**
+
+| Module | Images | Near-copy groups | Old test images with a near-copy in training | Calibration error before → after | Answers given | Accuracy when answering |
+|---|---|---|---|---|---|---|
+| Brain tumor (MRI) | 3027 | 2458 | 23.9% | 0.049 → 0.018 | 93.1% | 97.9% |
+| Skin cancer (dermoscopy) | 3296 | 3175 | 5.8% | 0.035 → 0.031 | 87.3% | 94.1% |
+| Breast cancer (ultrasound) | 779 | 615 | 29.1% | 0.101 → 0.150 | 68.0% | 88.7% |
+| Lung cancer (CT) | 1054 | 160 | 94.4% | 0.203 → 0.205 | 94.3% | 75.0% |
+| Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
+| Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
+| Colon cancer (histopathology) | 1981 | 489 | 94.5% | 0.034 → 0.000 | 100.0% | 100.0% |
+| Oral cancer (mouth photo) | 466 | 434 | 10.4% | 0.169 → 0.190 | 100.0% | 74.5% |
+
+**5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once)
+
+| Module | 5-fold group CV accuracy | Macro F1 | Cancer AUC | Images |
+|---|---|---|---|---|
+| Lung cancer (CT) | 78.8% ± 8.2% | 61.0% ± 5.0% | 0.982 ± 0.025 | 1054 |
+| Breast cancer (ultrasound) | 82.8% ± 2.3% | 81.4% ± 2.1% | 0.944 ± 0.031 | 779 |
+| Oral cancer (mouth photo) | 76.0% ± 2.2% | 62.6% ± 2.6% | 0.987 ± 0.010 | 466 |
+
+**Outside-hospital tests** (`tools/external_test.py`)
+
+| Module | Outside dataset | Images | Cancer AUC outside (ours inside) | Sensitivity | Specificity |
+|---|---|---|---|---|---|
+| Brain tumor (MRI) | [Br35H (brain MRI, tumour vs no tumour)](https://github.com/Chamoth/DS3) | 2411 | 0.910 (1.000) | 69.4% | 97.0% |
+| Lung cancer (CT) | [Chest CT-Scan images (cancer vs normal)](https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning) | 1000 | 0.812 (1.000) | 96.7% | 56.3% |
+
+*Cancer AUC, sensitivity and specificity treat tumour/malignant (and oral pre-cancer) classes as positive, at the
+alert threshold shown, which was chosen on validation to flag at least 95% of validation cancers.*
+
+**What the numbers say.** Brain MRI, skin and the tissue slides hold up: their scores barely move once leakage is
+removed. Kidney CT drops 9 points and lung CT about 20, in line with the published audits. Breast ultrasound drops
+17 points on its single group split. The small datasets (lung CT, breast, oral) have only 16–61 test groups, so a single
+test score swings widely; the 5-fold group cross-validation is the steadier number for them: lung CT 78.8% ± 8.2%,
+breast 82.8% ± 2.3%, oral 76.0% ± 2.2%. So breast ultrasound really sits near 83%, close to the
+[leakage-controlled literature](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7331273), and its single test split was an unlucky draw.
+
+`python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
+folder and `samples/` are now drawn from the new leak-free test split.
+
+## Trust features in the app
+
+- **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
+  logistic regression and a Mahalanobis distance. It tells the 8 image types apart (99.9% on held-out
+  images), accepts 99% of real test images, and refused all 14 everyday photos tried (cat, astronaut,
+  coffee, text page…). A wrong image is refused with a pointer to the right module.
+- **Calibrated confidence and "not sure"** (`tools/calibrate.py`): temperature scaling fitted on validation,
+  then the app abstains when confidence is below a validation-chosen cut-off or the B0/B2 ensemble disagrees.
+  It halves validation errors while answering at least 70% of images. Calibration carried over to test for
+  brain, skin and tissue slides; on the small or shifted sets (breast, kidney, lung CT, oral) it did not, which
+  [Mehrtens et al. 2025](https://arxiv.org/html/2506.18162v1) also report under distribution shift.
+- **Similar training cases** (`tools/build_cases.py`): the three closest confirmed training images in the
+  model's own feature space, with their labels; a near-perfect match is flagged as "the model may simply
+  recognise it".
+- **Leakage report card, calibration plots, outside-hospital score and sanity checks** in the *Model performance* tab.
+- **Assistant answer checking** (`rag.check_answer`): every sentence of an LLM answer is checked against the
+  passages it cited; unsupported sentences and citations to passages it never saw are listed under the answer.
+
+### Sanity checks (`tools/audit_checks.py`)
+
+| Module | Shortcut probe (20 image statistics), balanced accuracy | CNN balanced accuracy | Chance | Grad-CAM rank correlation after randomising last layers |
+|---|---|---|---|---|
+| Brain tumor (MRI) | 64% (file_kb, height, p75) | 96% | 25% | 0.23 |
+| Skin cancer (dermoscopy) | 79% (g_mean, p75, b_mean) | 90% | 50% | -0.12 |
+| Breast cancer (ultrasound) | 43% (p75, p25, height) | 72% | 33% | 0.24 |
+| Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
+| Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
+| Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |
+| Colon cancer (histopathology) | 99% (entropy, r_mean, p75) | 100% | 50% | -0.10 |
+| Oral cancer (mouth photo) | 57% (file_kb, edges, aspect) | 59% | 33% | -0.05 |
+
+A high shortcut probe means the classes differ in how the images were made (size, compression, brightness), not
+only in anatomy. Lung CT is the clearest case: the probe beats the CNN. On the tissue slides the probe is also
+high because stain colour and texture genuinely differ between tissue types. All Grad-CAM maps change a lot
+when the last layers are randomised (rank correlation 0.36 or lower), so they do reflect what the network learned
+([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). On lung CT, 16% of the heat falls inside
+an automatic lung mask that covers 11% of the image: better than chance, but most attention is
+still outside the lungs.
 
 ## Run the app
 
@@ -71,9 +156,13 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
      weak ones are dropped, and if nothing passes the assistant says the answer isn't in the knowledge base
      instead of guessing. Passages written for a different class (e.g. "no tumor" when you ask about glioma)
      are filtered out.
-  3. `python tests/rag_eval.py` scores retrieval on 30 tuning questions and `--held-out` on 15 unseen ones
-     (93% correct top passage on the held-out set, vs 80% for the earlier TF-IDF version; all off-topic
-     questions rejected).
+  3. `python tests/rag_eval.py --all` scores retrieval on 30 tuning questions and on two held-out sets that
+     were never used for tuning (15, plus 30 written in Dec 2026): hit@1, Recall@3, MRR, off-topic refusal and
+     answer support. Results are saved in `models/rag_eval.json`: tuning: hit@1 100%, Recall@3 100%, MRR 1.00; held-out (15): hit@1 93%, Recall@3 100%, MRR 0.97; held-out 2 (30): hit@1 80%, Recall@3 97%, MRR 0.88; off-topic questions refused 100%.
+  4. *Answer checking*: each sentence of an AI-written answer is compared with the passages it cites (word
+     overlap or WordLlama similarity); unsupported sentences are listed under the answer. Passages are ordered
+     with the best first and the second-best last, because models read the middle of a prompt worst
+     ([MedRAG/MIRAGE](https://arxiv.org/html/2402.13178v2)).
 - **Answer engines** (pick one in the sidebar):
 
   | Engine | Cost | Setup |
@@ -102,28 +191,39 @@ Not medical advice: the assistant gives general information and always points to
 ## Retrain
 
 1. Put the raw datasets in `../data/` with the folder layout listed in `config.py` (or edit the paths there).
-2. `python prepare_data.py` → de-duplicates images (md5) and writes stratified 80/10/10 splits to `splits/`.
-3. Download ImageNet weights to `../effb0.pth`:
-   `https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b0_ra-3dd342df.pth`
-   (old checkpoint format; re-save once with `torch.save(torch.load(p, weights_only=False), p)`).
-4. `python train.py brain --epochs 10` (any key in `config.py`: `brain skin breast lung kidney lung_histo colon_histo oral`). Writes `models/<module>.pt` and `.json`.
-   On a GPU, raise `--epochs` and consider a larger backbone by changing `ARCH` in `common.py`.
+   For the published group lists, clone [LC25000-clean](https://github.com/GeorgeBatch/LC25000-clean) and
+   [CT-Kidney-Group-Disjoint-Split](https://github.com/hossaincse/CT-Kidney-Group-Disjoint-Split) into `../ext/`.
+2. `python prepare_data.py` → the original md5-deduplicated random splits; then `python tools/group_split.py`
+   → leakage-free group splits in `splits/` (the random ones are kept in `splits/random/`) and `models/leakage.json`.
+   `python tools/score_old_remnant.py OLD_MODELS_DIR` scores old models on the leak-free part of the old test set.
+3. Download ImageNet weights from the timm GitHub releases to `../effb0.pth` and `../effb2.pth`
+   (`efficientnet_b0_ra-3dd342df.pth`, `efficientnet_b2_ra-bcdf34b7.pth`; old checkpoint format, re-save once with
+   `torch.save(torch.load(p, weights_only=False), p)`).
+4. `python train.py brain --epochs 8` (any key in `config.py`), and for the B2 models
+   `python train.py brain --epochs 12 --arch efficientnet_b2 --img 288 --tag _b2 --weights ../effb2.pth`, then
+   `python tools/build_ensemble.py brain`. Tip: on a CPU, set `ONCO_DATA` to a copy of the data resized to
+   ~320 px; decoding the full-size images is the bottleneck.
+5. `python tools/calibrate.py`, `tools/build_gate.py`, `tools/build_cases.py`, `tools/audit_checks.py`,
+   `tools/external_test.py ../ext_data`, `tools/group_cv.py lung breast oral`, `tools/make_test_images.py`,
+   and `tools/results_table.py` to print the README tables.
 
 ## Adding a new cancer type
 Add an entry to `MODULES` in `config.py` (class → image folders, which classes count as cancer),
 then run `prepare_data.py` and `train.py <key>`. The app picks it up automatically.
 
 ## Limitations
-- **Grad-CAM shows shortcut learning in two models** (see `gradcam_examples.png`). The skin model often
-  focuses on dermoscopy rulers, which appear more often on malignant ISIC images, and the lung model can
-  focus on regions outside the body, which points to scanner/cropping differences between classes in
-  IQ-OTH/NCCD. Their test scores therefore overstate real-world performance. Fixes: crop or inpaint rulers,
-  crop CT slices to the lung field, train on larger multi-site data (full ISIC 2019/2020, LIDC-IDRI).
 - **Research/education demo, not a medical device.** Do not use for diagnosis.
-- Public datasets are small and from few sites; expect lower accuracy on other scanners and populations.
-- LC25000 was built by augmenting 1,250 original images, so near-copies sit in both train and test and the
-  ~100% histopathology scores are inflated. Kidney CT also has several slices per patient.
+- The datasets have no patient IDs, so the group split is built from image similarity (plus published group lists
+  for LC25000 and kidney CT). A few same-patient images may still cross the split.
+- **Dataset shortcuts.** On lung CT, 20 plain image statistics (file size, brightness) predict the class better
+  than the CNN does, and on skin the colour statistics alone reach high accuracy. Lung CT scores also move by
+  several points when the images are merely re-saved at a smaller size. Real progress there needs multi-site data
+  (LIDC-IDRI, full ISIC 2019/2020).
+- Public datasets are small and from few sites. The outside-hospital tests show the expected drop
+  (brain MRI AUC 1.00 → 0.91 on Br35H, lung CT 1.00 → 0.81 on a second chest CT set).
+- Kidney CT misses about a third of tumours in unseen scans at the default threshold, although its AUC stays
+  0.98: lower the alert threshold in the sidebar for higher sensitivity.
 - The oral "normal" photos look like stock images, unlike the clinical cancer photos, so the model separates
-  them easily. Its real challenge, pre-cancer vs cancer, has only 66 pre-cancer images.
-- Splits are per image, not per patient. Lung CT has several slices per patient, so its scores are likely optimistic.
-- Each model only knows its own modality; it will still answer for an unrelated image.
+  them easily. Its real challenge, pre-cancer vs cancer, has fewer than 80 pre-cancer images.
+- LC25000 tissue tiles remain easy even without leakage (99–100%); the dataset is too clean to tell strong
+  models apart.

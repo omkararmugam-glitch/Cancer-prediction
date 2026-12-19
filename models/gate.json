@@ -1,0 +1,28 @@
+{
+ "modality_accuracy_val": 1.0,
+ "modality_accuracy_test": 0.999,
+ "distance_cutoff": 68.698,
+ "test_images_accepted": 0.9898,
+ "everyday_photos_refused": 1.0,
+ "everyday_photos": {
+  "astronaut": true,
+  "coffee": true,
+  "chelsea": true,
+  "rocket": true,
+  "camera": true,
+  "coins": true,
+  "horse": true,
+  "page": true,
+  "text": true,
+  "moon": true,
+  "hubble_deep_field": true,
+  "immunohistochemistry": true,
+  "retina": true,
+  "cat": true
+ },
+ "per_module_images": {
+  "train": 500,
+  "val": 150,
+  "test": 150
+ }
+}

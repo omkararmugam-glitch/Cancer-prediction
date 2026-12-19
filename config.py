@@ -1,8 +1,10 @@
 """Registry of the cancer-detection modules: data location, classes and display info."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(__file__).resolve().parent.parent / "data"
+# ONCO_DATA can point at a pre-resized copy of the data to speed up CPU training
+DATA = Path(os.environ.get("ONCO_DATA") or Path(__file__).resolve().parent.parent / "data")
 MODELS = ROOT / "models"
 SPLITS = ROOT / "splits"
 IMG_SIZE = 224

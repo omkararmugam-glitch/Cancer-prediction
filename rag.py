@@ -328,8 +328,14 @@ def default_engine() -> str:
 
 
 def format_context(hits: list[tuple[Chunk, float]]) -> str:
+    """Passages numbered by rank. Models read the start and end of a prompt best ("lost in the middle",
+    shown for medical RAG by MedRAG/MIRAGE), so the second-best passage is placed last."""
+    order = list(range(len(hits)))
+    if len(order) > 2:
+        order = [0] + order[2:] + [1]
     parts = []
-    for i, (c, _) in enumerate(hits, 1):
+    for i in order:
+        c = hits[i][0]; i += 1
         src = "; ".join(n for n, _ in c.sources[:3])
         parts.append(f"[{i}] {c.doc_title} — {c.heading}\n{c.text}\n(Sources: {src})")
     return "\n\n".join(parts)
@@ -474,6 +480,46 @@ def extractive_answer(hits):
             parts.append(f"**{c.heading}** [{j}]\n\n{c.text}")
             break
     return "\n\n".join(parts) + f"\n\n_{DISCLAIMER}_"
+
+
+_SENT = re.compile(r"(?<=[.!?])\s+|\n+")
+_EMB = None
+
+
+def _support_embedder():
+    global _EMB
+    if _EMB is None:
+        _EMB = load_embedder() or False
+    return _EMB or None
+
+
+def check_answer(answer: str, hits: list[tuple[Chunk, float]], embedder=None) -> dict:
+    """Is each sentence of an answer backed by the passages it was given? A sentence counts as supported
+    when most of its content words appear in the passages, or when it closely matches a passage sentence
+    in meaning (WordLlama). Citations like [7] that point at no passage are reported too. Used to warn
+    the user about unsupported sentences in LLM answers, and by tests/rag_eval.py."""
+    body = answer.replace(DISCLAIMER, "")
+    body = re.sub(r"[*_#>`]", " ", body)
+    sents = [x.strip() for x in _SENT.split(body) if len(tokenize(x)) >= 4]
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+    bad = sorted(n for n in cited if not 1 <= n <= len(hits))
+    if not sents:
+        return {"supported_share": 1.0, "sentences": [], "bad_citations": bad}
+    pas_tokens = set(t for c, _ in hits for t in tokenize(f"{c.heading} {c.text}"))
+    pas_sents = [x.strip() for c, _ in hits for x in _SENT.split(c.text) if len(tokenize(x)) >= 3]
+    emb = embedder if embedder is not None else _support_embedder()
+    dense = None
+    if emb is not None and pas_sents:
+        a = np.asarray(emb.embed(sents), np.float32); b = np.asarray(emb.embed(pas_sents), np.float32)
+        a /= np.linalg.norm(a, axis=1, keepdims=True) + 1e-8; b /= np.linalg.norm(b, axis=1, keepdims=True) + 1e-8
+        dense = (a @ b.T).max(1)
+    out = []
+    for i, x in enumerate(sents):
+        toks = set(tokenize(x))
+        lexical = len(toks & pas_tokens) / max(1, len(toks))
+        ok = lexical >= 0.6 or (dense is not None and dense[i] >= 0.8)
+        out.append((x, bool(ok)))
+    return {"supported_share": sum(ok for _, ok in out) / len(out), "sentences": out, "bad_citations": bad}
 
 
 def sources_md(hits: list[tuple[Chunk, float]]) -> str:
