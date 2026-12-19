@@ -255,7 +255,7 @@ with tab_chat:
         with st.chat_message("assistant"):
             answer = None
             if use_llm and hits:
-                with st.spinner("Thinking…"):
+                with st.spinner("Thinking… free AI tiers can take up to a minute."):
                     try:
                         answer = rag.generate(engine, question, hits, f"{mod['title']}: {last}" if last else None,
                                               history, llm_key)

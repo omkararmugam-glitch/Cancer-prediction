@@ -287,9 +287,9 @@ def gemini_model(key: str) -> str:
         return _gemini_model_cache[key]
     import requests
 
-    chosen = "gemini-2.5-flash"
+    chosen = "gemini-flash-latest"
     try:
-        r = requests.get(f"{_GEMINI_URL}/models", params={"key": key, "pageSize": 200}, timeout=20)
+        r = requests.get(f"{_GEMINI_URL}/models", params={"pageSize": 200}, headers={"x-goog-api-key": key}, timeout=20)
         r.raise_for_status()
         names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
                  if "generateContent" in m.get("supportedGenerationMethods", [])]
@@ -311,9 +311,13 @@ def ask_gemini(question, hits, prediction, history=None, key=None) -> str:
     contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
                 for m in _history(history)]
     contents.append({"role": "user", "parts": [{"text": _prompt(question, hits, prediction)}]})
-    r = requests.post(f"{_GEMINI_URL}/models/{gemini_model(key)}:generateContent", params={"key": key},
+    model = gemini_model(key)
+    config = {"temperature": 0.2, "maxOutputTokens": 2048}
+    if re.match(r"gemini-([3-9]|flash-latest)", model):
+        config["thinkingConfig"] = {"thinkingLevel": "low"}  # much faster; the answer is grounded in passages
+    r = requests.post(f"{_GEMINI_URL}/models/{model}:generateContent", headers={"x-goog-api-key": key},
                       json={"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
-                            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048}}, timeout=90)
+                            "generationConfig": config}, timeout=120)
     _check(r)
     cands = r.json().get("candidates", [])
     text = "".join(p.get("text", "") for c in cands[:1] for p in c.get("content", {}).get("parts", []))
