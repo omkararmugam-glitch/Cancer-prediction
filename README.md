@@ -49,8 +49,18 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
 
 - **Knowledge base:** `knowledge/*.md`, one curated file per cancer type, written from NCI, American Cancer
   Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
-- **Retrieval:** each `##` section is a chunk; TF-IDF search restricted to the current module, boosted for the
-  predicted class and for the kind of question asked (causes, care, doctor…). Works offline.
+- **Retrieval: hybrid + corrective RAG**, all free and on CPU:
+  1. *Hybrid search*: BM25 keyword search, semantic search with
+     [WordLlama](https://github.com/dleemiller/WordLlama) embeddings (a 16 MB model that ships inside the pip
+     package, so nothing is downloaded), and metadata ranking (predicted class, kind of question: causes, care,
+     doctor…). The three rankings are merged with reciprocal rank fusion (RRF).
+  2. *Corrective step*: every passage is graded for relevance (meaning similarity plus keyword overlap);
+     weak ones are dropped, and if nothing passes the assistant says the answer isn't in the knowledge base
+     instead of guessing. Passages written for a different class (e.g. "no tumor" when you ask about glioma)
+     are filtered out.
+  3. `python tests/rag_eval.py` scores retrieval on 30 tuning questions and `--held-out` on 15 unseen ones
+     (93% correct top passage on the held-out set, vs 80% for the earlier TF-IDF version; all off-topic
+     questions rejected).
 - **Answer engines** (pick one in the sidebar):
 
   | Engine | Cost | Setup |
