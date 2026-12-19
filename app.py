@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 
 from common import build_model, eval_tf
 from config import MODELS, MODULES, ROOT
@@ -155,15 +155,62 @@ def show_explanation(pred, n, prob):
         st.caption("Sources: " + " · ".join(f"[{n_}]({u})" for n_, u in sections[0][1].sources) if sections else "")
         st.info(rag.DISCLAIMER, icon="ℹ️")
 
+MAX_SIDE = 1600  # larger images are shrunk: the model sees 224 px anyway and display stays fast
+
+
+def to_rgb(img):
+    """Any PIL image (phone photo, 16-bit, palette, CMYK, transparent) -> upright 8-bit RGB."""
+    img = ImageOps.exif_transpose(img)  # phone photos are often stored sideways
+    if img.mode in ("I;16", "I;16B", "I;16L", "I", "F"):  # 16/32-bit scans: rescale instead of clipping
+        arr = np.asarray(img, dtype=np.float32)
+        lo, hi = np.percentile(arr, (0.5, 99.5))
+        img = Image.fromarray((np.clip((arr - lo) / max(hi - lo, 1e-6), 0, 1) * 255).astype(np.uint8))
+    if img.mode in ("RGBA", "LA", "P"):
+        img = img.convert("RGBA")
+        bg = Image.new("RGBA", img.size, (0, 0, 0, 255))  # transparent areas become black, like a scan background
+        img = Image.alpha_composite(bg, img)
+    img = img.convert("RGB")
+    if max(img.size) > MAX_SIDE:
+        img.thumbnail((MAX_SIDE, MAX_SIDE))
+    return img
+
+
+def read_dicom(data):
+    """DICOM scan -> RGB image: middle frame of multi-frame files, VOI/window applied, MONOCHROME1 inverted."""
+    import pydicom
+    from pydicom.pixels import apply_voi_lut
+
+    ds = pydicom.dcmread(io.BytesIO(data))
+    arr = ds.pixel_array
+    frames = int(getattr(ds, "NumberOfFrames", 1) or 1)
+    if frames > 1:
+        arr = arr[frames // 2]
+    if getattr(ds, "SamplesPerPixel", 1) == 1:
+        try:
+            arr = apply_voi_lut(arr, ds)
+        except Exception:
+            pass
+    arr = arr.astype(np.float32)
+    arr = (arr - arr.min()) / max(1e-6, float(arr.max() - arr.min())) * 255
+    if getattr(ds, "PhotometricInterpretation", "") == "MONOCHROME1":
+        arr = 255 - arr  # MONOCHROME1 stores bright as low values
+    return to_rgb(Image.fromarray(arr.astype(np.uint8)))
+
+
 def read_upload(f):
-    """Open an uploaded image; DICOM (.dcm) is supported when pydicom is installed."""
+    """Open an uploaded image or DICOM file; raises ValueError with a readable message."""
     data = f.getvalue()
-    if f.name.lower().endswith(".dcm"):
-        import pydicom
-        arr = pydicom.dcmread(io.BytesIO(data)).pixel_array.astype(np.float32)
-        arr = (arr - arr.min()) / max(1e-6, float(arr.max() - arr.min())) * 255
-        return Image.fromarray(arr.astype(np.uint8)).convert("RGB")
-    return Image.open(io.BytesIO(data)).convert("RGB")
+    if not data:
+        raise ValueError("the file is empty")
+    if f.name.lower().endswith(".dcm") or data[128:132] == b"DICM":
+        try:
+            return read_dicom(data)
+        except Exception as e:
+            raise ValueError(f"not a readable DICOM image ({e})") from e
+    try:
+        return to_rgb(Image.open(io.BytesIO(data)))
+    except Exception as e:
+        raise ValueError("not a supported image, or the file is damaged") from e
 
 
 with tab_an:
@@ -180,15 +227,16 @@ with tab_an:
             try:
                 images.append((f.name, read_upload(f)))
             except Exception as e:  # unreadable or corrupt file
-                st.error(f"Could not read **{f.name}**: {e}")
+                st.error(f"Could not read **{f.name}**: {e}.")
     elif source == "Camera":
         shot = st.camera_input("Take a photo", key=f"cam_{key}")
         if shot:
-            images.append(("camera photo", Image.open(shot).convert("RGB")))
+            images.append(("camera photo", to_rgb(Image.open(shot))))
     else:
         samples = sorted((ROOT / "samples" / key).glob("*"))
         pick = st.selectbox("Held-out test image (never seen in training)", [p.name for p in samples], key=f"s_{key}")
-        images.append((f"sample: {pick}", Image.open(ROOT / "samples" / key / pick).convert("RGB")))
+        if pick:
+            images.append((f"sample: {pick}", Image.open(ROOT / "samples" / key / pick).convert("RGB")))
     if not images:
         st.info(f"Upload a {mod['modality'].lower()} to get a prediction. The model expects the same kind of image it was trained on.")
 
@@ -215,6 +263,8 @@ with tab_an:
             else:
                 st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
             st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence", delta_color="off")
+            if min(img.size) < 64:
+                st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
             if probs[i] < 0.6:
                 st.warning("Low confidence. The image may be ambiguous or not the expected modality.", icon="🤔")
             st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
@@ -265,8 +315,9 @@ with tab_chat:
             answer = answer or rag.extractive_answer(hits)
             st.markdown(answer)
             src = rag.sources_md(hits)
-            with st.expander("Sources", expanded=False):
-                st.markdown(src)
+            if src:
+                with st.expander("Sources", expanded=False):
+                    st.markdown(src)
         history += [{"role": "user", "content": question}, {"role": "assistant", "content": answer, "sources": src}]
     if history and st.button("Clear chat", key=f"clr_{key}"):
         st.session_state[hist_key] = []

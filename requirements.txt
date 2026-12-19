@@ -10,7 +10,7 @@ opencv-python-headless>=4.9
 pandas
 numpy
 pillow
-pydicom
+pydicom>=3.0
 rank-bm25
 wordllama>=0.4  # free 16 MB embedding model bundled in the package
 anthropic>=2.0  # optional: Claude-written answers in the assistant
