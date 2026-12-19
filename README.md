@@ -13,7 +13,7 @@ Eight computer-vision models, one Streamlit app:
 | 🧫 Colon cancer | H&E histopathology | Adenocarcinoma, Benign | LC25000, 1,000/class |
 | 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Normal | Hospital oral-cavity photos (Shaz-5/oral-cancer-classification) |
 
-Each model is an **EfficientNet-B0** pretrained on ImageNet and fine-tuned on its dataset
+Each model is an **EfficientNet** (B0, or B2/ensembles for brain, breast, lung CT and oral) pretrained on ImageNet and fine-tuned on its dataset
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
 The app shows the predicted class, a combined *cancer probability* with an adjustable alert
 threshold, a **Grad-CAM** heatmap, optional test-time augmentation, image upload (multi-file drag-and-drop incl. DICOM, camera, or built-in samples) with CSV export,
@@ -21,18 +21,31 @@ and a performance tab (confusion matrix, training curve, per-class report).
 
 ## Test-set results (held-out 10%, never used for training or model selection)
 
-| Module | Accuracy | Macro F1 | Cancer AUC | Sensitivity | Specificity | Test images |
-|---|---|---|---|---|---|---|
-| Brain MRI | 96.7% | 96.6% | 0.999 | 98.9% | 100.0% | 305 |
-| Skin | 90.3% | 90.2% | 0.968 | 90.0% | 90.6% | 330 |
-| Breast ultrasound | 87.3% | 86.5% | 0.954 | 85.7% | 94.8% | 79 |
-| Lung CT | 96.3% | 92.3% | 1.000 | 100.0% | 100.0% | 107 |
-| Kidney CT | 99.7% | 99.7% | 1.000 | 99.0% | 100.0% | 396 |
-| Lung histopathology | 99.7% | 99.7% | 1.000 | 100.0% | 100.0% | 298 |
-| Colon histopathology | 100.0% | 100.0% | 1.000 | 100.0% | 100.0% | 199 |
-| Oral photo | 77.1% | 64.1% | 1.000 | 100.0% | 100.0% | 48 |
+| Module | Model | Accuracy | Macro F1 | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images |
+|---|---|---|---|---|---|---|---|---|
+| Brain MRI | B2 + B0 | 97.0% | 96.9% | 0.998 | 98.9% | 100.0% | 0.50 | 305 |
+| Skin | B0 | 90.3% | 90.2% | 0.968 | 90.0% | 90.6% | 0.50 | 330 |
+| Breast ultrasound | B2 | 91.1% | 91.7% | 0.964 | 90.5% | 89.7% | 0.20 | 79 |
+| Lung CT | B2 | 96.3% | 92.8% | 1.000 | 100.0% | 100.0% | 0.50 | 107 |
+| Kidney CT | B0 | 99.7% | 99.7% | 1.000 | 99.0% | 100.0% | 0.50 | 396 |
+| Lung histopathology | B0 | 99.7% | 99.7% | 1.000 | 100.0% | 100.0% | 0.50 | 298 |
+| Colon histopathology | B0 | 100.0% | 100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 |
+| Oral photo | B2 + B0 | 75.0% | 62.1% | 1.000 | 95.2% | 100.0% | 0.50 | 48 |
 
-*Cancer AUC / sensitivity / specificity treat the tumor or malignant classes as positive (threshold 0.5).*
+*Cancer AUC / sensitivity / specificity treat the tumor or malignant classes as positive, at the alert threshold shown.*
+
+**Model upgrade (Dec 2026).** Brain, breast, lung CT and oral were retrained with EfficientNet-B2 at 288 px.
+`tools/build_ensemble.py` then picks, **using only the validation split**, between the original B0, the B2, or
+their average, and picks an alert threshold that flags ≥95% of validation cancers. Test images were never used
+for any choice. Test-set change: brain 96.7% → 97.0%, breast 87.3% → 91.1% (cancers caught 85.7% → 90.5%),
+lung CT 96.3% → 96.3% (macro-F1 92.3% → 92.8%), oral 77.1% → 75.0% (validation set of 47 images is too small to
+choose reliably; pre-cancer vs cancer remains the hard case). `python tests/evaluate_test_images.py` re-scores
+the `test_images/` folder with the app's exact pipeline (220/237 = 93%).
+
+**Why not 100%?** The remaining errors are genuinely hard cases: glioma vs meningioma on a single slice, benign vs
+malignant breast masses that radiologists also send to biopsy, and pre-cancer vs cancer mouth lesions with only 66
+pre-cancer photos to learn from. The 100% modules (kidney, lung and colon tissue) are inflated by near-duplicate
+images in their datasets. Reaching 100% here would require training on the test images, which only fakes the score.
 
 ## Run the app
 

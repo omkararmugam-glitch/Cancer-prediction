@@ -12,7 +12,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
-from common import build_model, eval_tf  # noqa: E402
+from common import build_model, make_eval_tf  # noqa: E402
 from config import MODELS, MODULES  # noqa: E402
 
 FOLDER_TO_MODULE = {"brain_mri": "brain", "skin_lesion": "skin", "breast_ultrasound": "breast", "lung_ct": "lung",
@@ -24,7 +24,7 @@ _src = (ROOT / "app.py").read_text()
 _fns = [n for n in ast.parse(_src).body if (isinstance(n, ast.FunctionDef) and n.name in
         ("to_rgb", "read_dicom", "read_upload", "predict")) or
         (isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "MAX_SIDE")]
-APP = {"io": io, "np": np, "Image": Image, "ImageOps": ImageOps, "torch": torch, "eval_tf": eval_tf}
+APP = {"io": io, "np": np, "Image": Image, "ImageOps": ImageOps, "torch": torch}
 exec(compile(ast.Module(_fns, []), "app.py", "exec"), APP)
 
 
@@ -50,18 +50,23 @@ def main():
             continue
         meta = json.loads((MODELS / f"{key}.json").read_text())
         classes, positive = meta["classes"], meta["positive"]
-        model = build_model(len(classes)); model.load_state_dict(torch.load(MODELS / f"{key}.pt", map_location="cpu")); model.eval()
+        members = []
+        for sp in meta.get("members") or [{"file": f"{key}.pt", "arch": "efficientnet_b0", "img": 224}]:
+            m = build_model(len(classes), arch=sp["arch"])
+            m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))
+            members.append((m.eval(), make_eval_tf(sp["img"])))
+        thr = meta.get("threshold", 0.5)
         by_name = {c.lower().replace(" ", "_"): c for c in classes}
         per_class = defaultdict(lambda: [0, 0])
         tp = fn = tn = fp = 0
         for cdir in sorted(p for p in folder.iterdir() if p.is_dir()):
             true = by_name[cdir.name]
             for f in sorted(cdir.iterdir()):
-                probs = APP["predict"](model, APP["read_upload"](Upload(f)), not a.no_tta)
+                probs = APP["predict"](members, APP["read_upload"](Upload(f)), not a.no_tta)
                 pred = classes[int(probs.argmax())]
                 risk = float(sum(probs[classes.index(c)] for c in positive))
                 per_class[true][0] += pred == true; per_class[true][1] += 1
-                is_cancer, flagged = true in positive, risk >= 0.5
+                is_cancer, flagged = true in positive, risk >= thr
                 tp += is_cancer and flagged; fn += is_cancer and not flagged
                 tn += (not is_cancer) and not flagged; fp += (not is_cancer) and flagged
                 rows.append({"module": key, "file": f"{folder.name}/{cdir.name}/{f.name}", "true": true,

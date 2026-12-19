@@ -7,7 +7,7 @@ import numpy as np, torch, torch.nn as nn
 from PIL import Image
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, roc_auc_score, f1_score
 from config import MODULES, DATA, MODELS, SPLITS
-from common import build_model, eval_tf, train_tf
+from common import build_model, make_eval_tf, train_tf
 
 torch.set_num_threads(4)
 
@@ -41,14 +41,18 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weights", default=str(MODELS.parent.parent / "effb0.pth"))
+    ap.add_argument("--arch", default="efficientnet_b0")
+    ap.add_argument("--img", type=int, default=224)
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. _b2 (keeps the existing model)")
     a = ap.parse_args()
     m = MODULES[a.module]; classes = list(m["dirs"])
     mk = lambda s, tf, sh: torch.utils.data.DataLoader(DS(a.module, s, tf), a.bs, shuffle=sh, num_workers=4, persistent_workers=True)
-    tr, va, te = mk("train", train_tf(a.module), True), mk("val", eval_tf, False), mk("test", eval_tf, False)
+    etf = make_eval_tf(a.img)
+    tr, va, te = mk("train", train_tf(a.module, a.img), True), mk("val", etf, False), mk("test", etf, False)
 
     counts = np.bincount([y for _, y in tr.dataset.rows], minlength=len(classes))
     w = torch.tensor(counts.sum() / (len(classes) * counts), dtype=torch.float32)  # balance rare classes
-    model = build_model(len(classes), a.weights)
+    model = build_model(len(classes), a.weights, a.arch)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(tr), pct_start=0.15)
     crit = nn.CrossEntropyLoss(weight=w, label_smoothing=0.05)
@@ -64,14 +68,15 @@ def main():
         hist.append({"epoch": ep + 1, "loss": tot / len(tr.dataset), "val_acc": accuracy_score(y, p.argmax(1)), "val_f1": f1})
         print(f"[{a.module}] ep{ep+1} loss {hist[-1]['loss']:.3f} val_acc {hist[-1]['val_acc']:.3f} f1 {f1:.3f} {time.time()-t0:.0f}s", flush=True)
         if f1 > best:
-            best = f1; torch.save(model.state_dict(), MODELS / f"{a.module}.pt")
+            best = f1; torch.save(model.state_dict(), MODELS / f"{a.module}{a.tag}.pt")
 
-    model.load_state_dict(torch.load(MODELS / f"{a.module}.pt"))
+    model.load_state_dict(torch.load(MODELS / f"{a.module}{a.tag}.pt"))
+    pv, yv = predict(model, va)
     p, y = predict(model, te); yh = p.argmax(1)
     pos = [classes.index(c) for c in m["positive"]]
     ybin, pbin = np.isin(y, pos), p[:, pos].sum(1)
     metrics = {
-        "arch": "efficientnet_b0", "classes": classes, "positive": m["positive"],
+        "arch": a.arch, "img": a.img, "classes": classes, "positive": m["positive"],
         "n_train": len(tr.dataset), "n_val": len(va.dataset), "n_test": len(te.dataset),
         "test_accuracy": accuracy_score(y, yh), "test_macro_f1": f1_score(y, yh, average="macro"),
         "test_cancer_auc": roc_auc_score(ybin, pbin),
@@ -81,7 +86,8 @@ def main():
         "report": classification_report(y, yh, target_names=classes, output_dict=True),
         "history": hist,
     }
-    json.dump(metrics, open(MODELS / f"{a.module}.json", "w"), indent=1)
+    json.dump(metrics, open(MODELS / f"{a.module}{a.tag}.json", "w"), indent=1)
+    np.savez(MODELS / f"{a.module}{a.tag}_probs.npz", val=pv, val_y=yv, test=p, test_y=y)  # for ensembling
     print(json.dumps({k: v for k, v in metrics.items() if k.startswith("test")}, indent=1))
 
 

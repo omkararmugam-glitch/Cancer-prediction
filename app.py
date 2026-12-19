@@ -10,7 +10,7 @@ import streamlit as st
 import torch
 from PIL import Image, ImageOps
 
-from common import build_model, eval_tf
+from common import build_model, make_eval_tf
 from config import MODELS, MODULES, ROOT
 from gradcam import gradcam, overlay
 import rag
@@ -29,10 +29,15 @@ def knowledge_base():
 
 @st.cache_resource(show_spinner="Loading model…")
 def load(key):
+    """Returns ([(model, transform), ...], meta). Several members = an ensemble whose probabilities are averaged."""
     meta = json.loads((MODELS / f"{key}.json").read_text())
-    model = build_model(len(meta["classes"]))
-    model.load_state_dict(torch.load(MODELS / f"{key}.pt", map_location="cpu"))
-    return model.eval(), meta
+    specs = meta.get("members") or [{"file": f"{key}.pt", "arch": "efficientnet_b0", "img": 224}]
+    members = []
+    for sp in specs:
+        m = build_model(len(meta["classes"]), arch=sp["arch"])
+        m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))
+        members.append((m.eval(), make_eval_tf(sp["img"])))
+    return members, meta
 
 
 def available():
@@ -40,12 +45,15 @@ def available():
 
 
 @torch.no_grad()
-def predict(model, img, tta):
-    x = eval_tf(img).unsqueeze(0)
-    p = model(x).softmax(1)
-    if tta:  # average with a horizontally flipped copy
-        p = (p + model(torch.flip(x, dims=[3])).softmax(1)) / 2
-    return p[0].numpy()
+def predict(members, img, tta):
+    probs = []
+    for model, tf in members:
+        x = tf(img).unsqueeze(0)
+        p = model(x).softmax(1)
+        if tta:  # average with a horizontally flipped copy
+            p = (p + model(torch.flip(x, dims=[3])).softmax(1)) / 2
+        probs.append(p[0])
+    return torch.stack(probs).mean(0).numpy()
 
 
 # ---------------------------------------------------------------- charts
@@ -98,13 +106,14 @@ if not ready:
     st.stop()
 key = st.sidebar.radio("Detection module", ready, format_func=lambda k: f"{MODULES[k]['icon']}  {MODULES[k]['title']}")
 mod = MODULES[key]
-model, meta = load(key)
+members, meta = load(key)
 classes, positive = meta["classes"], meta["positive"]
 
 st.sidebar.divider()
 show_cam = st.sidebar.toggle("Grad-CAM heatmap", value=True, help="Highlights the regions that most influenced the prediction.")
 tta = st.sidebar.toggle("Test-time augmentation", value=True, help="Averages predictions over the image and its mirror.")
-thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, 0.50, 0.05,
+thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, float(meta.get("threshold", 0.5)), 0.05,
+                           key=f"thr_{key}",
                            help="Flag the image when the summed probability of the cancer classes reaches this value. "
                                 "Lower = more sensitive, more false alarms.")
 st.sidebar.divider()
@@ -242,7 +251,7 @@ with tab_an:
 
     summary = []
     for name, img in images:
-        probs = predict(model, img, tta)
+        probs = predict(members, img, tta)
         i = int(probs.argmax()); pred = classes[i]
         risk = float(sum(probs[classes.index(c)] for c in positive))
         flagged = risk >= thresh
@@ -254,8 +263,8 @@ with tab_an:
         a, b, c = st.columns([1, 1, 1.2])
         a.image(img, caption="Input", width="stretch")
         if show_cam:
-            x = eval_tf(img).unsqueeze(0).requires_grad_(False)
-            cam = gradcam(model, x, i)
+            cam_model, cam_tf = members[0]
+            cam = gradcam(cam_model, cam_tf(img).unsqueeze(0), i)
             b.image(overlay(np.array(img), cam), caption=f"Grad-CAM for “{pred}”", width="stretch")
         with c:
             if flagged:
@@ -324,7 +333,10 @@ with tab_chat:
         st.rerun()
 
 with tab_perf:
-    st.caption(f"EfficientNet-B0 fine-tuned from ImageNet. Trained on {meta['n_train']} images, "
+    arch_name = {"efficientnet_b0": "EfficientNet-B0", "efficientnet_b2": "EfficientNet-B2"}
+    model_desc = " + ".join(arch_name.get(m["arch"], m["arch"]) for m in meta.get("members", [{"arch": "efficientnet_b0"}]))
+    st.caption(f"{model_desc}{' ensemble' if len(meta.get('members', [])) > 1 else ''} fine-tuned from ImageNet. "
+               f"Default cancer alert threshold {meta.get('threshold', 0.5):.2f} (chosen on validation images). Trained on {meta['n_train']} images, "
                f"model selected on {meta['n_val']}, scored once on {meta['n_test']} held-out test images.")
     m = st.columns(5)
     m[0].metric("Test accuracy", f"{meta['test_accuracy']:.1%}")
