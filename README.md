@@ -51,10 +51,22 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
 - **Retrieval:** each `##` section is a chunk; TF-IDF search restricted to the current module, boosted for the
   predicted class and for the kind of question asked (causes, care, doctor…). Works offline.
-- **Generation (optional):** with an Anthropic API key, Claude (`claude-opus-5-5`) writes the answer using only
-  the retrieved passages, with [n] citations. Add the key in the sidebar, as the `ANTHROPIC_API_KEY`
-  environment variable, or in Streamlit Cloud under *Settings → Secrets* as `ANTHROPIC_API_KEY = "sk-ant-..."`.
-  Without a key the assistant shows the matching passages directly.
+- **Answer engines** (pick one in the sidebar):
+
+  | Engine | Cost | Setup |
+  |---|---|---|
+  | Knowledge base only | Free, no key | Nothing. Shows the single best-matching passage, with sources. |
+  | Google Gemini | Free API key | Sign in at https://aistudio.google.com/apikey with a Google account, click **Create API key**, copy it. |
+  | Groq (Llama 3.3 70B) | Free API key | Sign up at https://console.groq.com/keys, click **Create API Key**, copy it. |
+  | Ollama | Free, runs locally | Install from https://ollama.com, run `ollama pull llama3.2`, keep Ollama open, then run the app on the same computer. Does not work on Streamlit Cloud. |
+  | Claude (Anthropic) | Paid | Key from https://console.anthropic.com. |
+
+  Paste the key into the sidebar, or store it so you don't have to: on Streamlit Cloud open your app's
+  **Settings → Secrets** and add `GEMINI_API_KEY = "..."` (or `GROQ_API_KEY`, `ANTHROPIC_API_KEY`); locally,
+  put the same line in `.streamlit/secrets.toml` (never commit that file). The app then picks that engine by
+  default. Optional overrides: `GEMINI_MODEL`, `GROQ_MODEL`, `OLLAMA_MODEL`, `OLLAMA_HOST`.
+  The AI engines answer only from the retrieved passages, with [n] citations; if one fails (bad key, rate
+  limit), the app falls back to the free knowledge-base answer. Free tiers have daily limits.
 - To extend it, edit or add Markdown files in `knowledge/` (keep the `module:`, `sources:` header and `Tags:` lines).
 
 Not medical advice: the assistant gives general information and always points to a specialist.

@@ -15,7 +15,7 @@ A glioma is a tumor that starts in the glial (supporting) cells of the brain or 
 
 ## Glioma: causes and risk factors
 Tags: glioma cause risk
-In most people the cause of a glioma is unknown; it arises from DNA changes in glial cells. Known risk factors are: previous radiation to the head (for example radiotherapy for another cancer), increasing age (most common in adults 45–65, though some types affect children), and rare inherited syndromes such as neurofibromatosis, Li-Fraumeni syndrome and tuberous sclerosis. Mobile phone use, diet and head injury have not been shown to cause gliomas.
+In most people the cause of a glioma is unknown; it arises from DNA changes in glial cells. Known risk factors are: previous radiation to the head (for example radiotherapy for another cancer), increasing age (most common in adults 45–65, though some types affect children), and rare inherited syndromes such as neurofibromatosis, Li-Fraumeni syndrome and tuberous sclerosis. Most gliomas are not inherited: only a small share (roughly 5%) run in families or are linked to these inherited syndromes, so relatives of a patient usually do not need special screening unless a syndrome is suspected. Mobile phone use, diet and head injury have not been shown to cause gliomas.
 
 ## Meningioma: what it is and why it happens
 Tags: meningioma cause risk

@@ -109,12 +109,21 @@ thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, 0.50, 0.05,
                                 "Lower = more sensitive, more false alarms.")
 st.sidebar.divider()
 st.sidebar.markdown("**🩺 AI health assistant**")
-user_key = st.sidebar.text_input("Anthropic API key (optional)", type="password",
-                                 help="Lets Claude write personalised answers from the knowledge base. "
-                                      "Without a key the assistant shows the matching passages directly. "
-                                      "The key is only kept for this browser session.")
-llm_key = user_key or rag.api_key()
-st.sidebar.caption("✨ Claude answers enabled" if llm_key else "📚 Offline mode: answers quote the knowledge base")
+engines = list(rag.ENGINES)
+engine = st.sidebar.selectbox("Answer engine", engines, index=engines.index(rag.default_engine()),
+                              help="The free knowledge-base mode needs nothing. Gemini and Groq give free API keys; "
+                                   "Ollama runs a model on your own computer. See the README for setup.")
+provider, key_env, needs_key = rag.ENGINES[engine]
+llm_key = None
+if needs_key:
+    typed = st.sidebar.text_input(f"{engine.split(' (')[0]} API key", type="password",
+                                  help=f"Or set {key_env} in Streamlit secrets. Kept only for this browser session.")
+    llm_key = typed or rag.secret(key_env)
+    if not llm_key:
+        st.sidebar.caption("Add a key to turn this on. Until then answers come from the knowledge base.")
+use_llm = provider == "ollama" or (provider != "kb" and bool(llm_key))
+st.sidebar.caption(f"✨ AI answers via {engine.split(' (')[0]}" if use_llm else
+                   "📚 Free mode: answers quote the curated knowledge base")
 st.sidebar.divider()
 st.sidebar.warning("**Research demo, not a medical device.** Results must not be used for diagnosis. "
                    "Always consult a qualified clinician.", icon="⚠️")
@@ -131,15 +140,15 @@ def show_explanation(pred, n, prob):
     sections = kb.explain(key, pred)
     used = [(c, 1.0) for _, c in sections]
     with st.expander(f"🩺 About “{pred}”: why it happens, what to do, who to consult", expanded=(n == 0)):
-        if llm_key and st.button("✨ Personalised explanation from Claude", key=f"llm_{key}_{n}"):
+        if use_llm and st.button(f"✨ Personalised explanation ({engine.split(' (')[0]})", key=f"llm_{key}_{n}"):
             q = (f"The image was classified as '{pred}' ({prob:.0%} confidence) by the {mod['title']} model. "
                  "Explain what this means, why it happens, recommendations and next steps, how to take care, "
                  "and which specialist to consult.")
-            with st.spinner("Asking Claude…"):
+            with st.spinner("Writing explanation…"):
                 try:
-                    st.markdown(rag.ask_claude(q, used, f"{mod['title']}: {pred}", key=llm_key))
+                    st.markdown(rag.generate(engine, q, used, f"{mod['title']}: {pred}", key=llm_key))
                 except Exception as e:
-                    st.warning(f"Claude is unavailable ({type(e).__name__}); showing the knowledge base instead.")
+                    st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). The knowledge base is shown below.")
         for label, c in sections:
             st.markdown(f"**{label}**")
             st.markdown(c.text)
@@ -242,20 +251,21 @@ with tab_chat:
     if question:
         with st.chat_message("user"):
             st.markdown(question)
-        hits = kb.search(f"{last or ''} {question}", key, last, k=5)
+        hits = kb.search(question, key, last)
         with st.chat_message("assistant"):
             answer = None
-            if llm_key:
+            if use_llm and hits:
                 with st.spinner("Thinking…"):
                     try:
-                        answer = rag.ask_claude(question, hits, f"{mod['title']}: {last}" if last else None,
-                                                [{"role": h["role"], "content": h["content"]} for h in history], llm_key)
+                        answer = rag.generate(engine, question, hits, f"{mod['title']}: {last}" if last else None,
+                                              history, llm_key)
                     except Exception as e:
-                        st.warning(f"Claude is unavailable ({type(e).__name__}); answering from the knowledge base.")
+                        st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). "
+                                   "Answering from the knowledge base.")
             answer = answer or rag.extractive_answer(hits)
             st.markdown(answer)
             src = rag.sources_md(hits)
-            with st.expander("Sources"):
+            with st.expander("Sources", expanded=False):
                 st.markdown(src)
         history += [{"role": "user", "content": question}, {"role": "assistant", "content": answer, "sources": src}]
     if history and st.button("Clear chat", key=f"clr_{key}"):
