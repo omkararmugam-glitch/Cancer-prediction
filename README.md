@@ -65,12 +65,12 @@ So this project now evaluates the way a clinic would see it:
 | Colon cancer (histopathology) | 1981 | 489 | 94.5% | 0.034 → 0.000 | 100.0% | 100.0% |
 | Oral cancer (mouth photo) | 466 | 434 | 10.4% | 0.169 → 0.190 | 100.0% | 74.5% |
 
-**5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once)
+**5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once; lung CT and breast 8 epochs on both sources, oral 12)
 
 | Module | 5-fold group CV accuracy | Macro F1 | Cancer AUC | Images |
 |---|---|---|---|---|
-| Lung cancer (CT) | 78.8% ± 8.2% | 61.0% ± 5.0% | 0.982 ± 0.025 | 1054 |
-| Breast cancer (ultrasound) | 82.8% ± 2.3% | 81.4% ± 2.1% | 0.944 ± 0.031 | 779 |
+| Lung cancer (CT) | 84.1% ± 7.6% | 63.5% ± 8.4% | 0.993 ± 0.006 | 1901 |
+| Breast cancer (ultrasound) | 83.2% ± 1.4% | 79.3% ± 2.4% | 0.906 ± 0.021 | 2654 |
 | Oral cancer (mouth photo) | 76.0% ± 2.2% | 62.6% ± 2.6% | 0.987 ± 0.010 | 466 |
 
 **Scores per hospital / data source** (`tools/per_source.py`, same test split as above)
@@ -100,7 +100,7 @@ The fix for the weak modules was **a second hospital**, not a bigger network: lu
 models transfer badly (breast AUC 0.97 at home, 0.71 on BUS-BRA), which is why both sources are now trained on
 together. Two cautions: the Chest CT-Scan part scores 100%, which is more likely a dataset shortcut than skill, and
 the lung CT *benign* class (about 120 images from few patients) is almost never predicted, so lung CT macro F1 is only
-0.60. Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%).
+0.60. Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%). With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
 
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
