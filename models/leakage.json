@@ -603,19 +603,32 @@
   }
  },
  "breast": {
-  "images": 779,
-  "groups": 615,
+  "old_model_on_old_test": {
+   "n": 79,
+   "accuracy": 0.9114,
+   "macro_f1": 0.9169,
+   "cancer_auc": 0.9639
+  },
+  "old_model_on_clean_remnant": {
+   "n": 56,
+   "accuracy": 0.9107,
+   "macro_f1": 0.9267,
+   "cancer_auc": 0.9667
+  },
+  "added_after_random_split": 1875,
+  "images": 2654,
+  "groups": 1679,
   "largest_group": 7,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": null,
+  "published_groups": "BUS-BRA patient ids",
   "old_test_with_near_copy_in_train": 0.2911,
   "old_test_sharing_group_with_train": 0.2911,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 623,
-   "val": 78,
-   "test": 78
+   "train": 2123,
+   "val": 265,
+   "test": 266
   },
   "old_test_clean": [
    "breast_raw/data/clean/benign/benign (170).png",
@@ -674,43 +687,9 @@
    "breast_raw/data/clean/normal/normal (75).png",
    "breast_raw/data/clean/normal/normal (87).png",
    "breast_raw/data/clean/normal/normal (73).png"
-  ],
-  "old_model_on_old_test": {
-   "n": 79,
-   "accuracy": 0.9114,
-   "macro_f1": 0.9169,
-   "cancer_auc": 0.9639
-  },
-  "old_model_on_clean_remnant": {
-   "n": 56,
-   "accuracy": 0.9107,
-   "macro_f1": 0.9267,
-   "cancer_auc": 0.9667
-  }
+  ]
  },
  "lung": {
-  "images": 1054,
-  "groups": 160,
-  "largest_group": 39,
-  "threshold_ncc": 0.95,
-  "rotations_checked": false,
-  "published_groups": null,
-  "old_test_with_near_copy_in_train": 0.9252,
-  "old_test_sharing_group_with_train": 0.9439,
-  "new_test_with_near_copy_in_train": 0.0,
-  "split_sizes": {
-   "train": 843,
-   "val": 105,
-   "test": 106
-  },
-  "old_test_clean": [
-   "lung_raw/Bengin cases/Bengin case (89).jpg",
-   "lung_raw/Bengin cases/Bengin case (101).jpg",
-   "lung_raw/Bengin cases/Bengin case (114).jpg",
-   "lung_raw/Malignant cases/Malignant case (109).jpg",
-   "lung_raw/Malignant cases/Malignant case (527).jpg",
-   "lung_raw/Normal cases/Normal case (349).jpg"
-  ],
   "old_model_on_old_test": {
    "n": 107,
    "accuracy": 0.9626,
@@ -722,7 +701,30 @@
    "accuracy": 0.8333,
    "macro_f1": 0.8222,
    "cancer_auc": 1.0
-  }
+  },
+  "added_after_random_split": 847,
+  "images": 1901,
+  "groups": 954,
+  "largest_group": 39,
+  "threshold_ncc": 0.95,
+  "rotations_checked": false,
+  "published_groups": null,
+  "old_test_with_near_copy_in_train": 0.9252,
+  "old_test_sharing_group_with_train": 0.9439,
+  "new_test_with_near_copy_in_train": 0.0,
+  "split_sizes": {
+   "train": 1521,
+   "val": 190,
+   "test": 190
+  },
+  "old_test_clean": [
+   "lung_raw/Bengin cases/Bengin case (89).jpg",
+   "lung_raw/Bengin cases/Bengin case (101).jpg",
+   "lung_raw/Bengin cases/Bengin case (114).jpg",
+   "lung_raw/Malignant cases/Malignant case (109).jpg",
+   "lung_raw/Malignant cases/Malignant case (527).jpg",
+   "lung_raw/Normal cases/Normal case (349).jpg"
+  ]
  },
  "kidney": {
   "images": 3944,

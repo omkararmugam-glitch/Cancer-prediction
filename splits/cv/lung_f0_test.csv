@@ -1,213 +1,381 @@
 path,label
-lung_raw/Bengin cases/Bengin case (70).jpg,0
-lung_raw/Bengin cases/Bengin case (76).jpg,0
-lung_raw/Bengin cases/Bengin case (73).jpg,0
-lung_raw/Bengin cases/Bengin case (28).jpg,0
-lung_raw/Bengin cases/Bengin case (83).jpg,0
-lung_raw/Bengin cases/Bengin case (71).jpg,0
-lung_raw/Bengin cases/Bengin case (67).jpg,0
-lung_raw/Bengin cases/Bengin case (69).jpg,0
-lung_raw/Bengin cases/Bengin case (81).jpg,0
-lung_raw/Bengin cases/Bengin case (77).jpg,0
-lung_raw/Bengin cases/Bengin case (52).jpg,0
-lung_raw/Bengin cases/Bengin case (79).jpg,0
-lung_raw/Bengin cases/Bengin case (78).jpg,0
-lung_raw/Bengin cases/Bengin case (66).jpg,0
-lung_raw/Bengin cases/Bengin case (82).jpg,0
-lung_raw/Malignant cases/Malignant case (269).jpg,1
-lung_raw/Malignant cases/Malignant case (194).jpg,1
-lung_raw/Malignant cases/Malignant case (11).jpg,1
-lung_raw/Malignant cases/Malignant case (50).jpg,1
-lung_raw/Malignant cases/Malignant case (272).jpg,1
-lung_raw/Malignant cases/Malignant case (540).jpg,1
-lung_raw/Malignant cases/Malignant case (150).jpg,1
-lung_raw/Malignant cases/Malignant case (144).jpg,1
-lung_raw/Malignant cases/Malignant case (52).jpg,1
-lung_raw/Malignant cases/Malignant case (142).jpg,1
-lung_raw/Malignant cases/Malignant case (273).jpg,1
-lung_raw/Malignant cases/Malignant case (550).jpg,1
-lung_raw/Malignant cases/Malignant case (460).jpg,1
-lung_raw/Malignant cases/Malignant case (188).jpg,1
-lung_raw/Malignant cases/Malignant case (539).jpg,1
-lung_raw/Malignant cases/Malignant case (549).jpg,1
-lung_raw/Malignant cases/Malignant case (191).jpg,1
-lung_raw/Malignant cases/Malignant case (270).jpg,1
-lung_raw/Malignant cases/Malignant case (548).jpg,1
-lung_raw/Malignant cases/Malignant case (18).jpg,1
-lung_raw/Malignant cases/Malignant case (45).jpg,1
-lung_raw/Malignant cases/Malignant case (17).jpg,1
-lung_raw/Malignant cases/Malignant case (276).jpg,1
-lung_raw/Malignant cases/Malignant case (286).jpg,1
-lung_raw/Malignant cases/Malignant case (51).jpg,1
-lung_raw/Malignant cases/Malignant case (278).jpg,1
-lung_raw/Malignant cases/Malignant case (541).jpg,1
-lung_raw/Malignant cases/Malignant case (279).jpg,1
-lung_raw/Malignant cases/Malignant case (155).jpg,1
-lung_raw/Malignant cases/Malignant case (545).jpg,1
-lung_raw/Malignant cases/Malignant case (266).jpg,1
-lung_raw/Malignant cases/Malignant case (83).jpg,1
-lung_raw/Malignant cases/Malignant case (274).jpg,1
-lung_raw/Malignant cases/Malignant case (143).jpg,1
-lung_raw/Malignant cases/Malignant case (186).jpg,1
-lung_raw/Malignant cases/Malignant case (263).jpg,1
-lung_raw/Malignant cases/Malignant case (267).jpg,1
-lung_raw/Malignant cases/Malignant case (84).jpg,1
-lung_raw/Malignant cases/Malignant case (12).jpg,1
-lung_raw/Malignant cases/Malignant case (262).jpg,1
-lung_raw/Malignant cases/Malignant case (151).jpg,1
-lung_raw/Malignant cases/Malignant case (275).jpg,1
-lung_raw/Malignant cases/Malignant case (546).jpg,1
-lung_raw/Malignant cases/Malignant case (15).jpg,1
-lung_raw/Malignant cases/Malignant case (287).jpg,1
-lung_raw/Malignant cases/Malignant case (49).jpg,1
-lung_raw/Malignant cases/Malignant case (190).jpg,1
-lung_raw/Malignant cases/Malignant case (459).jpg,1
-lung_raw/Malignant cases/Malignant case (145).jpg,1
-lung_raw/Malignant cases/Malignant case (193).jpg,1
-lung_raw/Malignant cases/Malignant case (154).jpg,1
-lung_raw/Malignant cases/Malignant case (44).jpg,1
-lung_raw/Malignant cases/Malignant case (149).jpg,1
-lung_raw/Malignant cases/Malignant case (268).jpg,1
-lung_raw/Malignant cases/Malignant case (147).jpg,1
-lung_raw/Malignant cases/Malignant case (192).jpg,1
-lung_raw/Malignant cases/Malignant case (461).jpg,1
-lung_raw/Malignant cases/Malignant case (86).jpg,1
-lung_raw/Malignant cases/Malignant case (48).jpg,1
-lung_raw/Malignant cases/Malignant case (13).jpg,1
-lung_raw/Malignant cases/Malignant case (85).jpg,1
-lung_raw/Normal cases/Normal case (120).jpg,2
-lung_raw/Normal cases/Normal case (233).jpg,2
-lung_raw/Normal cases/Normal case (391).jpg,2
-lung_raw/Normal cases/Normal case (244).jpg,2
+lung_raw/Bengin cases/Bengin case (40).jpg,0
+lung_raw/Bengin cases/Bengin case (10).jpg,0
+lung_raw/Bengin cases/Bengin case (11).jpg,0
+lung_raw/Bengin cases/Bengin case (39).jpg,0
+lung_raw/Bengin cases/Bengin case (38).jpg,0
+lung_raw/Bengin cases/Bengin case (24).jpg,0
+lung_raw/Bengin cases/Bengin case (13).jpg,0
+lung_raw/Bengin cases/Bengin case (36).jpg,0
+lung_raw/Bengin cases/Bengin case (41).jpg,0
+lung_raw/Bengin cases/Bengin case (88).jpg,0
+lung_raw/Bengin cases/Bengin case (12).jpg,0
+lung_raw/Bengin cases/Bengin case (37).jpg,0
+lung_raw/Bengin cases/Bengin case (86).jpg,0
+lung_raw/Bengin cases/Bengin case (87).jpg,0
+lung_raw/Malignant cases/Malignant case (497).jpg,1
+lung_raw/Malignant cases/Malignant case (229).jpg,1
+lung_raw/Malignant cases/Malignant case (167).jpg,1
+lung_raw/Malignant cases/Malignant case (498).jpg,1
+lung_raw/Malignant cases/Malignant case (172).jpg,1
+lung_raw/Malignant cases/Malignant case (357).jpg,1
+lung_raw/Malignant cases/Malignant case (237).jpg,1
+lung_raw/Malignant cases/Malignant case (432).jpg,1
+lung_raw/Malignant cases/Malignant case (178).jpg,1
+lung_raw/Malignant cases/Malignant case (431).jpg,1
+lung_raw/Malignant cases/Malignant case (55).jpg,1
+lung_raw/Malignant cases/Malignant case (174).jpg,1
+lung_raw/Malignant cases/Malignant case (230).jpg,1
+lung_raw/Malignant cases/Malignant case (359).jpg,1
+lung_raw/Malignant cases/Malignant case (173).jpg,1
+lung_raw/Malignant cases/Malignant case (427).jpg,1
+lung_raw/Malignant cases/Malignant case (364).jpg,1
+lung_raw/Malignant cases/Malignant case (244).jpg,1
+lung_raw/Malignant cases/Malignant case (439).jpg,1
+lung_raw/Malignant cases/Malignant case (495).jpg,1
+lung_raw/Malignant cases/Malignant case (238).jpg,1
+lung_raw/Malignant cases/Malignant case (228).jpg,1
+lung_raw/Malignant cases/Malignant case (435).jpg,1
+lung_raw/Malignant cases/Malignant case (496).jpg,1
+lung_raw/Malignant cases/Malignant case (361).jpg,1
+lung_raw/Malignant cases/Malignant case (239).jpg,1
+lung_raw/Malignant cases/Malignant case (429).jpg,1
+lung_raw/Malignant cases/Malignant case (233).jpg,1
+lung_raw/Malignant cases/Malignant case (428).jpg,1
+lung_raw/Malignant cases/Malignant case (355).jpg,1
+lung_raw/Malignant cases/Malignant case (168).jpg,1
+lung_raw/Malignant cases/Malignant case (234).jpg,1
+lung_raw/Malignant cases/Malignant case (356).jpg,1
+lung_raw/Malignant cases/Malignant case (362).jpg,1
+lung_raw/Malignant cases/Malignant case (243).jpg,1
+lung_raw/Malignant cases/Malignant case (235).jpg,1
+lung_raw/Malignant cases/Malignant case (352).jpg,1
+lung_raw/Malignant cases/Malignant case (363).jpg,1
+lung_raw/Malignant cases/Malignant case (242).jpg,1
+lung_raw/Malignant cases/Malignant case (354).jpg,1
+lung_raw/Malignant cases/Malignant case (240).jpg,1
+lung_raw/Malignant cases/Malignant case (176).jpg,1
+lung_raw/Malignant cases/Malignant case (360).jpg,1
+lung_raw/Malignant cases/Malignant case (434).jpg,1
+lung_raw/Malignant cases/Malignant case (58).jpg,1
+lung_raw/Malignant cases/Malignant case (57).jpg,1
+lung_raw/Malignant cases/Malignant case (169).jpg,1
+lung_raw/Malignant cases/Malignant case (430).jpg,1
+lung_raw/Normal cases/Normal case (204).jpg,2
+lung_raw/Normal cases/Normal case (170).jpg,2
+lung_raw/Normal cases/Normal case (205).jpg,2
 lung_raw/Normal cases/Normal case (338).jpg,2
-lung_raw/Normal cases/Normal case (239).jpg,2
-lung_raw/Normal cases/Normal case (240).jpg,2
+lung_raw/Normal cases/Normal case (165).jpg,2
+lung_raw/Normal cases/Normal case (318).jpg,2
 lung_raw/Normal cases/Normal case (336).jpg,2
-lung_raw/Normal cases/Normal case (252).jpg,2
-lung_raw/Normal cases/Normal case (245).jpg,2
+lung_raw/Normal cases/Normal case (114).jpg,2
+lung_raw/Normal cases/Normal case (316).jpg,2
+lung_raw/Normal cases/Normal case (172).jpg,2
+lung_raw/Normal cases/Normal case (160).jpg,2
+lung_raw/Normal cases/Normal case (214).jpg,2
 lung_raw/Normal cases/Normal case (337).jpg,2
-lung_raw/Normal cases/Normal case (250).jpg,2
-lung_raw/Normal cases/Normal case (237).jpg,2
-lung_raw/Normal cases/Normal case (231).jpg,2
-lung_raw/Normal cases/Normal case (116).jpg,2
-lung_raw/Normal cases/Normal case (394).jpg,2
-lung_raw/Normal cases/Normal case (388).jpg,2
-lung_raw/Normal cases/Normal case (24).jpg,2
-lung_raw/Normal cases/Normal case (235).jpg,2
-lung_raw/Normal cases/Normal case (400).jpg,2
-lung_raw/Normal cases/Normal case (253).jpg,2
-lung_raw/Normal cases/Normal case (119).jpg,2
-lung_raw/Normal cases/Normal case (392).jpg,2
-lung_raw/Normal cases/Normal case (65).jpg,2
-lung_raw/Normal cases/Normal case (395).jpg,2
-lung_raw/Normal cases/Normal case (401).jpg,2
-lung_raw/Normal cases/Normal case (23).jpg,2
-lung_raw/Normal cases/Normal case (115).jpg,2
-lung_raw/Normal cases/Normal case (247).jpg,2
-lung_raw/Normal cases/Normal case (393).jpg,2
-lung_raw/Normal cases/Normal case (241).jpg,2
-lung_raw/Normal cases/Normal case (305).jpg,2
-lung_raw/Normal cases/Normal case (246).jpg,2
-lung_raw/Normal cases/Normal case (169).jpg,2
+lung_raw/Normal cases/Normal case (216).jpg,2
+lung_raw/Normal cases/Normal case (213).jpg,2
+lung_raw/Normal cases/Normal case (294).jpg,2
+lung_raw/Normal cases/Normal case (284).jpg,2
+lung_raw/Normal cases/Normal case (206).jpg,2
+lung_raw/Normal cases/Normal case (289).jpg,2
+lung_raw/Normal cases/Normal case (285).jpg,2
+lung_raw/Normal cases/Normal case (320).jpg,2
+lung_raw/Normal cases/Normal case (99).jpg,2
+lung_raw/Normal cases/Normal case (295).jpg,2
+lung_raw/Normal cases/Normal case (207).jpg,2
+lung_raw/Normal cases/Normal case (166).jpg,2
 lung_raw/Normal cases/Normal case (343).jpg,2
-lung_raw/Normal cases/Normal case (22).jpg,2
-lung_raw/Normal cases/Normal case (234).jpg,2
-lung_raw/Normal cases/Normal case (21).jpg,2
+lung_raw/Normal cases/Normal case (164).jpg,2
 lung_raw/Normal cases/Normal case (342).jpg,2
-lung_raw/Normal cases/Normal case (389).jpg,2
-lung_raw/Normal cases/Normal case (232).jpg,2
-lung_raw/Normal cases/Normal case (398).jpg,2
+lung_raw/Normal cases/Normal case (288).jpg,2
+lung_raw/Normal cases/Normal case (171).jpg,2
+lung_raw/Normal cases/Normal case (296).jpg,2
+lung_raw/Normal cases/Normal case (203).jpg,2
+lung_raw/Normal cases/Normal case (167).jpg,2
+lung_raw/Normal cases/Normal case (281).jpg,2
 lung_raw/Normal cases/Normal case (341).jpg,2
+lung_raw/Normal cases/Normal case (208).jpg,2
 lung_raw/Normal cases/Normal case (340).jpg,2
+lung_raw/Normal cases/Normal case (218).jpg,2
+lung_raw/Normal cases/Normal case (100).jpg,2
 lung_raw/Normal cases/Normal case (339).jpg,2
-lung_raw/Normal cases/Normal case (399).jpg,2
-lung_raw/Normal cases/Normal case (249).jpg,2
-lung_raw/Normal cases/Normal case (306).jpg,2
-lung_raw/Normal cases/Normal case (248).jpg,2
-lung_raw/Normal cases/Normal case (390).jpg,2
-lung_raw/Normal cases/Normal case (397).jpg,2
-lung_raw/Normal cases/Normal case (118).jpg,2
-lung_raw/Normal cases/Normal case (238).jpg,2
-lung_raw/Normal cases/Normal case (242).jpg,2
-lung_raw/Normal cases/Normal case (387).jpg,2
-lung_raw/Bengin cases/Bengin case (84).jpg,0
-lung_raw/Bengin cases/Bengin case (102).jpg,0
-lung_raw/Bengin cases/Bengin case (68).jpg,0
-lung_raw/Malignant cases/Malignant case (14).jpg,1
-lung_raw/Malignant cases/Malignant case (271).jpg,1
-lung_raw/Malignant cases/Malignant case (156).jpg,1
-lung_raw/Malignant cases/Malignant case (277).jpg,1
-lung_raw/Normal cases/Normal case (117).jpg,2
-lung_raw/Normal cases/Normal case (66).jpg,2
-lung_raw/Normal cases/Normal case (121).jpg,2
-lung_raw/Normal cases/Normal case (396).jpg,2
-lung_raw/Normal cases/Normal case (386).jpg,2
-lung_raw/Bengin cases/Bengin case (80).jpg,0
-lung_raw/Bengin cases/Bengin case (101).jpg,0
-lung_raw/Bengin cases/Bengin case (74).jpg,0
-lung_raw/Malignant cases/Malignant case (153).jpg,1
-lung_raw/Malignant cases/Malignant case (187).jpg,1
-lung_raw/Malignant cases/Malignant case (552).jpg,1
-lung_raw/Malignant cases/Malignant case (544).jpg,1
-lung_raw/Malignant cases/Malignant case (10).jpg,1
-lung_raw/Malignant cases/Malignant case (109).jpg,1
-lung_raw/Malignant cases/Malignant case (46).jpg,1
-lung_raw/Malignant cases/Malignant case (146).jpg,1
-lung_raw/Malignant cases/Malignant case (189).jpg,1
-lung_raw/Malignant cases/Malignant case (47).jpg,1
-lung_raw/Normal cases/Normal case (236).jpg,2
-lung_raw/Normal cases/Normal case (251).jpg,2
-lung_raw/Malignant cases/Malignant case (406).jpg,1
-lung_raw/Malignant cases/Malignant case (386).jpg,1
-lung_raw/Malignant cases/Malignant case (409).jpg,1
-lung_raw/Malignant cases/Malignant case (383).jpg,1
-lung_raw/Malignant cases/Malignant case (397).jpg,1
-lung_raw/Malignant cases/Malignant case (381).jpg,1
-lung_raw/Malignant cases/Malignant case (389).jpg,1
-lung_raw/Malignant cases/Malignant case (390).jpg,1
-lung_raw/Malignant cases/Malignant case (402).jpg,1
-lung_raw/Malignant cases/Malignant case (391).jpg,1
-lung_raw/Malignant cases/Malignant case (407).jpg,1
-lung_raw/Malignant cases/Malignant case (394).jpg,1
-lung_raw/Malignant cases/Malignant case (411).jpg,1
-lung_raw/Malignant cases/Malignant case (392).jpg,1
-lung_raw/Malignant cases/Malignant case (388).jpg,1
-lung_raw/Malignant cases/Malignant case (382).jpg,1
-lung_raw/Malignant cases/Malignant case (410).jpg,1
-lung_raw/Malignant cases/Malignant case (399).jpg,1
-lung_raw/Malignant cases/Malignant case (387).jpg,1
-lung_raw/Malignant cases/Malignant case (400).jpg,1
-lung_raw/Malignant cases/Malignant case (398).jpg,1
-lung_raw/Malignant cases/Malignant case (404).jpg,1
-lung_raw/Malignant cases/Malignant case (401).jpg,1
-lung_raw/Malignant cases/Malignant case (405).jpg,1
-lung_raw/Malignant cases/Malignant case (414).jpg,1
-lung_raw/Malignant cases/Malignant case (412).jpg,1
-lung_raw/Malignant cases/Malignant case (396).jpg,1
-lung_raw/Malignant cases/Malignant case (403).jpg,1
-lung_raw/Malignant cases/Malignant case (413).jpg,1
-lung_raw/Normal cases/Normal case (354).jpg,2
+lung_raw/Normal cases/Normal case (162).jpg,2
+lung_raw/Normal cases/Normal case (163).jpg,2
+lung_raw/Normal cases/Normal case (159).jpg,2
+lung_raw/Normal cases/Normal case (283).jpg,2
+lung_raw/Normal cases/Normal case (211).jpg,2
+lung_raw/Normal cases/Normal case (321).jpg,2
+lung_raw/Normal cases/Normal case (282).jpg,2
+lung_raw/Normal cases/Normal case (217).jpg,2
+lung_raw/Normal cases/Normal case (317).jpg,2
+lung_raw/Normal cases/Normal case (209).jpg,2
+lung_raw/Bengin cases/Bengin case (22).jpg,0
+lung_raw/Malignant cases/Malignant case (433).jpg,1
+lung_raw/Malignant cases/Malignant case (54).jpg,1
+lung_raw/Malignant cases/Malignant case (358).jpg,1
+lung_raw/Malignant cases/Malignant case (246).jpg,1
+lung_raw/Malignant cases/Malignant case (53).jpg,1
+lung_raw/Malignant cases/Malignant case (353).jpg,1
+lung_raw/Malignant cases/Malignant case (179).jpg,1
+lung_raw/Malignant cases/Malignant case (175).jpg,1
+lung_raw/Normal cases/Normal case (212).jpg,2
+lung_raw/Normal cases/Normal case (315).jpg,2
+lung_raw/Normal cases/Normal case (215).jpg,2
+lung_raw/Normal cases/Normal case (219).jpg,2
+lung_raw/Normal cases/Normal case (161).jpg,2
+lung_raw/Normal cases/Normal case (280).jpg,2
+lung_raw/Bengin cases/Bengin case (21).jpg,0
+lung_raw/Bengin cases/Bengin case (25).jpg,0
+lung_raw/Malignant cases/Malignant case (241).jpg,1
+lung_raw/Malignant cases/Malignant case (436).jpg,1
+lung_raw/Malignant cases/Malignant case (437).jpg,1
+lung_raw/Malignant cases/Malignant case (177).jpg,1
+lung_raw/Malignant cases/Malignant case (245).jpg,1
+lung_raw/Malignant cases/Malignant case (56).jpg,1
+lung_raw/Malignant cases/Malignant case (231).jpg,1
+lung_raw/Malignant cases/Malignant case (438).jpg,1
+lung_raw/Malignant cases/Malignant case (232).jpg,1
+lung_raw/Malignant cases/Malignant case (236).jpg,1
+lung_raw/Normal cases/Normal case (158).jpg,2
+lung_raw/Normal cases/Normal case (314).jpg,2
+lung_raw/Normal cases/Normal case (286).jpg,2
+lung_raw/Normal cases/Normal case (322).jpg,2
+lung_raw/Normal cases/Normal case (323).jpg,2
+lung_raw/Normal cases/Normal case (292).jpg,2
+lung_raw/Normal cases/Normal case (319).jpg,2
+lung_raw/Normal cases/Normal case (290).jpg,2
+lung_raw/Normal cases/Normal case (313).jpg,2
+lung_raw/Normal cases/Normal case (287).jpg,2
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000005 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000005 (9).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000013 (8).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000014 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000015 (10).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000015 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000015 (9).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000017 (6).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000021 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000021 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000022 (8).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000023 (9).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000024 (6).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000025 (6).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000027 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000035 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000049 (9).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000059 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000065 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000068 (10).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000075 (5).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000084 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000085 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000093 (10).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000093 (6).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000097 (2).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000098 (8).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000102 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000104 (4).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000119 (6).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/ad11.png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/ad12.png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/ad2.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000002.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000009 (4).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000016 (3).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000027 (2).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000034 (2).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000046.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000059 (4).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000063.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000076 (3).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000078 (3).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000078 (4).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000089.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000095 (2).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000095.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000106 (2).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000143.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/l2.png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000007.png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000013 (6).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000016 (3).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000027 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000038 (7).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000046 (5).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000046 (7).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000057 (4).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000058.png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000065 (5).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000066 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000067 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000077 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000077 (4).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000079 (7).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000083 (6).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000090 (6).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000093.png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000099 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000106 (5).png,1
+chestct_raw/valid/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000109 (3).png,1
+chestct_raw/valid/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000111 (2).png,1
+chestct_raw/valid/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000114 (10).png,1
+chestct_raw/valid/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000117.png,1
+chestct_raw/valid/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000113.png,1
+chestct_raw/valid/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000115 (3).png,1
+chestct_raw/valid/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000120.png,1
+chestct_raw/valid/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000128.png,1
+chestct_raw/valid/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000131.png,1
+chestct_raw/valid/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000114 (4).png,1
+chestct_raw/valid/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000118 (4).png,1
+chestct_raw/test/adenocarcinoma/000114 (5).png,1
+chestct_raw/test/adenocarcinoma/000115.png,1
+chestct_raw/test/adenocarcinoma/000116 (5).png,1
+chestct_raw/test/adenocarcinoma/000116 (7).png,1
+chestct_raw/test/adenocarcinoma/000119 (5).png,1
+chestct_raw/test/adenocarcinoma/000120.png,1
+chestct_raw/test/adenocarcinoma/000121.png,1
+chestct_raw/test/adenocarcinoma/000123 (9).png,1
+chestct_raw/test/adenocarcinoma/000124 (6).png,1
+chestct_raw/test/adenocarcinoma/000124 (9).png,1
+chestct_raw/test/adenocarcinoma/000127 (5).png,1
+chestct_raw/test/adenocarcinoma/000128 (5).png,1
+chestct_raw/test/adenocarcinoma/000134 (2).png,1
+chestct_raw/test/adenocarcinoma/000136 (8).png,1
+chestct_raw/test/adenocarcinoma/000139 (5).png,1
+chestct_raw/test/adenocarcinoma/000139 (9).png,1
+chestct_raw/test/adenocarcinoma/000146 (3).png,1
+chestct_raw/test/adenocarcinoma/000149 (4).png,1
+chestct_raw/test/adenocarcinoma/000155.png,1
+chestct_raw/test/adenocarcinoma/000158 (6).png,1
+chestct_raw/test/adenocarcinoma/000161 (4).png,1
+chestct_raw/test/adenocarcinoma/000163 (3).png,1
+chestct_raw/test/adenocarcinoma/000167 (3).png,1
+chestct_raw/test/large.cell.carcinoma/000113.png,1
+chestct_raw/test/large.cell.carcinoma/000130.png,1
+chestct_raw/test/large.cell.carcinoma/000133.png,1
+chestct_raw/test/large.cell.carcinoma/000141.png,1
+chestct_raw/test/large.cell.carcinoma/000147 (2).png,1
+chestct_raw/test/large.cell.carcinoma/000149.png,1
+chestct_raw/test/large.cell.carcinoma/000163.png,1
+chestct_raw/test/large.cell.carcinoma/000172 (2).png,1
+chestct_raw/test/large.cell.carcinoma/000173 (2).png,1
+chestct_raw/test/squamous.cell.carcinoma/000114 (3).png,1
+chestct_raw/test/squamous.cell.carcinoma/000115 (4).png,1
+chestct_raw/test/squamous.cell.carcinoma/000119.png,1
+chestct_raw/test/squamous.cell.carcinoma/000134 (5).png,1
+chestct_raw/test/squamous.cell.carcinoma/000136 (6).png,1
+chestct_raw/test/squamous.cell.carcinoma/000139 (4).png,1
+chestct_raw/test/squamous.cell.carcinoma/000141 (2).png,1
+chestct_raw/test/squamous.cell.carcinoma/000141 (4).png,1
+chestct_raw/test/squamous.cell.carcinoma/000149 (4).png,1
+chestct_raw/test/squamous.cell.carcinoma/000156 (2).png,1
+chestct_raw/test/squamous.cell.carcinoma/000157 (6).png,1
+chestct_raw/test/squamous.cell.carcinoma/000163 (4).png,1
+chestct_raw/test/squamous.cell.carcinoma/000163 (6).png,1
+chestct_raw/train/normal/11 (2) - Copy.png,2
+chestct_raw/train/normal/11 - Copy (2) - Copy.png,2
+chestct_raw/train/normal/11 - Copy (3).png,2
+chestct_raw/train/normal/11 - Copy - Copy.png,2
+chestct_raw/train/normal/12 - Copy (2) - Copy.png,2
+chestct_raw/train/normal/13 (2) - Copy.png,2
+chestct_raw/train/normal/13 - Copy (2) - Copy.png,2
+chestct_raw/train/normal/16 (2) - Copy.png,2
+chestct_raw/train/normal/16 - Copy (3).png,2
+chestct_raw/train/normal/16 - Copy - Copy.png,2
+chestct_raw/train/normal/2 - Copy (2) - Copy.png,2
+chestct_raw/train/normal/2 - Copy (3).png,2
+chestct_raw/train/normal/4 - Copy (2) - Copy.png,2
+chestct_raw/test/normal/normal.png,2
+lung_raw/Bengin cases/Bengin case (17).jpg,0
 lung_raw/Normal cases/Normal case (11).jpg,2
 lung_raw/Normal cases/Normal case (8).jpg,2
 lung_raw/Normal cases/Normal case (10).jpg,2
-lung_raw/Normal cases/Normal case (352).jpg,2
 lung_raw/Normal cases/Normal case (13).jpg,2
-lung_raw/Normal cases/Normal case (346).jpg,2
-lung_raw/Normal cases/Normal case (353).jpg,2
-lung_raw/Normal cases/Normal case (291).jpg,2
-lung_raw/Normal cases/Normal case (351).jpg,2
 lung_raw/Normal cases/Normal case (12).jpg,2
-lung_raw/Malignant cases/Malignant case (384).jpg,1
-lung_raw/Malignant cases/Malignant case (408).jpg,1
-lung_raw/Malignant cases/Malignant case (385).jpg,1
-lung_raw/Normal cases/Normal case (348).jpg,2
-lung_raw/Normal cases/Normal case (345).jpg,2
-lung_raw/Malignant cases/Malignant case (393).jpg,1
-lung_raw/Malignant cases/Malignant case (395).jpg,1
-lung_raw/Normal cases/Normal case (350).jpg,2
-lung_raw/Normal cases/Normal case (347).jpg,2
 lung_raw/Normal cases/Normal case (9).jpg,2
-lung_raw/Normal cases/Normal case (279).jpg,2
-lung_raw/Normal cases/Normal case (293).jpg,2
-lung_raw/Malignant cases/Malignant case (82).jpg,1
-lung_raw/Normal cases/Normal case (385).jpg,2
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000022.png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000026 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000071 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/ad18.png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000066 (2).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000057 (5).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000057 (7).png,1
+chestct_raw/valid/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000117 (6).png,1
+chestct_raw/valid/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000119 (5).png,1
+chestct_raw/test/adenocarcinoma/000158 (3).png,1
+chestct_raw/test/large.cell.carcinoma/000172.png,1
+chestct_raw/test/large.cell.carcinoma/000173.png,1
+chestct_raw/test/squamous.cell.carcinoma/000115 (5).png,1
+lung_raw/Bengin cases/Bengin case (26).jpg,0
+lung_raw/Bengin cases/Bengin case (29).jpg,0
+lung_raw/Malignant cases/Malignant case (303).jpg,1
+lung_raw/Malignant cases/Malignant case (311).jpg,1
+lung_raw/Malignant cases/Malignant case (316).jpg,1
+lung_raw/Malignant cases/Malignant case (320).jpg,1
+lung_raw/Malignant cases/Malignant case (314).jpg,1
+lung_raw/Malignant cases/Malignant case (283).jpg,1
+lung_raw/Malignant cases/Malignant case (295).jpg,1
+lung_raw/Malignant cases/Malignant case (321).jpg,1
+lung_raw/Malignant cases/Malignant case (301).jpg,1
+lung_raw/Malignant cases/Malignant case (307).jpg,1
+lung_raw/Malignant cases/Malignant case (293).jpg,1
+lung_raw/Malignant cases/Malignant case (300).jpg,1
+lung_raw/Malignant cases/Malignant case (281).jpg,1
+lung_raw/Malignant cases/Malignant case (304).jpg,1
+lung_raw/Malignant cases/Malignant case (319).jpg,1
+lung_raw/Malignant cases/Malignant case (309).jpg,1
+lung_raw/Malignant cases/Malignant case (305).jpg,1
+lung_raw/Malignant cases/Malignant case (291).jpg,1
+lung_raw/Malignant cases/Malignant case (280).jpg,1
+lung_raw/Malignant cases/Malignant case (318).jpg,1
+lung_raw/Malignant cases/Malignant case (299).jpg,1
+lung_raw/Malignant cases/Malignant case (288).jpg,1
+lung_raw/Malignant cases/Malignant case (297).jpg,1
+lung_raw/Malignant cases/Malignant case (282).jpg,1
+lung_raw/Malignant cases/Malignant case (296).jpg,1
+lung_raw/Malignant cases/Malignant case (315).jpg,1
+lung_raw/Malignant cases/Malignant case (298).jpg,1
+lung_raw/Malignant cases/Malignant case (308).jpg,1
+lung_raw/Malignant cases/Malignant case (317).jpg,1
+lung_raw/Malignant cases/Malignant case (310).jpg,1
+lung_raw/Malignant cases/Malignant case (290).jpg,1
+lung_raw/Malignant cases/Malignant case (294).jpg,1
+lung_raw/Malignant cases/Malignant case (302).jpg,1
+lung_raw/Malignant cases/Malignant case (292).jpg,1
+lung_raw/Malignant cases/Malignant case (322).jpg,1
+lung_raw/Malignant cases/Malignant case (312).jpg,1
+lung_raw/Malignant cases/Malignant case (289).jpg,1
+lung_raw/Normal cases/Normal case (173).jpg,2
+lung_raw/Malignant cases/Malignant case (313).jpg,1
+lung_raw/Malignant cases/Malignant case (306).jpg,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000009 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000044 (9).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000083 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000085 (10).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000085 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000091 (7).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000097 (3).png,1
+chestct_raw/train/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000101 (7).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000023 (2).png,1
+chestct_raw/train/large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa/000093 (3).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000004 (7).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000048 (7).png,1
+chestct_raw/train/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000103.png,1
+chestct_raw/valid/adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib/000109 (4).png,1
+chestct_raw/valid/squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa/000108 (3).png,1
+chestct_raw/test/adenocarcinoma/000141 (2).png,1
+chestct_raw/test/adenocarcinoma/000149 (2).png,1
+chestct_raw/test/adenocarcinoma/000158 (5).png,1
+chestct_raw/test/adenocarcinoma/000174 (4).png,1
+chestct_raw/test/large.cell.carcinoma/000131 (2).png,1
+chestct_raw/test/large.cell.carcinoma/000136 (2).png,1
+chestct_raw/test/squamous.cell.carcinoma/000127.png,1
+chestct_raw/train/normal/18 (2) - Copy.png,2
+chestct_raw/train/normal/18 - Copy (2) - Copy.png,2
+chestct_raw/train/normal/18 - Copy (3).png,2
+chestct_raw/train/normal/18 - Copy - Copy.png,2
+chestct_raw/train/normal/2 (2) - Copy.png,2
+chestct_raw/train/normal/21 - Copy (2) - Copy.png,2
+chestct_raw/test/normal/21.png,2

@@ -33,36 +33,36 @@
  },
  "breast": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.4338,
-   "model_balanced_accuracy": 0.7152,
+   "probe_balanced_accuracy": 0.54,
+   "model_balanced_accuracy": 0.8263,
    "chance": 0.3333,
    "top_features": [
-    "p75",
-    "p25",
-    "height"
+    "file_kb",
+    "width",
+    "p75"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": 0.2429,
+   "randomisation_rank_correlation": 0.1352,
    "images": 20
   }
  },
  "lung": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.8374,
-   "model_balanced_accuracy": 0.6626,
+   "probe_balanced_accuracy": 0.7342,
+   "model_balanced_accuracy": 0.6591,
    "chance": 0.3333,
    "top_features": [
     "file_kb",
-    "p50",
+    "edges",
     "p25"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": 0.3598,
+   "randomisation_rank_correlation": 0.2633,
    "images": 20,
-   "lung_focus_score": 0.1582,
-   "lung_area_share": 0.1138,
+   "lung_focus_score": 0.1633,
+   "lung_area_share": 0.1568,
    "lung_masks_found": 20
   }
  },

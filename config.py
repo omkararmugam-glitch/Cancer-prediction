@@ -41,12 +41,14 @@ MODULES = {
         "icon": "🎗️",
         "modality": "Breast ultrasound image",
         "dirs": {
-            "Benign": ["breast_raw/data/clean/benign"],
-            "Malignant": ["breast_raw/data/clean/malignant"],
+            # second hospital: BUS-BRA (Brazil, 1,064 patients; benign and malignant only)
+            "Benign": ["breast_raw/data/clean/benign", "busbra_raw/benign"],
+            "Malignant": ["breast_raw/data/clean/malignant", "busbra_raw/malignant"],
             "Normal": ["breast_raw/data/clean/normal"],
         },
         "positive": ["Malignant"],
-        "source": "BUSI – Breast Ultrasound Images Dataset (Al-Dhabyani et al., 2020), via https://github.com/ristonestorovic1989/busi-breast-cancer-ai",
+        "source": "BUSI – Breast Ultrasound Images Dataset (Al-Dhabyani et al., 2020, Egypt), via https://github.com/ristonestorovic1989/busi-breast-cancer-ai, "
+                  "plus BUS-BRA (Gómez-Flores et al., 2024, Brazil, MIT-style licence in licenses/BUSBRA_LICENSE.txt, cite doi:10.1002/mp.16812), via https://zenodo.org/records/8231412",
         "about": "Classifies a breast ultrasound image as normal, benign mass or malignant mass.",
     },
     "lung": {
@@ -55,11 +57,17 @@ MODULES = {
         "modality": "Chest CT slice",
         "dirs": {
             "Benign": ["lung_raw/Bengin cases"],
-            "Malignant": ["lung_raw/Malignant cases"],
-            "Normal": ["lung_raw/Normal cases"],
+            # second hospital/source: "Chest CT-Scan images" (cancer and normal only, no benign class)
+            "Malignant": ["lung_raw/Malignant cases"] + [f"chestct_raw/{s}/{c}" for s in ("train", "valid", "test") for c in (
+                "adenocarcinoma", "large.cell.carcinoma", "squamous.cell.carcinoma",
+                "adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib", "large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa",
+                "squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa")],
+            "Normal": ["lung_raw/Normal cases"] + [f"chestct_raw/{s}/normal" for s in ("train", "valid", "test")],
         },
         "positive": ["Malignant"],
-        "source": "IQ-OTH/NCCD lung cancer dataset, via https://github.com/hamdalla93/The-IQ-OTHNCCD-lung-cancer-dataset",
+        "source": "IQ-OTH/NCCD lung cancer dataset (Iraq), via https://github.com/hamdalla93/The-IQ-OTHNCCD-lung-cancer-dataset, "
+                  "plus the 'Chest CT-Scan images' set (a second source; cancer and normal), via "
+                  "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning",
         "about": "Classifies a chest CT slice as normal, benign nodule or malignant nodule.",
     },
     "kidney": {

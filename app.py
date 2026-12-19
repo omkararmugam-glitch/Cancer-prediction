@@ -14,6 +14,7 @@ from common import build_model, make_eval_tf
 from config import MODELS, MODULES, ROOT
 from gradcam import gradcam, overlay
 import rag
+import report_pdf
 import trust
 
 st.set_page_config(page_title="OncoVision · Cancer detection", page_icon="🩺", layout="wide")
@@ -159,6 +160,13 @@ def performance_extras():
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         if clean.get("n", 99) < 30:
             st.caption(f"Only {clean.get('n')} old test images were leak-free, too few to score reliably.")
+    if meta.get("test_by_source"):
+        st.divider(); st.subheader("🏥 Scores per hospital / data source")
+        st.caption("This module is trained on images from more than one source. Each row scores only that source's test images.")
+        st.dataframe(pd.DataFrame([{"Source": k, "Test images": v["images"], "Accuracy": pct(v["accuracy"]),
+                                    "Cancer AUC": "–" if v["cancer_auc"] is None else f"{v['cancer_auc']:.3f}",
+                                    "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
+                                   for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
     cal = meta.get("calibration")
     if cal:
         st.divider(); st.subheader("🎯 Calibration and “not sure” answers")
@@ -185,10 +193,15 @@ def performance_extras():
         st.caption("Temperature, cut-off and alert threshold were chosen on validation images only; the test set was scored once.")
     if ext:
         st.divider(); st.subheader("🏥 Outside-hospital test")
-        st.markdown(f"Scored on **[{ext['dataset']}]({ext['url']})**, a collection the model never saw: {ext['images']} images "
-                    f"after removing {ext['removed_as_near_copies_of_ours']} near-copies of our own data.")
+        if ext.get("leave_one_out"):
+            st.markdown(f"**[{ext['dataset']}]({ext['url']})**, {ext['images']} images. {ext['note']} That earlier model had never "
+                        "seen this hospital, so this is how a single-hospital model fares elsewhere. The current model now "
+                        "learns from both sources; see the per-source scores above.")
+        else:
+            st.markdown(f"Scored on **[{ext['dataset']}]({ext['url']})**, a collection the model never saw: {ext['images']} images "
+                        f"after removing {ext['removed_as_near_copies_of_ours']} near-copies of our own data.")
         c = st.columns(4)
-        c[0].metric("Cancer AUC, outside", f"{ext['cancer_auc']:.3f}", f"{ext['cancer_auc'] - ext['internal_cancer_auc']:+.3f} vs our test set", delta_color="normal")
+        c[0].metric("Cancer AUC, outside", f"{ext['cancer_auc']:.3f}", f"{ext['cancer_auc'] - ext['internal_cancer_auc']:+.3f} vs its home test set", delta_color="normal")
         c[1].metric("Sensitivity", pct(ext["sensitivity"]))
         c[2].metric("Specificity", pct(ext["specificity"]))
         c[3].metric("Alert threshold", f"{ext['threshold']:.2f}")
@@ -418,10 +431,12 @@ with tab_an:
 
         a, b, c = st.columns([1, 1, 1.2])
         a.image(img, caption="Input", width="stretch")
+        cam_model, cam_tf = members[0]
+        cam_img = None
         if show_cam:
-            cam_model, cam_tf = members[0]
             cam = gradcam(cam_model, cam_tf(img).unsqueeze(0), i)
-            b.image(overlay(np.array(img), cam), caption=f"Grad-CAM for “{pred}”", width="stretch")
+            cam_img = overlay(np.array(img), cam)
+            b.image(cam_img, caption=f"Grad-CAM for “{pred}”", width="stretch")
         with c:
             if flagged:
                 st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
@@ -437,10 +452,9 @@ with tab_an:
                 st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
             st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
         cs = cases(key)
+        near = cs.nearest(trust.Cases.embed(cam_model, cam_tf, img)) if cs is not None else []
         if cs is not None:
             with st.expander("🗂️ Most similar training cases", expanded=False):
-                cam_model, cam_tf = members[0]
-                near = cs.nearest(trust.Cases.embed(cam_model, cam_tf, img))
                 cols = st.columns(len(near))
                 for col, (thumb, lab, sim) in zip(cols, near):
                     col.image(thumb, caption=f"{classes[lab]} · similarity {sim:.2f}", width="stretch")
@@ -449,6 +463,16 @@ with tab_an:
                 else:
                     st.caption("Confirmed training images that the model considers closest to this one, with their true labels.")
         show_explanation(pred, len(summary) - 1, probs[i], unsure)
+        try:
+            pdf = report_pdf.build(
+                module_title=mod["title"], modality=mod["modality"], image_name=name, image=img, cam=cam_img,
+                classes=classes, probs=[float(x) for x in probs], pred=pred, unsure=unsure, why=why, risk=risk,
+                threshold=thresh, positive=positive, sections=kb.explain(key, pred),
+                cases=[(t, classes[lab], sim) for t, lab, sim in near], meta=meta)
+            st.download_button("📄 Download PDF report", pdf, file_name=f"oncovision_{key}_{len(summary)}.pdf",
+                               mime="application/pdf", key=f"pdf_{key}_{len(summary)}_{name}")
+        except Exception as e:  # never let the report break the analysis itself
+            st.caption(f"PDF report unavailable ({type(e).__name__}).")
         st.session_state[f"last_pred_{key}"] = pred
         st.session_state[f"last_detail_{key}"] = f"{pred} ({probs[i]:.0%} calibrated confidence{'; the model is NOT SURE' if unsure else ''})"
 

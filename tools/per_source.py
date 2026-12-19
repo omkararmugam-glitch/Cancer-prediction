@@ -1,0 +1,32 @@
+"""Test scores per data source (hospital) for modules trained on more than one source.
+
+usage: python tools/per_source.py lung breast   -> adds "test_by_source" to models/{key}.json
+(run after tools/calibrate.py, which saves the test probabilities in models/{key}_eval.npz)
+"""
+import json
+import sys
+
+import numpy as np
+from sklearn.metrics import accuracy_score, roc_auc_score
+
+from calibrate import scale
+from evalkit import MODELS, meta, positives, split_rows
+
+NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images", "breast_raw": "BUSI (Egypt)",
+         "busbra_raw": "BUS-BRA (Brazil)"}
+
+for key in sys.argv[1:]:
+    m = meta(key); pos = positives(key, m)
+    z = np.load(MODELS / f"{key}_eval.npz")
+    p = scale(z["test_members"].mean(0), m["calibration"]["temperature"]); y = z["test_y"]
+    src = np.array([path.split("/")[0] for path, _ in split_rows(key, "test")])
+    out = {}
+    for s in np.unique(src):
+        k = src == s; yb = np.isin(y[k], pos); risk = p[k][:, pos].sum(1)
+        out[NAMES.get(s, s)] = {"images": int(k.sum()), "accuracy": round(float(accuracy_score(y[k], p[k].argmax(1))), 4),
+                                "cancer_auc": round(float(roc_auc_score(yb, risk)), 4) if 0 < yb.sum() < len(yb) else None,
+                                "sensitivity": round(float(((risk >= m["threshold"]) & yb).sum() / max(1, yb.sum())), 4),
+                                "specificity": round(float(((risk < m["threshold"]) & ~yb).sum() / max(1, (~yb).sum())), 4)}
+    m["test_by_source"] = out
+    (MODELS / f"{key}.json").write_text(json.dumps(m, indent=1))
+    print(key, json.dumps(out, indent=1))

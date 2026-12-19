@@ -10,7 +10,7 @@ for key, m in MODULES.items():
     seen = set()  # drop exact duplicate images so they cannot leak across splits
     for label, (cls, dirs) in enumerate(m["dirs"].items()):
         files = []
-        for p in sorted(p for d in dirs for p in (DATA / d).iterdir() if p.suffix.lower() in EXT):
+        for p in sorted(p for d in dirs if (DATA / d).exists() for p in (DATA / d).iterdir() if p.suffix.lower() in EXT):
             h = hashlib.md5(p.read_bytes()).hexdigest()
             if h not in seen:
                 seen.add(h); files.append(p)

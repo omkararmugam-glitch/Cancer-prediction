@@ -6,14 +6,14 @@ Eight computer-vision models, one Streamlit app:
 |---|---|---|---|
 | 🧠 Brain tumor | MRI slice | Glioma, Meningioma, Pituitary, No tumor | Brain Tumor Classification (MRI), S. Bhuvaji et al. |
 | 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset ("Skin Cancer: Malignant vs Benign") |
-| 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | BUSI (Al-Dhabyani et al., 2020) |
-| 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD |
+| 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | BUSI (Al-Dhabyani et al., 2020, Egypt) + BUS-BRA (Gómez-Flores et al., 2024, Brazil) |
+| 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD (Iraq) + Chest CT-Scan images (cancer vs normal) |
 | 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022), 1,000/class |
 | 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class |
 | 🧫 Colon cancer | H&E histopathology | Adenocarcinoma, Benign | LC25000, 1,000/class |
 | 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Normal | Hospital oral-cavity photos (Shaz-5/oral-cancer-classification) |
 
-Each model is an **EfficientNet** (B0, or B2/ensembles for brain, breast, lung CT and oral) pretrained on ImageNet and fine-tuned on its dataset
+Each model is an **EfficientNet** (B0, or B2/B0+B2 ensembles for brain, breast and lung CT) pretrained on ImageNet and fine-tuned on its dataset
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
 The app shows the predicted class, a combined *cancer probability* with an adjustable alert
 threshold, a **Grad-CAM** heatmap, optional test-time augmentation, image upload (multi-file drag-and-drop incl. DICOM, camera, or built-in samples) with CSV export,
@@ -45,8 +45,8 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B2 | 97.0% | 96.1% (n=232) | **95.4%** | 91.7%–98.3% | 1.000 | 99.3% | 100.0% | 0.50 | 303 (246) |
 | Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **89.7%** | 85.7%–93.4% | 0.967 | 98.0% | 76.7% | 0.20 | 330 (312) |
-| Breast cancer (ultrasound) | B2 | 91.1% | 91.1% (n=56) | **74.4%** | 60.7%–88.2% | 0.972 | 85.7% | 89.5% | 0.50 | 78 (61) |
-| Lung cancer (CT) | B2 | 96.3% | 83.3% (n=6) | **75.5%** | 41.5%–95.7% | 1.000 | 100.0% | 100.0% | 0.45 | 106 (16) |
+| Breast cancer (ultrasound) | B2 + B0 | 91.1% | 91.1% (n=56) | **84.6%** | 78.9%–89.8% | 0.935 | 86.4% | 89.2% | 0.35 | 266 (164) |
+| Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **90.5%** | 81.0%–97.3% | 0.991 | 96.2% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
 | Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **100.0%** | 100.0%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 (50) |
@@ -58,8 +58,8 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 3027 | 2458 | 23.9% | 0.049 → 0.018 | 93.1% | 97.9% |
 | Skin cancer (dermoscopy) | 3296 | 3175 | 5.8% | 0.035 → 0.031 | 87.3% | 94.1% |
-| Breast cancer (ultrasound) | 779 | 615 | 29.1% | 0.101 → 0.150 | 68.0% | 88.7% |
-| Lung cancer (CT) | 1054 | 160 | 94.4% | 0.203 → 0.205 | 94.3% | 75.0% |
+| Breast cancer (ultrasound) | 2654 | 1679 | 29.1% | 0.111 → 0.070 | 88.0% | 88.5% |
+| Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.083 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
 | Colon cancer (histopathology) | 1981 | 489 | 94.5% | 0.034 → 0.000 | 100.0% | 100.0% |
@@ -73,22 +73,34 @@ So this project now evaluates the way a clinic would see it:
 | Breast cancer (ultrasound) | 82.8% ± 2.3% | 81.4% ± 2.1% | 0.944 ± 0.031 | 779 |
 | Oral cancer (mouth photo) | 76.0% ± 2.2% | 62.6% ± 2.6% | 0.987 ± 0.010 | 466 |
 
-**Outside-hospital tests** (`tools/external_test.py`)
+**Scores per hospital / data source** (`tools/per_source.py`, same test split as above)
+
+| Module | Source | Test images | Accuracy | Cancer AUC | Sensitivity | Specificity |
+|---|---|---|---|---|---|---|
+| Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 82.4% | 0.976 | 90.7% | 100.0% |
+| Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
+| Breast cancer (ultrasound) | BUSI (Egypt) | 93 | 77.4% | 0.973 | 100.0% | 79.4% |
+| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 173 | 88.4% | 0.928 | 78.4% | 94.3% |
+
+**Outside-hospital tests** (`tools/external_test.py`). Lung CT and breast are *leave-one-hospital-out*: the old single-source model (IQ-OTH only, BUSI only) scored on the second source before it was merged into training.
 
 | Module | Outside dataset | Images | Cancer AUC outside (ours inside) | Sensitivity | Specificity |
 |---|---|---|---|---|---|
 | Brain tumor (MRI) | [Br35H (brain MRI, tumour vs no tumour)](https://github.com/Chamoth/DS3) | 2411 | 0.910 (1.000) | 69.4% | 97.0% |
+| Breast cancer (ultrasound) | [BUS-BRA (breast ultrasound, Brazil, 1,064 patients; benign vs malignant)](https://zenodo.org/records/8231412) | 1875 | 0.712 (0.972) | 40.9% | 88.6% |
 | Lung cancer (CT) | [Chest CT-Scan images (cancer vs normal)](https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning) | 1000 | 0.812 (1.000) | 96.7% | 56.3% |
 
 *Cancer AUC, sensitivity and specificity treat tumour/malignant (and oral pre-cancer) classes as positive, at the
 alert threshold shown, which was chosen on validation to flag at least 95% of validation cancers.*
 
 **What the numbers say.** Brain MRI, skin and the tissue slides hold up: their scores barely move once leakage is
-removed. Kidney CT drops 9 points and lung CT about 20, in line with the published audits. Breast ultrasound drops
-17 points on its single group split. The small datasets (lung CT, breast, oral) have only 16–61 test groups, so a single
-test score swings widely; the 5-fold group cross-validation is the steadier number for them: lung CT 78.8% ± 8.2%,
-breast 82.8% ± 2.3%, oral 76.0% ± 2.2%. So breast ultrasound really sits near 83%, close to the
-[leakage-controlled literature](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7331273), and its single test split was an unlucky draw.
+removed. Kidney CT drops 9 points and the old IQ-OTH-only lung CT model about 21, in line with the published audits.
+The fix for the weak modules was **a second hospital**, not a bigger network: lung CT went from 75.5% to **90.5%**
+(IQ-OTH + Chest CT-Scan images) and breast ultrasound from 74.4% to **84.6%** (BUSI + BUS-BRA). Single-hospital
+models transfer badly (breast AUC 0.97 at home, 0.71 on BUS-BRA), which is why both sources are now trained on
+together. Two cautions: the Chest CT-Scan part scores 100%, which is more likely a dataset shortcut than skill, and
+the lung CT *benign* class (about 120 images from few patients) is almost never predicted, so lung CT macro F1 is only
+0.60. Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%).
 
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
@@ -184,9 +196,20 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
 Not medical advice: the assistant gives general information and always points to a specialist.
 
 ## Deploy a public link (Streamlit Community Cloud, free)
-1. Go to https://share.streamlit.io and sign in with GitHub.
-2. **Create app → Deploy a public app from GitHub**, pick this repo, branch `main`, main file `app.py`.
-3. Under *Advanced settings* choose Python 3.12, then **Deploy**. The first build takes a few minutes.
+1. Go to https://share.streamlit.io and click **Continue with GitHub**; allow Streamlit to see your repositories.
+2. Click **Create app** (top right) → **Deploy a public app from GitHub**.
+3. Repository `omkararmugam-glitch/cancer-prediction`, branch `main`, main file path `app.py`.
+   Optionally pick a short app URL, e.g. `oncovision`.
+4. Open **Advanced settings**: choose **Python 3.12**. In the **Secrets** box paste your free Gemini key
+   (get one at https://aistudio.google.com/apikey → *Create API key*):
+   ```toml
+   GEMINI_API_KEY = "paste-your-key-here"
+   ```
+   Click **Save**, then **Deploy**. The first build installs PyTorch and takes about 5–10 minutes.
+5. Later changes: every push to `main` redeploys automatically. To change the key, open the app's
+   **⋮ → Settings → Secrets**. If a build fails, **Manage app** (bottom right) shows the log.
+
+The app loads only the models of the module you open and caches them, which keeps memory low on the free tier.
 
 ## Retrain
 
@@ -217,10 +240,12 @@ then run `prepare_data.py` and `train.py <key>`. The app picks it up automatical
   for LC25000 and kidney CT). A few same-patient images may still cross the split.
 - **Dataset shortcuts.** On lung CT, 20 plain image statistics (file size, brightness) predict the class better
   than the CNN does, and on skin the colour statistics alone reach high accuracy. Lung CT scores also move by
-  several points when the images are merely re-saved at a smaller size. Real progress there needs multi-site data
-  (LIDC-IDRI, full ISIC 2019/2020).
+  several points when the images are merely re-saved at a smaller size. Adding a second lung CT source helped
+  (75.5% → 90.5%) but the probe still beats the CNN (73% vs 66% balanced accuracy); real progress needs
+  patient-level multi-site data (LIDC-IDRI, full ISIC 2019/2020).
 - Public datasets are small and from few sites. The outside-hospital tests show the expected drop
-  (brain MRI AUC 1.00 → 0.91 on Br35H, lung CT 1.00 → 0.81 on a second chest CT set).
+  (brain MRI AUC 1.00 → 0.91 on Br35H; before merging, lung CT 1.00 → 0.81 on a second chest CT set and
+  breast 0.97 → 0.71 on BUS-BRA). Lung CT and breast now train on both sources.
 - Kidney CT misses about a third of tumours in unseen scans at the default threshold, although its AUC stays
   0.98: lower the alert threshold in the sidebar for higher sensitivity.
 - The oral "normal" photos look like stock images, unlike the clinical cancer photos, so the model separates

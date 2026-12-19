@@ -1,10 +1,13 @@
 """Score the final models on images from a different hospital or collection than they were trained on.
 
 Free external sets we could reach (Kaggle and Hugging Face are blocked where the models are trained):
+- Breast ultrasound -> BUS-BRA (Gomez-Flores et al. 2024, zenodo.org/records/8231412), scored before BUS-BRA
+  was added to the breast training data (see README for this leave-one-hospital-out result).
 - Brain MRI -> Br35H (1,500 tumour + 1,500 no-tumour slices; github.com/Chamoth/DS3). Scored as
   tumour vs no tumour: the brain model's Glioma + Meningioma + Pituitary probability.
-- Lung CT -> "Chest CT-Scan images" (adenocarcinoma, large-cell and squamous carcinoma, normal; 1,000 images;
-  github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning). Scored as cancer vs normal.
+- Lung CT: the "Chest CT-Scan images" set was used here first (model trained on IQ-OTH/NCCD only: cancer AUC
+  0.812, sensitivity 96.7%, specificity 56.3% on 1,000 images). It is now part of the lung training data, so it
+  is no longer an outside test; see README.
 Images that are near-copies (NCC >= 0.95) of any image in our own dataset are removed first, so the
 external score cannot leak. No threshold or model choice is made on these images.
 
@@ -29,13 +32,9 @@ IMG = {".jpg", ".jpeg", ".png", ".bmp"}
 SETS = {
     "brain": {"name": "Br35H (brain MRI, tumour vs no tumour)", "url": "https://github.com/Chamoth/DS3",
               "dirs": {1: ["br35h/Br35H Brain Tumor Detection 2020/yes"], 0: ["br35h/Br35H Brain Tumor Detection 2020/no"]}},
-    "lung": {"name": "Chest CT-Scan images (cancer vs normal)",
-             "url": "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning",
-             "dirs": {1: [f"chestct/dataset/{s}/{c}" for s in ("train", "valid", "test")
-                          for c in ("adenocarcinoma", "large.cell.carcinoma", "squamous.cell.carcinoma",
-                                    "adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib", "large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa",
-                                    "squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa")],
-                      0: [f"chestct/dataset/{s}/normal" for s in ("train", "valid", "test")]}},
+    "breast": {"name": "BUS-BRA (breast ultrasound, Brazil, 1,064 patients; benign vs malignant)",
+               "url": "https://zenodo.org/records/8231412",
+               "dirs": {1: ["/home/user/data/busbra_raw/malignant"], 0: ["/home/user/data/busbra_raw/benign"]}},
 }
 
 

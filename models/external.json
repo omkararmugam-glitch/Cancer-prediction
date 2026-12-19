@@ -12,6 +12,21 @@
   "threshold": 0.5,
   "internal_cancer_auc": 1.0
  },
+ "breast": {
+  "dataset": "BUS-BRA (breast ultrasound, Brazil, 1,064 patients; benign vs malignant)",
+  "url": "https://zenodo.org/records/8231412",
+  "images": 1875,
+  "removed_as_near_copies_of_ours": 0,
+  "cancer_images": 607,
+  "non_cancer_images": 1268,
+  "cancer_auc": 0.7115,
+  "sensitivity": 0.4086,
+  "specificity": 0.8864,
+  "threshold": 0.5,
+  "internal_cancer_auc": 0.9716,
+  "leave_one_out": true,
+  "note": "Scored with the previous model, trained on BUSI only, before BUS-BRA joined the training data."
+ },
  "lung": {
   "dataset": "Chest CT-Scan images (cancer vs normal)",
   "url": "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning",
@@ -23,6 +38,8 @@
   "sensitivity": 0.9669,
   "specificity": 0.5628,
   "threshold": 0.45,
-  "internal_cancer_auc": 1.0
+  "internal_cancer_auc": 1.0,
+  "leave_one_out": true,
+  "note": "Scored with the previous model, trained on IQ-OTH/NCCD only, before this set joined the training data."
  }
 }

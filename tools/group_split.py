@@ -45,12 +45,15 @@ def read(path):
 
 def external_links(key, paths):
     """(i, j) pairs that a published group list says belong together."""
-    tag = {}
+    tag, ext_name = {}, None
     if key in ROTATE:
         f = EXT / "LC25000-clean/kaggle/lc25000_image_groups.csv"
         if f.exists():
             g = {r["filename"]: (r["label"], r["group_id"]) for r in read(f)}
             tag = {i: g.get(Path(p).name) for i, p in enumerate(paths)}
+    elif key == "breast":  # BUS-BRA ships real patient ids: bus_0001-l and bus_0001-r are one patient
+        tag = {i: ("busbra", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "busbra_raw" in p}
+        ext_name = "BUS-BRA patient ids"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():
@@ -64,7 +67,7 @@ def external_links(key, paths):
             links.append((first[t], i))
         else:
             first[t] = i
-    return links, ("published list" if tag else None)
+    return links, (ext_name or ("published list" if tag else None))
 
 
 def leak_rate(V, labels_split, rotate):
@@ -85,6 +88,23 @@ def main(keys):
         old = {s: read(SPLITS / "random" / f"{key}_{s}.csv") for s in SPLIT_NAMES}
         rows = [r for s in SPLIT_NAMES for r in old[s]]
         old_split = [s for s in SPLIT_NAMES for _ in old[s]]
+        # images added to a module after the random split (e.g. a second lung CT source) join the pool here,
+        # md5-deduplicated; they were in no old split
+        import hashlib
+        seen = {hashlib.md5((DATA / r["path"]).read_bytes()).hexdigest() for r in rows}
+        known = {r["path"] for r in rows}
+        for label, (cls, dirs) in enumerate(MODULES[key]["dirs"].items()):
+            for d in dirs:
+                if not (DATA / d).exists():
+                    continue
+                for f in sorted((DATA / d).iterdir()):
+                    rel = str(f.relative_to(DATA))
+                    if f.suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp"} or rel in known:
+                        continue
+                    h = hashlib.md5(f.read_bytes()).hexdigest()
+                    if h not in seen:
+                        seen.add(h); known.add(rel)
+                        rows.append({"path": rel, "label": str(label)}); old_split.append("added")
         paths = [r["path"] for r in rows]; y = np.array([int(r["label"]) for r in rows])
         with ThreadPoolExecutor(8) as ex:
             V = np.stack(list(ex.map(lambda p: vector(DATA / p), paths)))
@@ -115,7 +135,8 @@ def main(keys):
         clean_old_test = [paths[i] for k, i in enumerate(np.flatnonzero(old_te_mask))
                           if not old_leaky[k] and g[i] not in tr_groups]
         sizes = np.bincount(g)
-        audit[key] = {
+        keep = {k: v for k, v in audit.get(key, {}).items() if k.startswith("old_model_")}
+        audit[key] = {**keep, "added_after_random_split": old_split.count("added"),
             "images": len(y), "groups": int(len(sizes)), "largest_group": int(sizes.max()),
             "threshold_ncc": THRESHOLD, "rotations_checked": rot, "published_groups": ext_name,
             "old_test_with_near_copy_in_train": round(old_rate, 4),

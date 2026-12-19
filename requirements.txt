@@ -11,6 +11,7 @@ pandas
 numpy
 pillow
 pydicom>=3.0
+fpdf2>=2.7  # PDF report per scan
 rank-bm25
 wordllama>=0.4  # free 16 MB embedding model bundled in the package
 tokenizers<1.0  # wordllama 0.4 breaks with tokenizers 1.0 (enable_padding was removed)
