@@ -42,6 +42,23 @@ streamlit run app.py
 ```
 Trained weights are in `models/` and sample test images in `samples/`, so the app runs straight away.
 
+## AI health assistant (RAG)
+After each prediction the app explains the result: **what it means, why it happens (causes and risk
+factors), symptoms to watch for, recommended next steps, how to take care, and which specialist to consult**.
+An **Ask the assistant** tab answers follow-up questions in a chat.
+
+- **Knowledge base:** `knowledge/*.md`, one curated file per cancer type, written from NCI, American Cancer
+  Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
+- **Retrieval:** each `##` section is a chunk; TF-IDF search restricted to the current module, boosted for the
+  predicted class and for the kind of question asked (causes, care, doctor…). Works offline.
+- **Generation (optional):** with an Anthropic API key, Claude (`claude-opus-5-5`) writes the answer using only
+  the retrieved passages, with [n] citations. Add the key in the sidebar, as the `ANTHROPIC_API_KEY`
+  environment variable, or in Streamlit Cloud under *Settings → Secrets* as `ANTHROPIC_API_KEY = "sk-ant-..."`.
+  Without a key the assistant shows the matching passages directly.
+- To extend it, edit or add Markdown files in `knowledge/` (keep the `module:`, `sources:` header and `Tags:` lines).
+
+Not medical advice: the assistant gives general information and always points to a specialist.
+
 ## Deploy a public link (Streamlit Community Cloud, free)
 1. Go to https://share.streamlit.io and sign in with GitHub.
 2. **Create app → Deploy a public app from GitHub**, pick this repo, branch `main`, main file `app.py`.

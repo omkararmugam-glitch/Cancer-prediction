@@ -1,0 +1,36 @@
+---
+module: breast
+title: Breast masses on ultrasound (benign, malignant, normal)
+sources:
+  - National Cancer Institute – Benign and precancerous breast lumps and conditions: https://www.cancer.gov/types/breast/causes-risk-factors/benign-breast-lumps
+  - American Cancer Society – Non-cancerous breast conditions: https://www.cancer.org/cancer/types/breast-cancer/non-cancerous-breast-conditions.html
+  - Mayo Clinic – Suspicious breast lumps: https://www.mayoclinic.org/diseases-conditions/suspicious-breast-lumps/symptoms-causes/syc-20352786
+  - American Cancer Society – Understanding your mammogram report: https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms/understanding-your-mammogram-report.html
+---
+## Malignant breast mass: what it means
+Tags: malignant breast cancer
+A "malignant" ultrasound result means the mass has features often seen in breast cancer, such as irregular shape, unclear (spiculated) edges, being taller than wide, or casting a shadow. Radiologists rate findings with the BI-RADS scale; BI-RADS 4 or 5 findings need a biopsy. Only a biopsy (usually a core needle biopsy) can confirm cancer.
+
+## Breast cancer: causes and risk factors
+Tags: malignant cause risk breast cancer
+Breast cancer develops from DNA changes in breast cells; most cases have no single cause. Risk factors include: being female and getting older; inherited gene changes such as BRCA1 or BRCA2 and a strong family history; personal history of breast cancer or of some benign conditions (atypical hyperplasia); dense breast tissue; early first period or late menopause; having no children or a first child after 30; hormone replacement therapy after menopause; previous chest radiation; alcohol; being overweight after menopause; and physical inactivity.
+
+## Benign breast lumps: what they are and why they happen
+Tags: benign fibroadenoma cyst cause
+Most breast lumps are not cancer. Common benign findings are fibroadenomas (smooth, firm, movable lumps common in young women), simple cysts (fluid-filled sacs, often linked to hormonal changes), fibrocystic changes, and intraductal papillomas. They are mainly driven by normal hormone changes. Most need only monitoring; some types (such as atypical hyperplasia) slightly raise future breast cancer risk, so follow your doctor's advice on follow-up.
+
+## Normal breast ultrasound
+Tags: normal
+A "normal" result means no mass was detected in this image. Continue routine breast awareness and screening appropriate to your age and risk (for many women, regular mammograms from age 40–50 onward), and see a doctor about any new lump, skin dimpling, nipple change, discharge or persistent pain, even after a normal scan.
+
+## Breast mass: recommended next steps
+Tags: malignant benign recommendation next steps diagnosis treatment
+See a doctor promptly for a clinical breast exam. Expect a full diagnostic workup: diagnostic mammogram plus ultrasound read by a breast radiologist, and a core needle biopsy if the finding is suspicious. Benign-looking lumps are often re-checked with ultrasound in 6 months. If cancer is confirmed, treatment is planned by a team and may include surgery (lumpectomy or mastectomy), radiotherapy, chemotherapy, hormone therapy or targeted therapy depending on the tumor's stage and receptor status (ER, PR, HER2). Ask about genetic counselling if you have a strong family history.
+
+## Breast health: self-care
+Tags: malignant benign normal care lifestyle
+Know how your breasts normally look and feel and report changes early. Limit alcohol, stay physically active (about 150 minutes of moderate activity a week), keep a healthy weight, and discuss the risks of hormone therapy with your doctor. Breastfeeding lowers risk slightly. During treatment, keep all appointments, ask about managing side effects, and consider support groups.
+
+## Breast: which specialist to consult
+Tags: malignant benign normal specialist doctor consult
+Start with a gynaecologist, general practitioner or a breast clinic. Imaging and biopsy are done by a breast radiologist. Confirmed or suspected cancer is managed by a breast surgeon (surgical oncologist) with a medical oncologist and radiation oncologist. A genetic counsellor can assess inherited risk.

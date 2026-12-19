@@ -11,3 +11,4 @@ pandas
 numpy
 pillow
 pydicom
+anthropic>=2.0  # optional: Claude-written answers in the assistant

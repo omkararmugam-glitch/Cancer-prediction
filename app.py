@@ -13,6 +13,7 @@ from PIL import Image
 from common import build_model, eval_tf
 from config import MODELS, MODULES, ROOT
 from gradcam import gradcam, overlay
+import rag
 
 st.set_page_config(page_title="OncoVision · Cancer detection", page_icon="🩺", layout="wide")
 torch.set_num_threads(4)
@@ -21,6 +22,11 @@ BLUE, GRAY, RED = "#257de0", "#b8b8b8", "#ec4647"
 
 
 # ---------------------------------------------------------------- loading
+@st.cache_resource(show_spinner="Loading knowledge base…")
+def knowledge_base():
+    return rag.KnowledgeBase()
+
+
 @st.cache_resource(show_spinner="Loading model…")
 def load(key):
     meta = json.loads((MODELS / f"{key}.json").read_text())
@@ -102,13 +108,43 @@ thresh = st.sidebar.slider("Cancer alert threshold", 0.05, 0.95, 0.50, 0.05,
                            help="Flag the image when the summed probability of the cancer classes reaches this value. "
                                 "Lower = more sensitive, more false alarms.")
 st.sidebar.divider()
+st.sidebar.markdown("**🩺 AI health assistant**")
+user_key = st.sidebar.text_input("Anthropic API key (optional)", type="password",
+                                 help="Lets Claude write personalised answers from the knowledge base. "
+                                      "Without a key the assistant shows the matching passages directly. "
+                                      "The key is only kept for this browser session.")
+llm_key = user_key or rag.api_key()
+st.sidebar.caption("✨ Claude answers enabled" if llm_key else "📚 Offline mode: answers quote the knowledge base")
+st.sidebar.divider()
 st.sidebar.warning("**Research demo, not a medical device.** Results must not be used for diagnosis. "
                    "Always consult a qualified clinician.", icon="⚠️")
 
 # ---------------------------------------------------------------- main
 st.title(f"{mod['icon']} {mod['title']}")
 st.caption(mod["about"])
-tab_an, tab_perf, tab_about = st.tabs(["🔍 Analyze", "📊 Model performance", "ℹ️ About"])
+tab_an, tab_chat, tab_perf, tab_about = st.tabs(["🔍 Analyze", "💬 Ask the assistant", "📊 Model performance", "ℹ️ About"])
+kb = knowledge_base()
+
+
+def show_explanation(pred, n, prob):
+    """RAG panel under a prediction: causes, care, next steps and specialist, with sources."""
+    sections = kb.explain(key, pred)
+    used = [(c, 1.0) for _, c in sections]
+    with st.expander(f"🩺 About “{pred}”: why it happens, what to do, who to consult", expanded=(n == 0)):
+        if llm_key and st.button("✨ Personalised explanation from Claude", key=f"llm_{key}_{n}"):
+            q = (f"The image was classified as '{pred}' ({prob:.0%} confidence) by the {mod['title']} model. "
+                 "Explain what this means, why it happens, recommendations and next steps, how to take care, "
+                 "and which specialist to consult.")
+            with st.spinner("Asking Claude…"):
+                try:
+                    st.markdown(rag.ask_claude(q, used, f"{mod['title']}: {pred}", key=llm_key))
+                except Exception as e:
+                    st.warning(f"Claude is unavailable ({type(e).__name__}); showing the knowledge base instead.")
+        for label, c in sections:
+            st.markdown(f"**{label}**")
+            st.markdown(c.text)
+        st.caption("Sources: " + " · ".join(f"[{n_}]({u})" for n_, u in sections[0][1].sources) if sections else "")
+        st.info(rag.DISCLAIMER, icon="ℹ️")
 
 def read_upload(f):
     """Open an uploaded image; DICOM (.dcm) is supported when pydicom is installed."""
@@ -173,6 +209,8 @@ with tab_an:
             if probs[i] < 0.6:
                 st.warning("Low confidence. The image may be ambiguous or not the expected modality.", icon="🤔")
             st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
+        show_explanation(pred, len(summary) - 1, probs[i])
+        st.session_state[f"last_pred_{key}"] = pred
 
     if len(summary) > 1:
         st.divider(); st.subheader("Batch summary")
@@ -181,6 +219,48 @@ with tab_an:
             "Confidence": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
             "Cancer probability": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1)})
         st.download_button("Download CSV", df.to_csv(index=False), f"{key}_predictions.csv", "text/csv")
+
+with tab_chat:
+    last = st.session_state.get(f"last_pred_{key}")
+    st.caption(f"Ask about causes, symptoms, care, prevention or which doctor to see for **{mod['title'].lower()}**. "
+               + (f"Latest prediction in this module: **{last}**." if last else "Analyze an image first to get answers about your result.")
+               + " Answers come only from the curated knowledge base, with sources.")
+    hist_key = f"chat_{key}"
+    history = st.session_state.setdefault(hist_key, [])
+    if not history:
+        cols = st.columns(3)
+        for col, q in zip(cols, ["Why does this happen?", "How should I take care?", "Which doctor should I consult?"]):
+            if col.button(q, key=f"sugg_{key}_{q}"):
+                st.session_state[f"pending_{key}"] = q
+    for m_ in history:
+        with st.chat_message(m_["role"]):
+            st.markdown(m_["content"])
+            if m_.get("sources"):
+                with st.expander("Sources"):
+                    st.markdown(m_["sources"])
+    question = st.chat_input("Ask a question…", key=f"ci_{key}") or st.session_state.pop(f"pending_{key}", None)
+    if question:
+        with st.chat_message("user"):
+            st.markdown(question)
+        hits = kb.search(f"{last or ''} {question}", key, last, k=5)
+        with st.chat_message("assistant"):
+            answer = None
+            if llm_key:
+                with st.spinner("Thinking…"):
+                    try:
+                        answer = rag.ask_claude(question, hits, f"{mod['title']}: {last}" if last else None,
+                                                [{"role": h["role"], "content": h["content"]} for h in history], llm_key)
+                    except Exception as e:
+                        st.warning(f"Claude is unavailable ({type(e).__name__}); answering from the knowledge base.")
+            answer = answer or rag.extractive_answer(hits)
+            st.markdown(answer)
+            src = rag.sources_md(hits)
+            with st.expander("Sources"):
+                st.markdown(src)
+        history += [{"role": "user", "content": question}, {"role": "assistant", "content": answer, "sources": src}]
+    if history and st.button("Clear chat", key=f"clr_{key}"):
+        st.session_state[hist_key] = []
+        st.rerun()
 
 with tab_perf:
     st.caption(f"EfficientNet-B0 fine-tuned from ImageNet. Trained on {meta['n_train']} images, "
