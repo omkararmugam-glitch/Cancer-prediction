@@ -1,295 +1,366 @@
 path,label
-breast_raw/data/clean/benign/benign (26).png,0
-breast_raw/data/clean/benign/benign (169).png,0
-breast_raw/data/clean/benign/benign (243).png,0
-breast_raw/data/clean/benign/benign (396).png,0
-breast_raw/data/clean/benign/benign (434).png,0
-breast_raw/data/clean/benign/benign (298).png,0
-breast_raw/data/clean/benign/benign (179).png,0
-breast_raw/data/clean/benign/benign (341).png,0
-breast_raw/data/clean/benign/benign (9).png,0
-breast_raw/data/clean/benign/benign (288).png,0
-breast_raw/data/clean/benign/benign (282).png,0
-breast_raw/data/clean/benign/benign (242).png,0
+breast_raw/data/clean/benign/benign (238).png,0
+breast_raw/data/clean/benign/benign (229).png,0
+breast_raw/data/clean/benign/benign (241).png,0
+breast_raw/data/clean/benign/benign (362).png,0
+breast_raw/data/clean/benign/benign (280).png,0
+breast_raw/data/clean/benign/benign (374).png,0
+breast_raw/data/clean/benign/benign (269).png,0
+breast_raw/data/clean/benign/benign (259).png,0
+breast_raw/data/clean/benign/benign (161).png,0
+breast_raw/data/clean/benign/benign (300).png,0
 breast_raw/data/clean/benign/benign (334).png,0
-breast_raw/data/clean/benign/benign (291).png,0
-breast_raw/data/clean/benign/benign (105).png,0
-breast_raw/data/clean/benign/benign (53).png,0
-breast_raw/data/clean/benign/benign (424).png,0
-breast_raw/data/clean/benign/benign (155).png,0
+breast_raw/data/clean/benign/benign (158).png,0
+breast_raw/data/clean/benign/benign (157).png,0
+breast_raw/data/clean/benign/benign (421).png,0
+breast_raw/data/clean/benign/benign (111).png,0
+breast_raw/data/clean/benign/benign (432).png,0
+breast_raw/data/clean/benign/benign (279).png,0
 breast_raw/data/clean/benign/benign (313).png,0
-breast_raw/data/clean/benign/benign (210).png,0
-breast_raw/data/clean/benign/benign (391).png,0
+breast_raw/data/clean/benign/benign (289).png,0
 breast_raw/data/clean/benign/benign (379).png,0
-breast_raw/data/clean/benign/benign (185).png,0
-breast_raw/data/clean/benign/benign (30).png,0
-breast_raw/data/clean/benign/benign (16).png,0
-breast_raw/data/clean/benign/benign (208).png,0
-breast_raw/data/clean/benign/benign (328).png,0
-breast_raw/data/clean/benign/benign (209).png,0
-breast_raw/data/clean/benign/benign (401).png,0
-breast_raw/data/clean/benign/benign (33).png,0
-breast_raw/data/clean/benign/benign (171).png,0
-breast_raw/data/clean/benign/benign (413).png,0
-breast_raw/data/clean/benign/benign (151).png,0
-breast_raw/data/clean/benign/benign (314).png,0
-breast_raw/data/clean/benign/benign (275).png,0
-breast_raw/data/clean/benign/benign (128).png,0
-breast_raw/data/clean/benign/benign (326).png,0
-breast_raw/data/clean/benign/benign (297).png,0
-breast_raw/data/clean/benign/benign (212).png,0
-breast_raw/data/clean/benign/benign (204).png,0
-breast_raw/data/clean/benign/benign (249).png,0
-breast_raw/data/clean/benign/benign (70).png,0
-breast_raw/data/clean/benign/benign (418).png,0
-breast_raw/data/clean/benign/benign (345).png,0
-breast_raw/data/clean/malignant/malignant (156).png,1
-breast_raw/data/clean/malignant/malignant (130).png,1
-breast_raw/data/clean/malignant/malignant (57).png,1
-breast_raw/data/clean/malignant/malignant (173).png,1
+breast_raw/data/clean/benign/benign (430).png,0
+breast_raw/data/clean/benign/benign (312).png,0
+breast_raw/data/clean/benign/benign (390).png,0
+breast_raw/data/clean/benign/benign (173).png,0
+breast_raw/data/clean/benign/benign (332).png,0
+breast_raw/data/clean/benign/benign (354).png,0
+breast_raw/data/clean/benign/benign (65).png,0
+breast_raw/data/clean/benign/benign (15).png,0
+breast_raw/data/clean/benign/benign (360).png,0
+breast_raw/data/clean/benign/benign (99).png,0
+breast_raw/data/clean/malignant/malignant (63).png,1
+breast_raw/data/clean/malignant/malignant (78).png,1
+breast_raw/data/clean/malignant/malignant (139).png,1
+breast_raw/data/clean/malignant/malignant (198).png,1
+breast_raw/data/clean/malignant/malignant (137).png,1
+breast_raw/data/clean/malignant/malignant (69).png,1
+breast_raw/data/clean/malignant/malignant (22).png,1
+breast_raw/data/clean/malignant/malignant (210).png,1
 breast_raw/data/clean/malignant/malignant (186).png,1
-breast_raw/data/clean/malignant/malignant (120).png,1
+breast_raw/data/clean/malignant/malignant (163).png,1
 breast_raw/data/clean/malignant/malignant (93).png,1
-breast_raw/data/clean/malignant/malignant (169).png,1
-breast_raw/data/clean/malignant/malignant (20).png,1
-breast_raw/data/clean/normal/normal (88).png,2
-breast_raw/data/clean/normal/normal (116).png,2
-breast_raw/data/clean/normal/normal (107).png,2
-breast_raw/data/clean/normal/normal (129).png,2
-breast_raw/data/clean/normal/normal (104).png,2
-breast_raw/data/clean/normal/normal (118).png,2
-breast_raw/data/clean/normal/normal (77).png,2
-breast_raw/data/clean/normal/normal (35).png,2
-breast_raw/data/clean/benign/benign (174).png,0
-breast_raw/data/clean/benign/benign (308).png,0
-breast_raw/data/clean/benign/benign (130).png,0
-breast_raw/data/clean/benign/benign (188).png,0
-breast_raw/data/clean/benign/benign (156).png,0
-breast_raw/data/clean/benign/benign (378).png,0
-breast_raw/data/clean/malignant/malignant (151).png,1
-breast_raw/data/clean/malignant/malignant (146).png,1
-breast_raw/data/clean/malignant/malignant (177).png,1
-breast_raw/data/clean/benign/benign (170).png,0
-breast_raw/data/clean/benign/benign (172).png,0
+breast_raw/data/clean/malignant/malignant (147).png,1
+breast_raw/data/clean/malignant/malignant (171).png,1
+breast_raw/data/clean/malignant/malignant (127).png,1
+breast_raw/data/clean/malignant/malignant (50).png,1
+breast_raw/data/clean/malignant/malignant (125).png,1
+breast_raw/data/clean/malignant/malignant (114).png,1
+breast_raw/data/clean/normal/normal (71).png,2
+breast_raw/data/clean/normal/normal (17).png,2
+breast_raw/data/clean/normal/normal (20).png,2
+breast_raw/data/clean/normal/normal (94).png,2
+breast_raw/data/clean/normal/normal (130).png,2
+breast_raw/data/clean/normal/normal (65).png,2
+breast_raw/data/clean/benign/benign (203).png,0
+breast_raw/data/clean/benign/benign (266).png,0
+breast_raw/data/clean/benign/benign (353).png,0
+breast_raw/data/clean/benign/benign (273).png,0
+breast_raw/data/clean/benign/benign (254).png,0
+breast_raw/data/clean/malignant/malignant (107).png,1
+breast_raw/data/clean/normal/normal (1).png,2
 breast_raw/data/clean/benign/benign (399).png,0
 breast_raw/data/clean/benign/benign (429).png,0
-breast_raw/data/clean/benign/benign (96).png,0
-breast_raw/data/clean/malignant/malignant (136).png,1
-breast_raw/data/clean/malignant/malignant (194).png,1
-breast_raw/data/clean/malignant/malignant (157).png,1
-breast_raw/data/clean/malignant/malignant (108).png,1
-breast_raw/data/clean/malignant/malignant (170).png,1
-breast_raw/data/clean/normal/normal (87).png,2
-breast_raw/data/clean/normal/normal (73).png,2
-busbra_raw/benign/bus_0007-l.png,0
-busbra_raw/benign/bus_0007-r.png,0
-busbra_raw/benign/bus_0024-l.png,0
-busbra_raw/benign/bus_0024-r.png,0
-busbra_raw/benign/bus_0026-s.png,0
-busbra_raw/benign/bus_0028-l.png,0
-busbra_raw/benign/bus_0028-r.png,0
+breast_raw/data/clean/benign/benign (110).png,0
+breast_raw/data/clean/benign/benign (139).png,0
+breast_raw/data/clean/benign/benign (45).png,0
+breast_raw/data/clean/benign/benign (211).png,0
+breast_raw/data/clean/malignant/malignant (68).png,1
+breast_raw/data/clean/normal/normal (26).png,2
+breast_raw/data/clean/normal/normal (112).png,2
 busbra_raw/benign/bus_0042-l.png,0
 busbra_raw/benign/bus_0042-r.png,0
-busbra_raw/benign/bus_0061-l.png,0
-busbra_raw/benign/bus_0061-r.png,0
-busbra_raw/benign/bus_0067-l.png,0
-busbra_raw/benign/bus_0067-r.png,0
+busbra_raw/benign/bus_0062-l.png,0
+busbra_raw/benign/bus_0062-r.png,0
 busbra_raw/benign/bus_0071-l.png,0
 busbra_raw/benign/bus_0071-r.png,0
-busbra_raw/benign/bus_0083-l.png,0
-busbra_raw/benign/bus_0083-r.png,0
-busbra_raw/benign/bus_0091-l.png,0
-busbra_raw/benign/bus_0091-r.png,0
-busbra_raw/benign/bus_0115-l.png,0
-busbra_raw/benign/bus_0115-r.png,0
-busbra_raw/benign/bus_0135-l.png,0
-busbra_raw/benign/bus_0135-r.png,0
-busbra_raw/benign/bus_0155-l.png,0
-busbra_raw/benign/bus_0155-r.png,0
-busbra_raw/benign/bus_0159-l.png,0
-busbra_raw/benign/bus_0159-r.png,0
-busbra_raw/benign/bus_0176-l.png,0
-busbra_raw/benign/bus_0176-r.png,0
-busbra_raw/benign/bus_0202-l.png,0
-busbra_raw/benign/bus_0202-r.png,0
-busbra_raw/benign/bus_0204-l.png,0
-busbra_raw/benign/bus_0204-r.png,0
-busbra_raw/benign/bus_0220-l.png,0
-busbra_raw/benign/bus_0220-r.png,0
-busbra_raw/benign/bus_0229-l.png,0
-busbra_raw/benign/bus_0229-r.png,0
-busbra_raw/benign/bus_0241-l.png,0
-busbra_raw/benign/bus_0241-r.png,0
-busbra_raw/benign/bus_0274-l.png,0
-busbra_raw/benign/bus_0274-r.png,0
-busbra_raw/benign/bus_0276-l.png,0
-busbra_raw/benign/bus_0276-r.png,0
-busbra_raw/benign/bus_0286-l.png,0
-busbra_raw/benign/bus_0286-r.png,0
-busbra_raw/benign/bus_0305-l.png,0
-busbra_raw/benign/bus_0305-r.png,0
+busbra_raw/benign/bus_0079-l.png,0
+busbra_raw/benign/bus_0079-r.png,0
+busbra_raw/benign/bus_0097-l.png,0
+busbra_raw/benign/bus_0097-r.png,0
+busbra_raw/benign/bus_0105-l.png,0
+busbra_raw/benign/bus_0105-r.png,0
+busbra_raw/benign/bus_0121-s.png,0
+busbra_raw/benign/bus_0132-l.png,0
+busbra_raw/benign/bus_0132-r.png,0
+busbra_raw/benign/bus_0144-l.png,0
+busbra_raw/benign/bus_0144-r.png,0
+busbra_raw/benign/bus_0150-l.png,0
+busbra_raw/benign/bus_0150-r.png,0
+busbra_raw/benign/bus_0162-l.png,0
+busbra_raw/benign/bus_0162-r.png,0
+busbra_raw/benign/bus_0164-l.png,0
+busbra_raw/benign/bus_0164-r.png,0
+busbra_raw/benign/bus_0171-l.png,0
+busbra_raw/benign/bus_0171-r.png,0
+busbra_raw/benign/bus_0192-l.png,0
+busbra_raw/benign/bus_0192-r.png,0
+busbra_raw/benign/bus_0244-l.png,0
+busbra_raw/benign/bus_0244-r.png,0
+busbra_raw/benign/bus_0270-l.png,0
+busbra_raw/benign/bus_0270-r.png,0
+busbra_raw/benign/bus_0282-l.png,0
+busbra_raw/benign/bus_0282-r.png,0
+busbra_raw/benign/bus_0284-l.png,0
+busbra_raw/benign/bus_0284-r.png,0
+busbra_raw/benign/bus_0296-l.png,0
+busbra_raw/benign/bus_0296-r.png,0
+busbra_raw/benign/bus_0297-l.png,0
+busbra_raw/benign/bus_0297-r.png,0
 busbra_raw/benign/bus_0312-s.png,0
-busbra_raw/benign/bus_0358-l.png,0
-busbra_raw/benign/bus_0358-r.png,0
-busbra_raw/benign/bus_0377-l.png,0
-busbra_raw/benign/bus_0377-r.png,0
-busbra_raw/benign/bus_0379-l.png,0
-busbra_raw/benign/bus_0379-r.png,0
-busbra_raw/benign/bus_0402-l.png,0
-busbra_raw/benign/bus_0402-r.png,0
+busbra_raw/benign/bus_0346-l.png,0
+busbra_raw/benign/bus_0346-r.png,0
+busbra_raw/benign/bus_0359-l.png,0
+busbra_raw/benign/bus_0359-r.png,0
+busbra_raw/benign/bus_0363-l.png,0
+busbra_raw/benign/bus_0363-r.png,0
+busbra_raw/benign/bus_0365-l.png,0
+busbra_raw/benign/bus_0365-r.png,0
+busbra_raw/benign/bus_0367-l.png,0
+busbra_raw/benign/bus_0367-r.png,0
+busbra_raw/benign/bus_0409-l.png,0
+busbra_raw/benign/bus_0409-r.png,0
 busbra_raw/benign/bus_0415-l.png,0
 busbra_raw/benign/bus_0415-r.png,0
-busbra_raw/benign/bus_0417-l.png,0
-busbra_raw/benign/bus_0417-r.png,0
-busbra_raw/benign/bus_0422-l.png,0
-busbra_raw/benign/bus_0422-r.png,0
-busbra_raw/benign/bus_0425-l.png,0
-busbra_raw/benign/bus_0425-r.png,0
-busbra_raw/benign/bus_0435-l.png,0
-busbra_raw/benign/bus_0435-r.png,0
-busbra_raw/benign/bus_0474-l.png,0
-busbra_raw/benign/bus_0474-r.png,0
-busbra_raw/benign/bus_0475-l.png,0
-busbra_raw/benign/bus_0475-r.png,0
-busbra_raw/benign/bus_0480-l.png,0
-busbra_raw/benign/bus_0480-r.png,0
-busbra_raw/benign/bus_0485-l.png,0
-busbra_raw/benign/bus_0485-r.png,0
-busbra_raw/benign/bus_0501-l.png,0
-busbra_raw/benign/bus_0501-r.png,0
-busbra_raw/benign/bus_0519-l.png,0
-busbra_raw/benign/bus_0519-r.png,0
-busbra_raw/benign/bus_0555-l.png,0
-busbra_raw/benign/bus_0555-r.png,0
-busbra_raw/benign/bus_0556-l.png,0
-busbra_raw/benign/bus_0556-r.png,0
-busbra_raw/benign/bus_0587-l.png,0
-busbra_raw/benign/bus_0587-r.png,0
-busbra_raw/benign/bus_0604-l.png,0
-busbra_raw/benign/bus_0604-r.png,0
-busbra_raw/benign/bus_0643-l.png,0
-busbra_raw/benign/bus_0643-r.png,0
-busbra_raw/benign/bus_0683-s.png,0
-busbra_raw/benign/bus_0684-s.png,0
-busbra_raw/benign/bus_0732-s.png,0
-busbra_raw/benign/bus_0736-s.png,0
-busbra_raw/benign/bus_0764-s.png,0
-busbra_raw/benign/bus_0777-s.png,0
-busbra_raw/benign/bus_0785-s.png,0
-busbra_raw/benign/bus_0791-s.png,0
-busbra_raw/benign/bus_0793-s.png,0
-busbra_raw/benign/bus_0794-s.png,0
-busbra_raw/benign/bus_0809-s.png,0
-busbra_raw/benign/bus_0835-s.png,0
-busbra_raw/benign/bus_0866-l.png,0
-busbra_raw/benign/bus_0866-r.png,0
-busbra_raw/benign/bus_0879-l.png,0
-busbra_raw/benign/bus_0879-r.png,0
+busbra_raw/benign/bus_0423-l.png,0
+busbra_raw/benign/bus_0423-r.png,0
+busbra_raw/benign/bus_0477-l.png,0
+busbra_raw/benign/bus_0477-r.png,0
+busbra_raw/benign/bus_0497-l.png,0
+busbra_raw/benign/bus_0497-r.png,0
+busbra_raw/benign/bus_0522-l.png,0
+busbra_raw/benign/bus_0522-r.png,0
+busbra_raw/benign/bus_0525-l.png,0
+busbra_raw/benign/bus_0525-r.png,0
+busbra_raw/benign/bus_0529-l.png,0
+busbra_raw/benign/bus_0529-r.png,0
+busbra_raw/benign/bus_0541-l.png,0
+busbra_raw/benign/bus_0541-r.png,0
+busbra_raw/benign/bus_0545-l.png,0
+busbra_raw/benign/bus_0545-r.png,0
+busbra_raw/benign/bus_0559-l.png,0
+busbra_raw/benign/bus_0559-r.png,0
+busbra_raw/benign/bus_0586-l.png,0
+busbra_raw/benign/bus_0586-r.png,0
+busbra_raw/benign/bus_0612-l.png,0
+busbra_raw/benign/bus_0612-r.png,0
+busbra_raw/benign/bus_0619-l.png,0
+busbra_raw/benign/bus_0619-r.png,0
+busbra_raw/benign/bus_0636-l.png,0
+busbra_raw/benign/bus_0636-r.png,0
+busbra_raw/benign/bus_0640-l.png,0
+busbra_raw/benign/bus_0640-r.png,0
+busbra_raw/benign/bus_0656-l.png,0
+busbra_raw/benign/bus_0656-r.png,0
+busbra_raw/benign/bus_0668-l.png,0
+busbra_raw/benign/bus_0668-r.png,0
+busbra_raw/benign/bus_0680-s.png,0
+busbra_raw/benign/bus_0686-s.png,0
+busbra_raw/benign/bus_0696-s.png,0
+busbra_raw/benign/bus_0699-s.png,0
+busbra_raw/benign/bus_0700-s.png,0
+busbra_raw/benign/bus_0703-s.png,0
+busbra_raw/benign/bus_0716-s.png,0
+busbra_raw/benign/bus_0724-s.png,0
+busbra_raw/benign/bus_0738-s.png,0
+busbra_raw/benign/bus_0740-s.png,0
+busbra_raw/benign/bus_0743-s.png,0
+busbra_raw/benign/bus_0756-s.png,0
+busbra_raw/benign/bus_0759-s.png,0
+busbra_raw/benign/bus_0781-s.png,0
+busbra_raw/benign/bus_0782-s.png,0
+busbra_raw/benign/bus_0797-s.png,0
+busbra_raw/benign/bus_0820-s.png,0
+busbra_raw/benign/bus_0823-s.png,0
+busbra_raw/benign/bus_0827-s.png,0
+busbra_raw/benign/bus_0834-s.png,0
+busbra_raw/benign/bus_0851-s.png,0
+busbra_raw/benign/bus_0863-l.png,0
+busbra_raw/benign/bus_0863-r.png,0
+busbra_raw/benign/bus_0885-l.png,0
+busbra_raw/benign/bus_0885-r.png,0
+busbra_raw/benign/bus_0886-s.png,0
+busbra_raw/benign/bus_0888-l.png,0
+busbra_raw/benign/bus_0888-r.png,0
+busbra_raw/benign/bus_0892-l.png,0
+busbra_raw/benign/bus_0892-r.png,0
+busbra_raw/benign/bus_0897-l.png,0
+busbra_raw/benign/bus_0897-r.png,0
 busbra_raw/benign/bus_0898-l.png,0
 busbra_raw/benign/bus_0898-r.png,0
-busbra_raw/benign/bus_0919-l.png,0
-busbra_raw/benign/bus_0919-r.png,0
-busbra_raw/benign/bus_0955-l.png,0
-busbra_raw/benign/bus_0955-r.png,0
+busbra_raw/benign/bus_0957-s.png,0
+busbra_raw/benign/bus_0964-l.png,0
+busbra_raw/benign/bus_0964-r.png,0
 busbra_raw/benign/bus_0999-l.png,0
 busbra_raw/benign/bus_0999-r.png,0
-busbra_raw/benign/bus_1005-s.png,0
-busbra_raw/benign/bus_1012-l.png,0
-busbra_raw/benign/bus_1012-r.png,0
-busbra_raw/benign/bus_1041-l.png,0
-busbra_raw/benign/bus_1041-r.png,0
-busbra_raw/benign/bus_1044-l.png,0
-busbra_raw/benign/bus_1044-r.png,0
-busbra_raw/benign/bus_1053-s.png,0
-busbra_raw/benign/bus_1058-l.png,0
-busbra_raw/benign/bus_1058-r.png,0
+busbra_raw/benign/bus_1006-l.png,0
+busbra_raw/benign/bus_1006-r.png,0
+busbra_raw/benign/bus_1008-l.png,0
+busbra_raw/benign/bus_1008-r.png,0
+busbra_raw/benign/bus_1051-l.png,0
+busbra_raw/benign/bus_1051-r.png,0
+busbra_raw/benign/bus_1052-l.png,0
+busbra_raw/benign/bus_1052-r.png,0
 busuclm_raw/benign/NIRO_000.png,0
-busuclm_raw/benign/RARE_000.png,0
-busuclm_raw/benign/RARE_001.png,0
-busuclm_raw/benign/RARE_002.png,0
-busuclm_raw/benign/RARE_003.png,0
-busuclm_raw/benign/RARE_004.png,0
 busuclm_raw/benign/SECH_008.png,0
 busuclm_raw/benign/SECH_009.png,0
 busuclm_raw/benign/SECH_010.png,0
 busuclm_raw/benign/SECH_011.png,0
 busuclm_raw/benign/SECH_012.png,0
-busbra_raw/malignant/bus_0016-l.png,1
-busbra_raw/malignant/bus_0016-r.png,1
-busbra_raw/malignant/bus_0046-l.png,1
-busbra_raw/malignant/bus_0046-r.png,1
-busbra_raw/malignant/bus_0050-l.png,1
-busbra_raw/malignant/bus_0050-r.png,1
-busbra_raw/malignant/bus_0064-s.png,1
-busbra_raw/malignant/bus_0185-l.png,1
-busbra_raw/malignant/bus_0185-r.png,1
-busbra_raw/malignant/bus_0190-l.png,1
-busbra_raw/malignant/bus_0190-r.png,1
-busbra_raw/malignant/bus_0217-l.png,1
-busbra_raw/malignant/bus_0217-r.png,1
-busbra_raw/malignant/bus_0240-l.png,1
-busbra_raw/malignant/bus_0240-r.png,1
-busbra_raw/malignant/bus_0245-l.png,1
-busbra_raw/malignant/bus_0245-r.png,1
-busbra_raw/malignant/bus_0256-l.png,1
-busbra_raw/malignant/bus_0256-r.png,1
-busbra_raw/malignant/bus_0260-l.png,1
-busbra_raw/malignant/bus_0260-r.png,1
-busbra_raw/malignant/bus_0265-s.png,1
-busbra_raw/malignant/bus_0303-l.png,1
-busbra_raw/malignant/bus_0303-r.png,1
-busbra_raw/malignant/bus_0360-l.png,1
-busbra_raw/malignant/bus_0360-r.png,1
-busbra_raw/malignant/bus_0447-l.png,1
-busbra_raw/malignant/bus_0447-r.png,1
-busbra_raw/malignant/bus_0454-l.png,1
-busbra_raw/malignant/bus_0454-r.png,1
-busbra_raw/malignant/bus_0457-l.png,1
-busbra_raw/malignant/bus_0457-r.png,1
-busbra_raw/malignant/bus_0459-l.png,1
-busbra_raw/malignant/bus_0459-r.png,1
-busbra_raw/malignant/bus_0471-l.png,1
-busbra_raw/malignant/bus_0471-r.png,1
-busbra_raw/malignant/bus_0488-l.png,1
-busbra_raw/malignant/bus_0488-r.png,1
-busbra_raw/malignant/bus_0530-l.png,1
-busbra_raw/malignant/bus_0530-r.png,1
-busbra_raw/malignant/bus_0543-l.png,1
-busbra_raw/malignant/bus_0543-r.png,1
+bcmid_raw/benign/0016y11_US_UNK_1.png,0
+bcmid_raw/benign/0016y11_US_UNK_2.png,0
+bcmid_raw/benign/01698y21_US_L_1.png,0
+bcmid_raw/benign/01698y21_US_L_2.png,0
+bcmid_raw/benign/01698y21_US_L_3.png,0
+bcmid_raw/benign/01698y21_US_L_4.png,0
+bcmid_raw/benign/02095y21_US_UNK_1.png,0
+bcmid_raw/benign/02095y21_US_UNK_2.png,0
+bcmid_raw/benign/02095y21_US_UNK_3.png,0
+bcmid_raw/benign/02095y21_US_UNK_4.png,0
+bcmid_raw/benign/02095y21_US_UNK_5.png,0
+bcmid_raw/benign/02095y21_US_UNK_6.png,0
+bcmid_raw/benign/02095y21_US_UNK_7.png,0
+bcmid_raw/benign/02095y21_US_UNK_8.png,0
+bcmid_raw/benign/0249y16_US_R_1.png,0
+bcmid_raw/benign/0249y16_US_R_3.png,0
+bcmid_raw/benign/02639y22_US_R_1.png,0
+bcmid_raw/benign/02639y22_US_R_2.png,0
+bcmid_raw/benign/02639y22_US_R_3.png,0
+bcmid_raw/benign/02639y22_US_R_4.png,0
+bcmid_raw/benign/02639y22_US_R_5.png,0
+bcmid_raw/benign/0263y19_US_L_1.png,0
+bcmid_raw/benign/0263y19_US_L_2.png,0
+bcmid_raw/benign/05176y20_US_UNK_1.png,0
+bcmid_raw/benign/05176y20_US_UNK_2.png,0
+bcmid_raw/benign/0740y17_US_UNK_1.png,0
+bcmid_raw/benign/0829y18_US_UNK_1.png,0
+bcmid_raw/benign/0829y18_US_UNK_2.png,0
+bcmid_raw/benign/1583y19_US_R_1.png,0
+bcmid_raw/benign/1583y19_US_R_2.png,0
+bcmid_raw/benign/1724y16_US_L_1.png,0
+bcmid_raw/benign/1780y07_US_L_1.png,0
+bcmid_raw/benign/2092y13_US_L_1.png,0
+bcmid_raw/benign/2092y13_US_L_2.png,0
+bcmid_raw/benign/2215y19_US_UNK_1.png,0
+bcmid_raw/benign/2215y19_US_UNK_2.png,0
+bcmid_raw/benign/2215y19_US_UNK_3.png,0
+bcmid_raw/benign/2215y19_US_UNK_4.png,0
+bcmid_raw/benign/2429y17_US_UNK_1.png,0
+bcmid_raw/benign/2429y17_US_UNK_2.png,0
+bcmid_raw/benign/3218y12_US_L_1.png,0
+bcmid_raw/benign/3218y12_US_L_2.png,0
+bcmid_raw/benign/3454y15_US_R_1.png,0
+bcmid_raw/benign/3454y15_US_R_10.png,0
+bcmid_raw/benign/3454y15_US_R_11.png,0
+bcmid_raw/benign/3454y15_US_R_2.png,0
+bcmid_raw/benign/3454y15_US_R_3.png,0
+bcmid_raw/benign/3454y15_US_R_4.png,0
+bcmid_raw/benign/3454y15_US_R_5.png,0
+bcmid_raw/benign/3454y15_US_R_6.png,0
+bcmid_raw/benign/3454y15_US_R_7.png,0
+bcmid_raw/benign/3454y15_US_R_8.png,0
+bcmid_raw/benign/3454y15_US_R_9.png,0
+bcmid_raw/benign/7848y19_US_UNK_1.png,0
+bcmid_raw/benign/7848y19_US_UNK_2.png,0
+busbra_raw/malignant/bus_0031-s.png,1
+busbra_raw/malignant/bus_0041-l.png,1
+busbra_raw/malignant/bus_0041-r.png,1
+busbra_raw/malignant/bus_0057-l.png,1
+busbra_raw/malignant/bus_0057-r.png,1
+busbra_raw/malignant/bus_0059-l.png,1
+busbra_raw/malignant/bus_0059-r.png,1
+busbra_raw/malignant/bus_0078-s.png,1
+busbra_raw/malignant/bus_0084-l.png,1
+busbra_raw/malignant/bus_0084-r.png,1
+busbra_raw/malignant/bus_0094-l.png,1
+busbra_raw/malignant/bus_0094-r.png,1
+busbra_raw/malignant/bus_0165-l.png,1
+busbra_raw/malignant/bus_0165-r.png,1
+busbra_raw/malignant/bus_0201-s.png,1
+busbra_raw/malignant/bus_0231-l.png,1
+busbra_raw/malignant/bus_0231-r.png,1
+busbra_raw/malignant/bus_0269-l.png,1
+busbra_raw/malignant/bus_0269-r.png,1
+busbra_raw/malignant/bus_0302-s.png,1
+busbra_raw/malignant/bus_0328-l.png,1
+busbra_raw/malignant/bus_0328-r.png,1
+busbra_raw/malignant/bus_0366-l.png,1
+busbra_raw/malignant/bus_0366-r.png,1
+busbra_raw/malignant/bus_0403-l.png,1
+busbra_raw/malignant/bus_0403-r.png,1
+busbra_raw/malignant/bus_0428-l.png,1
+busbra_raw/malignant/bus_0428-r.png,1
+busbra_raw/malignant/bus_0432-l.png,1
+busbra_raw/malignant/bus_0432-r.png,1
+busbra_raw/malignant/bus_0451-l.png,1
+busbra_raw/malignant/bus_0451-r.png,1
+busbra_raw/malignant/bus_0458-l.png,1
+busbra_raw/malignant/bus_0458-r.png,1
+busbra_raw/malignant/bus_0465-l.png,1
+busbra_raw/malignant/bus_0465-r.png,1
+busbra_raw/malignant/bus_0547-l.png,1
+busbra_raw/malignant/bus_0547-r.png,1
 busbra_raw/malignant/bus_0560-l.png,1
 busbra_raw/malignant/bus_0560-r.png,1
-busbra_raw/malignant/bus_0620-l.png,1
-busbra_raw/malignant/bus_0620-r.png,1
-busbra_raw/malignant/bus_0650-l.png,1
-busbra_raw/malignant/bus_0650-r.png,1
-busbra_raw/malignant/bus_0664-s.png,1
-busbra_raw/malignant/bus_0685-l.png,1
-busbra_raw/malignant/bus_0685-r.png,1
-busbra_raw/malignant/bus_0712-s.png,1
-busbra_raw/malignant/bus_0754-s.png,1
-busbra_raw/malignant/bus_0768-s.png,1
-busbra_raw/malignant/bus_0807-s.png,1
-busbra_raw/malignant/bus_0818-s.png,1
-busbra_raw/malignant/bus_0948-l.png,1
-busbra_raw/malignant/bus_0948-r.png,1
-busbra_raw/malignant/bus_0950-l.png,1
-busbra_raw/malignant/bus_0950-r.png,1
-busbra_raw/malignant/bus_0972-s.png,1
-busbra_raw/malignant/bus_1014-l.png,1
-busbra_raw/malignant/bus_1014-r.png,1
-busbra_raw/malignant/bus_1057-l.png,1
-busbra_raw/malignant/bus_1057-r.png,1
-busuclm_raw/malignant/CODE_000.png,1
-busuclm_raw/malignant/CODE_001.png,1
-busuclm_raw/malignant/CODE_005.png,1
-busuclm_raw/malignant/CODE_006.png,1
+busbra_raw/malignant/bus_0563-l.png,1
+busbra_raw/malignant/bus_0563-r.png,1
+busbra_raw/malignant/bus_0576-l.png,1
+busbra_raw/malignant/bus_0576-r.png,1
+busbra_raw/malignant/bus_0596-l.png,1
+busbra_raw/malignant/bus_0596-r.png,1
+busbra_raw/malignant/bus_0609-l.png,1
+busbra_raw/malignant/bus_0609-r.png,1
+busbra_raw/malignant/bus_0647-l.png,1
+busbra_raw/malignant/bus_0647-r.png,1
+busbra_raw/malignant/bus_0675-s.png,1
+busbra_raw/malignant/bus_0713-l.png,1
+busbra_raw/malignant/bus_0713-r.png,1
+busbra_raw/malignant/bus_0936-l.png,1
+busbra_raw/malignant/bus_0936-r.png,1
+busbra_raw/malignant/bus_0949-l.png,1
+busbra_raw/malignant/bus_0949-r.png,1
+busbra_raw/malignant/bus_0998-s.png,1
+busbra_raw/malignant/bus_1002-l.png,1
+busbra_raw/malignant/bus_1002-r.png,1
 busuclm_raw/malignant/FLKA_002.png,1
 busuclm_raw/malignant/FLKA_003.png,1
 busuclm_raw/malignant/FLKA_004.png,1
 busuclm_raw/malignant/FLKA_005.png,1
-busuclm_raw/normal/CODE_002.png,2
-busuclm_raw/normal/CODE_003.png,2
-busuclm_raw/normal/CODE_004.png,2
+bcmid_raw/malignant/00074y23_US_R_1.png,1
+bcmid_raw/malignant/00074y23_US_R_10.png,1
+bcmid_raw/malignant/00074y23_US_R_11.png,1
+bcmid_raw/malignant/00074y23_US_R_2.png,1
+bcmid_raw/malignant/00074y23_US_R_3.png,1
+bcmid_raw/malignant/00074y23_US_R_4.png,1
+bcmid_raw/malignant/00074y23_US_R_5.png,1
+bcmid_raw/malignant/00074y23_US_R_6.png,1
+bcmid_raw/malignant/00074y23_US_R_7.png,1
+bcmid_raw/malignant/00074y23_US_R_8.png,1
+bcmid_raw/malignant/00074y23_US_R_9.png,1
+bcmid_raw/malignant/00435y23_US_R_1.png,1
+bcmid_raw/malignant/00435y23_US_R_2.png,1
+bcmid_raw/malignant/00435y23_US_R_3.png,1
+bcmid_raw/malignant/00435y23_US_R_4.png,1
+bcmid_raw/malignant/02241y20_US_R_1.png,1
+bcmid_raw/malignant/02500y22_US_R_1.png,1
+bcmid_raw/malignant/02500y22_US_R_2.png,1
+bcmid_raw/malignant/02500y22_US_R_3.png,1
+bcmid_raw/malignant/02500y22_US_R_4.png,1
+bcmid_raw/malignant/02500y22_US_R_5.png,1
+bcmid_raw/malignant/03128y21_US_L_1.png,1
+bcmid_raw/malignant/0505y09_US_R_1.png,1
+bcmid_raw/malignant/0505y09_US_R_2.png,1
+bcmid_raw/malignant/0560y20_US_R_1.png,1
+bcmid_raw/malignant/0560y20_US_R_2.png,1
+bcmid_raw/malignant/0560y20_US_R_3.png,1
+bcmid_raw/malignant/0560y20_US_R_4.png,1
+bcmid_raw/malignant/0560y20_US_R_5.png,1
+bcmid_raw/malignant/0560y20_US_R_6.png,1
+bcmid_raw/malignant/0877y07_US_R_1.png,1
+bcmid_raw/malignant/0877y07_US_R_2.png,1
+bcmid_raw/malignant/0877y07_US_R_3.png,1
+bcmid_raw/malignant/1196y19_US_R_1.png,1
+bcmid_raw/malignant/1196y19_US_R_2.png,1
 busuclm_raw/normal/FLKA_000.png,2
 busuclm_raw/normal/FLKA_001.png,2
 busuclm_raw/normal/FLKA_006.png,2
@@ -332,3 +403,19 @@ busuclm_raw/normal/SECH_005.png,2
 busuclm_raw/normal/SECH_006.png,2
 busuclm_raw/normal/SECH_007.png,2
 busuclm_raw/normal/SECH_013.png,2
+bcmid_raw/normal/0173y15_US_R_1.png,2
+bcmid_raw/normal/0173y15_US_R_2.png,2
+bcmid_raw/normal/0173y15_US_R_3.png,2
+bcmid_raw/normal/0173y15_US_R_4.png,2
+bcmid_raw/normal/0173y15_US_R_5.png,2
+bcmid_raw/normal/0173y15_US_R_6.png,2
+bcmid_raw/normal/06451y20_US_UNK_1.png,2
+bcmid_raw/normal/06451y20_US_UNK_2.png,2
+bcmid_raw/normal/0957y11_US_R_1.png,2
+bcmid_raw/normal/1619y19_US_L_1.png,2
+bcmid_raw/normal/2199y18_US_L_1.png,2
+bcmid_raw/normal/2199y18_US_R_1.png,2
+bcmid_raw/normal/2199y18_US_R_2.png,2
+bcmid_raw/normal/4581y16_US_L_1.png,2
+bcmid_raw/normal/4584y15_US_L_1.png,2
+bcmid_raw/normal/4584y15_US_L_2.png,2

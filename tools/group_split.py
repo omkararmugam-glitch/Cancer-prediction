@@ -55,7 +55,8 @@ def external_links(key, paths):
         tag = {i: ("busbra", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "busbra_raw" in p}
         # BUS-UCLM file names start with a patient code (ALWI_000.png): one group per patient
         tag.update({i: ("busuclm", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "busuclm_raw" in p})
-        ext_name = "BUS-BRA and BUS-UCLM patient ids"
+        tag.update({i: ("bcmid", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "bcmid_raw" in p})
+        ext_name = "BUS-BRA, BUS-UCLM and BCMID patient ids"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():

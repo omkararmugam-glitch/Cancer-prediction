@@ -1,0 +1,26 @@
+{
+ "dataset": "Sichuan Cancer Hospital breast ultrasound (China)",
+ "url": "https://zenodo.org/records/25126723",
+ "images": 496,
+ "removed_as_near_copies": 0,
+ "zero_shot": {
+  "class_accuracy": 0.7177,
+  "cancer_vs_not_accuracy": 0.7702,
+  "balanced_accuracy": 0.7258,
+  "cancer_auc": 0.8352
+ },
+ "tta": {
+  "class_accuracy": 0.7177,
+  "cancer_vs_not_accuracy": 0.7722,
+  "balanced_accuracy": 0.7264,
+  "cancer_auc": 0.8379
+ },
+ "local_20pct_threshold": {
+  "cancer_vs_not_accuracy_mean": 0.7615,
+  "sd": 0.0083
+ },
+ "local_20pct_probe": {
+  "cancer_vs_not_accuracy_mean": 0.7778,
+  "sd": 0.0143
+ }
+}

@@ -33,17 +33,17 @@
  },
  "breast": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.5346,
-   "model_balanced_accuracy": 0.8406,
+   "probe_balanced_accuracy": 0.521,
+   "model_balanced_accuracy": 0.7734,
    "chance": 0.3333,
    "top_features": [
+    "height",
     "p75",
-    "b_mean",
-    "height"
+    "b_std"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.1192,
+   "randomisation_rank_correlation": -0.096,
    "images": 20
   }
  },

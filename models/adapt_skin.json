@@ -1,0 +1,26 @@
+{
+ "dataset": "MED-NODE clinical photos (UMCG, Netherlands)",
+ "url": "https://github.com/JungleHippo/melanoma-image-classification",
+ "images": 170,
+ "removed_as_near_copies": 0,
+ "zero_shot": {
+  "class_accuracy": 0.7353,
+  "cancer_vs_not_accuracy": 0.6118,
+  "balanced_accuracy": 0.6636,
+  "cancer_auc": 0.8497
+ },
+ "tta": {
+  "class_accuracy": 0.7118,
+  "cancer_vs_not_accuracy": 0.5706,
+  "balanced_accuracy": 0.6307,
+  "cancer_auc": 0.8249
+ },
+ "local_20pct_threshold": {
+  "cancer_vs_not_accuracy_mean": 0.6941,
+  "sd": 0.0509
+ },
+ "local_20pct_probe": {
+  "cancer_vs_not_accuracy_mean": 0.7875,
+  "sd": 0.0359
+ }
+}

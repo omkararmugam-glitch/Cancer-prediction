@@ -13,7 +13,7 @@ from calibrate import boost, scale
 from evalkit import MODELS, meta, positives, split_rows
 
 NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images", "breast_raw": "BUSI (Egypt)",
-         "busbra_raw": "BUS-BRA (Brazil)", "busuclm_raw": "BUS-UCLM (Spain)", "derm7pt_raw": "Derm7pt dermoscopy (Italy)", "brain_raw": "Original brain MRI set (mostly T1 contrast)",
+         "busbra_raw": "BUS-BRA (Brazil)", "busuclm_raw": "BUS-UCLM (Spain)", "bcmid_raw": "BCMID (Alexandria, Egypt)", "sd198_raw": "SD-198 clinical photos", "derm7pt_raw": "Derm7pt dermoscopy (Italy)", "brain_raw": "Original brain MRI set (mostly T1 contrast)",
          "bvh_raw": "Bahawal Victoria Hospital, Pakistan (T2)", "skin_raw": "ISIC dermoscopy",
          "fitz_raw": "Fitzpatrick17k clinical photos", "lc25000_raw": "LC25000 (USA)",
          "bari_raw": "IRCCS Istituto Tumori Bari (Italy)", "oral_raw": "Original oral photo set",
