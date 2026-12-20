@@ -167,6 +167,18 @@ def performance_extras():
                                     "Cancer AUC": "–" if v["cancer_auc"] is None else f"{v['cancer_auc']:.3f}",
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
+    fresh = report("external_fresh.json").get(key)
+    if fresh:
+        st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")
+        st.caption(f"[{fresh['dataset']}]({fresh['url']}), {fresh['images']} images, never used for training or any choice. "
+                   "A big drop means the model only works on images like its training data (same scanner, sequence, stain or camera).")
+        c = st.columns(4)
+        c[0].metric("Accuracy there", pct(fresh["accuracy"]), f"{fresh['accuracy'] - fresh['internal_test_accuracy']:+.1%} vs our test", delta_color="normal")
+        c[1].metric("Cancer AUC", "–" if fresh.get("cancer_auc") is None else f"{fresh['cancer_auc']:.3f}")
+        c[2].metric("Answers given", pct(fresh["answered"]))
+        c[3].metric("Passed the wrong-image check", pct(fresh["gate_accepts"]))
+        st.dataframe(pd.DataFrame([{"Class": k, "Images": v["images"], "Correct": pct(v["correct"])}
+                                   for k, v in fresh["per_class"].items()]), hide_index=True, width="stretch")
     cal = meta.get("calibration")
     if cal:
         st.divider(); st.subheader("🎯 Calibration and “not sure” answers")

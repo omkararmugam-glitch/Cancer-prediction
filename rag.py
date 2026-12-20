@@ -113,6 +113,13 @@ class Chunk:
         return f"{self.heading} {' '.join(self.tags)} {self.text}"
 
 
+URGENT = re.compile(r"(first|just had an?|having an?|another) (seizure|fit)|convulsing|"
+                    r"(a lot of|lots of|much) blood|vomit(ing)? blood|can'?t breathe|cannot breathe|"
+                    r"severe (chest|abdominal|belly|flank) pain|fainted|passed out|unconscious|"
+                    r"sudden (weakness|numbness|loss of vision|severe headache|blindness)|"
+                    r"heavy (rectal )?bleeding|can'?t (pass urine|swallow)|cannot (pass urine|swallow)", re.I)
+
+
 def _parse(path: Path) -> list[Chunk]:
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
@@ -176,6 +183,10 @@ class KnowledgeBase:
 
     # ------------------------------------------------------------ hybrid + corrective retrieval
     RRF_K = 10          # reciprocal rank fusion constant (small corpus -> small k)
+    # everyday words that also occur in the knowledge base; sharing only these with it does not make a question medical
+    GENERIC = {"team", "good", "best", "tell", "recommend", "recommended", "time", "day", "days", "week", "year",
+               "years", "make", "help", "people", "life", "home", "work", "way", "new", "use", "used", "long", "high",
+               "low", "small", "large", "big", "old", "young", "number", "list", "write", "play", "find", "know"}
     DENSE_MIN = 0.22    # corrective grade: a passage must be at least this similar in meaning...
     DENSE_STRONG = 0.40  # ...or this similar on its own, without sharing words with the question
 
@@ -230,7 +241,7 @@ class KnowledgeBase:
             return []
 
         # corrective step: grade each passage, keep only relevant ones
-        overlap = bool(set(q_tokens) & self.vocab)
+        overlap = bool((set(q_tokens) & self.vocab) - self.GENERIC)
         aspect_q = any(re.search(q_re, query, re.I) for _, _, q_re in ASPECTS[1:])
         bm_norm = bm / (bm.max() + 1e-9)
         ok = ((dense >= self.DENSE_STRONG)
@@ -240,6 +251,12 @@ class KnowledgeBase:
             ok = (bm_norm >= 0.25) | (aspect & aspect_q)
         if not (overlap or aspect_q) and dense.max(initial=0) < self.DENSE_STRONG:
             ok[:] = False  # off-topic question
+        if self.emb is not None and not overlap and dense.max(initial=0) < self.DENSE_MIN:
+            ok[:] = False  # only question words ("what is", "recommend") and no medical word: off-topic
+        if include_general and URGENT.search(query):  # danger signs: the urgent-care passage always comes first
+            u = [j for j in range(len(idx)) if self.chunks[idx[j]].heading == "When to seek urgent care"]
+            if u:
+                ok[u[0]] = True; rrf = np.array(rrf, float); rrf[u[0]] = rrf.max() + 1.0
         order = [j for j in np.argsort(-rrf) if ok[j]]
         hits = [(self.chunks[idx[j]], float(rrf[j])) for j in order]
         if debug:

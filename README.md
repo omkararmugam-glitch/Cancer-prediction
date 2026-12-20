@@ -114,6 +114,25 @@ Oral photos stay near 75%; that set is small (466 images) and the 5-fold group C
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
 
+### New-hospital stress test (`tools/fresh_external.py`, Dec 2026)
+
+Four more public image sets, never used for training or any choice, from different hospitals and cameras
+(all CC BY 4.0 on Zenodo; near-copies of our own images were checked for and none found):
+
+| Module | Outside set | Images | Accuracy | Our own test | What changed |
+|---|---|---|---|---|---|
+| Brain MRI | Bahawal Victoria Hospital, Pakistan ([7047164](https://zenodo.org/records/7047164)) | 1,287 | **21.2%** | 95.4% | T2-weighted scans; we trained on mostly T1 with contrast |
+| Colon tissue | Kather 2016, Germany ([53169](https://zenodo.org/records/53169)) | 1,250 | **50.1%** (AUC 0.51) | 100% | Smaller 150 px tiles, other stain and zoom; every tile called cancer |
+| Oral photos | Oral cancer photos ([11371663](https://zenodo.org/records/11371663)) | 168 | **39.3%** (AUC 0.80) | 74.5% | Finds 99% of cancers but calls 83% of healthy mouths cancer |
+| Skin | Fitzpatrick17k clinical photos ([17470940](https://zenodo.org/records/17470940)) | 2,091 | **72.7%** (AUC 0.65) | 89.7% | Phone/clinic photos, not dermoscope images; 91% of benign spots called cancer |
+
+No reachable outside set exists for kidney CT, lung CT or lung tissue. **The plain lesson: these models only
+work on images like the ones they were trained on.** On a new scanner, sequence, stain or camera they fail,
+mostly by over-calling cancer, and the wrong-image gate did not catch the brain or colon shift (it accepted
+99% and 86%). It did reject 49% of the oral and 60% of the skin photos as unfamiliar, which is the right
+reaction. Fixing this needs training data from those sources (or MRI-sequence and stain normalisation); it is
+not something a threshold can tune away. Full numbers: `models/external_fresh.json`.
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
@@ -201,6 +220,12 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   The AI engines answer only from the retrieved passages, with [n] citations; if one fails (bad key, rate
   limit), the app falls back to the free knowledge-base answer. Free tiers have daily limits.
 - To extend it, edit or add Markdown files in `knowledge/` (keep the `module:`, `sources:` header and `Tags:` lines).
+- **Fresh question test** (`tests/rag_fresh_questions.py`, 31 new questions written in patients' words, 5 off-topic):
+  the right section came first for 18 of 26 and was in the top 3 for 25 of 26; 3 of 5 off-topic questions were
+  refused. Two fixes followed (everyday words like "eat" or "work" no longer count as a medical match; urgent
+  phrases such as "just had a seizure" or "can't breathe" put the urgent-care section first). After them: 20/26
+  first, 25/26 top 3, 5/5 refused, with no loss on the older test sets. This set shaped those fixes, so it is no
+  longer an unseen test. Remaining miss: "will I need my whole kidney removed".
 - **Medical review.** Each file has a `reviewed_by:` line. Until a doctor fills it in (e.g.
   `reviewed_by: "Dr A. Kumar (oncologist), 2027-01-10"`), the app says under every answer that the text was checked
   against its sources but not yet signed off by a doctor. The project keeps a section-by-section review checklist for the doctor.

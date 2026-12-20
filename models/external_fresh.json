@@ -1,0 +1,103 @@
+{
+ "brain": {
+  "dataset": "Bahawal Victoria Hospital brain MRI (Pakistan)",
+  "url": "https://zenodo.org/records/7047164",
+  "images": 1287,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.2121,
+  "per_class": {
+   "Glioma": {
+    "images": 459,
+    "correct": 0.39
+   },
+   "Meningioma": {
+    "images": 414,
+    "correct": 0.1329
+   },
+   "Pituitary": {
+    "images": 414,
+    "correct": 0.0942
+   }
+  },
+  "answered": 0.6294,
+  "accuracy_when_answered": 0.1506,
+  "gate_accepts": 0.9899,
+  "internal_test_accuracy": 0.9538,
+  "tumour_detected": 0.4219
+ },
+ "colon_histo": {
+  "dataset": "Kather 2016 colorectal histology tiles (Germany)",
+  "url": "https://zenodo.org/records/53169",
+  "images": 1250,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.5008,
+  "per_class": {
+   "Adenocarcinoma": {
+    "images": 625,
+    "correct": 1.0
+   },
+   "Benign tissue": {
+    "images": 625,
+    "correct": 0.0016
+   }
+  },
+  "answered": 1.0,
+  "accuracy_when_answered": 0.5008,
+  "gate_accepts": 0.856,
+  "internal_test_accuracy": 1.0,
+  "cancer_auc": 0.5056,
+  "sensitivity": 1.0,
+  "specificity": 0.0016,
+  "internal_cancer_auc": 1.0
+ },
+ "oral": {
+  "dataset": "Oral Cancer Image Classification photos",
+  "url": "https://zenodo.org/records/11371663",
+  "images": 168,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.3929,
+  "per_class": {
+   "Normal": {
+    "images": 58,
+    "correct": 0.1724
+   },
+   "Oral cancer": {
+    "images": 110,
+    "correct": 0.5091
+   }
+  },
+  "answered": 0.9702,
+  "accuracy_when_answered": 0.4049,
+  "gate_accepts": 0.506,
+  "internal_test_accuracy": 0.7447,
+  "cancer_auc": 0.8037,
+  "sensitivity": 0.9909,
+  "specificity": 0.1724,
+  "internal_cancer_auc": 1.0
+ },
+ "skin": {
+  "dataset": "Fitzpatrick17k clinical photos, 'Fitz Selected' subset",
+  "url": "https://zenodo.org/records/17470940",
+  "images": 2091,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.7269,
+  "per_class": {
+   "Benign": {
+    "images": 601,
+    "correct": 0.0882
+   },
+   "Malignant": {
+    "images": 1490,
+    "correct": 0.9846
+   }
+  },
+  "answered": 0.9278,
+  "accuracy_when_answered": 0.7402,
+  "gate_accepts": 0.4012,
+  "internal_test_accuracy": 0.897,
+  "cancer_auc": 0.6527,
+  "sensitivity": 0.9993,
+  "specificity": 0.0433,
+  "internal_cancer_auc": 0.9671
+ }
+}
