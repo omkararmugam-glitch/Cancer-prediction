@@ -1,331 +1,540 @@
 path,label
-skin_raw/Project Code/data/train/benign/1760.jpg,0
-skin_raw/Project Code/data/train/benign/1763.jpg,0
-skin_raw/Project Code/data/train/benign/1386.jpg,0
-skin_raw/Project Code/data/train/benign/996.jpg,0
-skin_raw/Project Code/data/train/benign/355.jpg,0
+skin_raw/Project Code/data/train/benign/1263.jpg,0
+skin_raw/Project Code/data/train/benign/280.jpg,0
+skin_raw/Project Code/data/train/benign/1009.jpg,0
+skin_raw/Project Code/data/test/benign/259.jpg,0
+skin_raw/Project Code/data/test/benign/37.jpg,0
+skin_raw/Project Code/data/test/benign/245.jpg,0
+skin_raw/Project Code/data/train/benign/1631.jpg,0
+skin_raw/Project Code/data/test/benign/484.jpg,0
+skin_raw/Project Code/data/train/benign/1608.jpg,0
+skin_raw/Project Code/data/train/benign/1047.jpg,0
 skin_raw/Project Code/data/test/benign/1721.jpg,0
 skin_raw/Project Code/data/train/benign/1211.jpg,0
-skin_raw/Project Code/data/train/benign/1239.jpg,0
-skin_raw/Project Code/data/train/benign/594.jpg,0
-skin_raw/Project Code/data/train/benign/138.jpg,0
-skin_raw/Project Code/data/test/benign/982.jpg,0
-skin_raw/Project Code/data/train/benign/166.jpg,0
+skin_raw/Project Code/data/train/benign/1298.jpg,0
+skin_raw/Project Code/data/train/benign/1439.jpg,0
+skin_raw/Project Code/data/train/benign/922.jpg,0
 skin_raw/Project Code/data/train/benign/1209.jpg,0
-skin_raw/Project Code/data/train/benign/1615.jpg,0
-skin_raw/Project Code/data/train/benign/1017.jpg,0
-skin_raw/Project Code/data/train/benign/510.jpg,0
-skin_raw/Project Code/data/test/benign/1115.jpg,0
-skin_raw/Project Code/data/train/benign/198.jpg,0
-skin_raw/Project Code/data/train/benign/1444.jpg,0
-skin_raw/Project Code/data/train/benign/737.jpg,0
-skin_raw/Project Code/data/train/benign/1344.jpg,0
-skin_raw/Project Code/data/train/benign/121.jpg,0
-skin_raw/Project Code/data/train/benign/933.jpg,0
-skin_raw/Project Code/data/train/benign/1048.jpg,0
+skin_raw/Project Code/data/train/benign/738.jpg,0
+skin_raw/Project Code/data/train/benign/845.jpg,0
+skin_raw/Project Code/data/train/benign/409.jpg,0
+skin_raw/Project Code/data/train/benign/228.jpg,0
+skin_raw/Project Code/data/test/benign/1704.jpg,0
+skin_raw/Project Code/data/train/benign/1057.jpg,0
 skin_raw/Project Code/data/train/benign/51.jpg,0
-skin_raw/Project Code/data/train/benign/172.jpg,0
-skin_raw/Project Code/data/train/benign/1507.jpg,0
-skin_raw/Project Code/data/train/benign/929.jpg,0
-skin_raw/Project Code/data/train/benign/861.jpg,0
-skin_raw/Project Code/data/train/benign/1489.jpg,0
-skin_raw/Project Code/data/train/benign/1749.jpg,0
+skin_raw/Project Code/data/test/benign/185.jpg,0
+skin_raw/Project Code/data/train/benign/1011.jpg,0
+skin_raw/Project Code/data/train/benign/865.jpg,0
+skin_raw/Project Code/data/train/benign/817.jpg,0
+skin_raw/Project Code/data/train/benign/783.jpg,0
+skin_raw/Project Code/data/train/benign/1526.jpg,0
+skin_raw/Project Code/data/train/benign/1506.jpg,0
+skin_raw/Project Code/data/train/benign/1114.jpg,0
 skin_raw/Project Code/data/train/benign/862.jpg,0
-skin_raw/Project Code/data/test/benign/1226.jpg,0
 skin_raw/Project Code/data/test/benign/1745.jpg,0
-skin_raw/Project Code/data/test/benign/237.jpg,0
 skin_raw/Project Code/data/train/benign/811.jpg,0
-skin_raw/Project Code/data/train/benign/761.jpg,0
-skin_raw/Project Code/data/test/benign/367.jpg,0
-skin_raw/Project Code/data/train/benign/104.jpg,0
-skin_raw/Project Code/data/train/benign/1176.jpg,0
-skin_raw/Project Code/data/test/benign/532.jpg,0
-skin_raw/Project Code/data/train/benign/415.jpg,0
-skin_raw/Project Code/data/train/benign/4.jpg,0
-skin_raw/Project Code/data/test/benign/1321.jpg,0
+skin_raw/Project Code/data/train/benign/931.jpg,0
+skin_raw/Project Code/data/train/benign/555.jpg,0
+skin_raw/Project Code/data/train/benign/1543.jpg,0
+skin_raw/Project Code/data/train/benign/730.jpg,0
+skin_raw/Project Code/data/train/benign/441.jpg,0
+skin_raw/Project Code/data/train/benign/591.jpg,0
+skin_raw/Project Code/data/train/benign/1129.jpg,0
+skin_raw/Project Code/data/train/benign/1436.jpg,0
+skin_raw/Project Code/data/train/benign/1228.jpg,0
+skin_raw/Project Code/data/train/benign/232.jpg,0
+skin_raw/Project Code/data/train/benign/976.jpg,0
+skin_raw/Project Code/data/train/benign/900.jpg,0
+skin_raw/Project Code/data/train/benign/312.jpg,0
+skin_raw/Project Code/data/train/benign/627.jpg,0
 skin_raw/Project Code/data/train/benign/1410.jpg,0
-skin_raw/Project Code/data/train/benign/1049.jpg,0
-skin_raw/Project Code/data/test/benign/1269.jpg,0
-skin_raw/Project Code/data/train/benign/149.jpg,0
-skin_raw/Project Code/data/train/benign/1345.jpg,0
-skin_raw/Project Code/data/train/benign/70.jpg,0
-skin_raw/Project Code/data/train/benign/114.jpg,0
-skin_raw/Project Code/data/train/benign/846.jpg,0
+skin_raw/Project Code/data/train/benign/723.jpg,0
+skin_raw/Project Code/data/train/benign/638.jpg,0
+skin_raw/Project Code/data/train/benign/334.jpg,0
 skin_raw/Project Code/data/train/benign/43.jpg,0
-skin_raw/Project Code/data/train/benign/1267.jpg,0
-skin_raw/Project Code/data/train/benign/1051.jpg,0
-skin_raw/Project Code/data/train/benign/797.jpg,0
-skin_raw/Project Code/data/train/benign/1742.jpg,0
-skin_raw/Project Code/data/train/benign/744.jpg,0
+skin_raw/Project Code/data/train/benign/563.jpg,0
+skin_raw/Project Code/data/train/benign/1796.jpg,0
+skin_raw/Project Code/data/test/benign/636.jpg,0
+skin_raw/Project Code/data/train/benign/1190.jpg,0
+skin_raw/Project Code/data/train/benign/927.jpg,0
+skin_raw/Project Code/data/train/benign/1197.jpg,0
+skin_raw/Project Code/data/train/benign/947.jpg,0
+skin_raw/Project Code/data/test/benign/1025.jpg,0
+skin_raw/Project Code/data/train/benign/1528.jpg,0
+skin_raw/Project Code/data/train/benign/1591.jpg,0
 skin_raw/Project Code/data/train/benign/788.jpg,0
-skin_raw/Project Code/data/train/benign/613.jpg,0
-skin_raw/Project Code/data/test/benign/140.jpg,0
-skin_raw/Project Code/data/test/benign/840.jpg,0
-skin_raw/Project Code/data/train/benign/1606.jpg,0
+skin_raw/Project Code/data/train/benign/1675.jpg,0
+skin_raw/Project Code/data/train/benign/835.jpg,0
+skin_raw/Project Code/data/train/benign/1093.jpg,0
+skin_raw/Project Code/data/test/benign/1297.jpg,0
+skin_raw/Project Code/data/train/benign/1220.jpg,0
 skin_raw/Project Code/data/train/benign/1101.jpg,0
-skin_raw/Project Code/data/train/benign/1677.jpg,0
-skin_raw/Project Code/data/train/benign/616.jpg,0
-skin_raw/Project Code/data/train/benign/314.jpg,0
 skin_raw/Project Code/data/train/benign/1182.jpg,0
-skin_raw/Project Code/data/train/benign/358.jpg,0
-skin_raw/Project Code/data/train/benign/1153.jpg,0
+skin_raw/Project Code/data/train/benign/1681.jpg,0
+skin_raw/Project Code/data/train/benign/67.jpg,0
+skin_raw/Project Code/data/train/benign/141.jpg,0
+skin_raw/Project Code/data/train/benign/609.jpg,0
 skin_raw/Project Code/data/train/benign/1546.jpg,0
-skin_raw/Project Code/data/train/benign/1189.jpg,0
+skin_raw/Project Code/data/train/benign/1010.jpg,0
 skin_raw/Project Code/data/train/benign/581.jpg,0
-skin_raw/Project Code/data/train/benign/40.jpg,0
-skin_raw/Project Code/data/train/benign/1458.jpg,0
-skin_raw/Project Code/data/train/benign/1617.jpg,0
+skin_raw/Project Code/data/train/benign/1397.jpg,0
+skin_raw/Project Code/data/test/benign/878.jpg,0
+skin_raw/Project Code/data/train/benign/1788.jpg,0
 skin_raw/Project Code/data/train/benign/240.jpg,0
-skin_raw/Project Code/data/test/benign/1112.jpg,0
-skin_raw/Project Code/data/train/benign/871.jpg,0
-skin_raw/Project Code/data/train/benign/463.jpg,0
-skin_raw/Project Code/data/test/benign/1798.jpg,0
-skin_raw/Project Code/data/train/benign/539.jpg,0
+skin_raw/Project Code/data/test/benign/57.jpg,0
+skin_raw/Project Code/data/train/benign/1287.jpg,0
+skin_raw/Project Code/data/train/benign/296.jpg,0
+skin_raw/Project Code/data/train/benign/1172.jpg,0
 skin_raw/Project Code/data/train/benign/194.jpg,0
-skin_raw/Project Code/data/train/benign/961.jpg,0
-skin_raw/Project Code/data/train/benign/1549.jpg,0
-skin_raw/Project Code/data/train/benign/1232.jpg,0
-skin_raw/Project Code/data/train/benign/1316.jpg,0
-skin_raw/Project Code/data/train/benign/1275.jpg,0
-skin_raw/Project Code/data/train/benign/360.jpg,0
-skin_raw/Project Code/data/test/benign/1530.jpg,0
-skin_raw/Project Code/data/train/benign/266.jpg,0
-skin_raw/Project Code/data/train/benign/1531.jpg,0
+skin_raw/Project Code/data/train/benign/637.jpg,0
+skin_raw/Project Code/data/train/benign/544.jpg,0
+skin_raw/Project Code/data/test/benign/1747.jpg,0
+skin_raw/Project Code/data/test/benign/805.jpg,0
 skin_raw/Project Code/data/train/benign/1775.jpg,0
-skin_raw/Project Code/data/test/benign/1322.jpg,0
-skin_raw/Project Code/data/train/benign/72.jpg,0
-skin_raw/Project Code/data/train/benign/662.jpg,0
+skin_raw/Project Code/data/train/benign/1259.jpg,0
+skin_raw/Project Code/data/train/benign/341.jpg,0
 skin_raw/Project Code/data/train/benign/661.jpg,0
-skin_raw/Project Code/data/train/benign/697.jpg,0
-skin_raw/Project Code/data/train/benign/199.jpg,0
-skin_raw/Project Code/data/test/benign/303.jpg,0
+skin_raw/Project Code/data/train/benign/1451.jpg,0
+skin_raw/Project Code/data/train/benign/382.jpg,0
+skin_raw/Project Code/data/train/benign/1454.jpg,0
 skin_raw/Project Code/data/train/benign/395.jpg,0
-skin_raw/Project Code/data/train/benign/48.jpg,0
-skin_raw/Project Code/data/train/benign/1360.jpg,0
-skin_raw/Project Code/data/train/benign/318.jpg,0
-skin_raw/Project Code/data/train/benign/1680.jpg,0
-skin_raw/Project Code/data/train/benign/595.jpg,0
-skin_raw/Project Code/data/test/benign/552.jpg,0
-skin_raw/Project Code/data/train/benign/1338.jpg,0
+skin_raw/Project Code/data/train/benign/487.jpg,0
+skin_raw/Project Code/data/test/benign/433.jpg,0
+skin_raw/Project Code/data/test/benign/1070.jpg,0
+skin_raw/Project Code/data/train/benign/1741.jpg,0
+skin_raw/Project Code/data/train/benign/1339.jpg,0
+skin_raw/Project Code/data/train/benign/1285.jpg,0
 skin_raw/Project Code/data/train/benign/831.jpg,0
-skin_raw/Project Code/data/train/benign/672.jpg,0
-skin_raw/Project Code/data/train/benign/716.jpg,0
+skin_raw/Project Code/data/test/benign/385.jpg,0
 skin_raw/Project Code/data/test/benign/894.jpg,0
-skin_raw/Project Code/data/train/benign/1789.jpg,0
-skin_raw/Project Code/data/train/benign/554.jpg,0
+skin_raw/Project Code/data/train/benign/795.jpg,0
+skin_raw/Project Code/data/test/benign/1173.jpg,0
+skin_raw/Project Code/data/train/benign/111.jpg,0
 skin_raw/Project Code/data/train/benign/1178.jpg,0
-skin_raw/Project Code/data/test/benign/1800.jpg,0
-skin_raw/Project Code/data/train/benign/221.jpg,0
-skin_raw/Project Code/data/train/benign/1643.jpg,0
-skin_raw/Project Code/data/train/benign/852.jpg,0
-skin_raw/Project Code/data/train/benign/1663.jpg,0
-skin_raw/Project Code/data/train/benign/683.jpg,0
-skin_raw/Project Code/data/train/benign/1347.jpg,0
-skin_raw/Project Code/data/train/benign/1784.jpg,0
-skin_raw/Project Code/data/test/benign/407.jpg,0
-skin_raw/Project Code/data/train/benign/1547.jpg,0
-skin_raw/Project Code/data/train/benign/514.jpg,0
+skin_raw/Project Code/data/train/benign/1494.jpg,0
+skin_raw/Project Code/data/train/benign/1665.jpg,0
+skin_raw/Project Code/data/train/benign/1683.jpg,0
+skin_raw/Project Code/data/train/benign/582.jpg,0
+skin_raw/Project Code/data/train/benign/100.jpg,0
+skin_raw/Project Code/data/test/benign/763.jpg,0
+skin_raw/Project Code/data/train/benign/473.jpg,0
+skin_raw/Project Code/data/test/benign/943.jpg,0
+skin_raw/Project Code/data/train/benign/13.jpg,0
+skin_raw/Project Code/data/train/benign/1755.jpg,0
+skin_raw/Project Code/data/train/benign/30.jpg,0
+skin_raw/Project Code/data/train/benign/499.jpg,0
+skin_raw/Project Code/data/train/benign/987.jpg,0
+skin_raw/Project Code/data/train/benign/1515.jpg,0
+skin_raw/Project Code/data/train/benign/1652.jpg,0
+skin_raw/Project Code/data/test/benign/888.jpg,0
+skin_raw/Project Code/data/train/benign/233.jpg,0
 skin_raw/Project Code/data/train/benign/12.jpg,0
-skin_raw/Project Code/data/test/benign/1381.jpg,0
-skin_raw/Project Code/data/test/benign/1468.jpg,0
-skin_raw/Project Code/data/train/benign/1064.jpg,0
-skin_raw/Project Code/data/train/benign/1081.jpg,0
-skin_raw/Project Code/data/test/benign/475.jpg,0
-skin_raw/Project Code/data/train/benign/501.jpg,0
-skin_raw/Project Code/data/train/benign/202.jpg,0
+skin_raw/Project Code/data/train/benign/472.jpg,0
+skin_raw/Project Code/data/train/benign/1402.jpg,0
 skin_raw/Project Code/data/test/benign/1701.jpg,0
-skin_raw/Project Code/data/train/benign/398.jpg,0
 skin_raw/Project Code/data/train/benign/547.jpg,0
-skin_raw/Project Code/data/train/benign/714.jpg,0
-skin_raw/Project Code/data/train/benign/1325.jpg,0
-skin_raw/Project Code/data/train/benign/265.jpg,0
+skin_raw/Project Code/data/train/benign/604.jpg,0
+skin_raw/Project Code/data/test/benign/1357.jpg,0
 skin_raw/Project Code/data/train/benign/1163.jpg,0
-skin_raw/Project Code/data/train/benign/1022.jpg,0
-skin_raw/Project Code/data/train/benign/19.jpg,0
-skin_raw/Project Code/data/train/malignant/1200.jpg,1
-skin_raw/Project Code/data/train/malignant/1053.jpg,1
-skin_raw/Project Code/data/train/malignant/1318.jpg,1
-skin_raw/Project Code/data/train/malignant/365.jpg,1
-skin_raw/Project Code/data/test/malignant/1164.jpg,1
-skin_raw/Project Code/data/train/malignant/1405.jpg,1
-skin_raw/Project Code/data/test/malignant/1119.jpg,1
-skin_raw/Project Code/data/train/malignant/889.jpg,1
-skin_raw/Project Code/data/train/malignant/1483.jpg,1
-skin_raw/Project Code/data/train/malignant/782.jpg,1
-skin_raw/Project Code/data/train/malignant/435.jpg,1
-skin_raw/Project Code/data/train/malignant/621.jpg,1
-skin_raw/Project Code/data/train/malignant/1493.jpg,1
-skin_raw/Project Code/data/train/malignant/625.jpg,1
-skin_raw/Project Code/data/train/malignant/708.jpg,1
-skin_raw/Project Code/data/test/malignant/190.jpg,1
-skin_raw/Project Code/data/test/malignant/1135.jpg,1
-skin_raw/Project Code/data/train/malignant/43.jpg,1
-skin_raw/Project Code/data/test/malignant/68.jpg,1
-skin_raw/Project Code/data/train/malignant/1068.jpg,1
-skin_raw/Project Code/data/train/malignant/1110.jpg,1
-skin_raw/Project Code/data/test/malignant/1049.jpg,1
-skin_raw/Project Code/data/train/malignant/1223.jpg,1
-skin_raw/Project Code/data/train/malignant/1346.jpg,1
-skin_raw/Project Code/data/train/malignant/198.jpg,1
-skin_raw/Project Code/data/train/malignant/1188.jpg,1
-skin_raw/Project Code/data/train/malignant/885.jpg,1
-skin_raw/Project Code/data/test/malignant/256.jpg,1
-skin_raw/Project Code/data/train/malignant/787.jpg,1
-skin_raw/Project Code/data/train/malignant/935.jpg,1
-skin_raw/Project Code/data/test/malignant/528.jpg,1
-skin_raw/Project Code/data/train/malignant/80.jpg,1
-skin_raw/Project Code/data/train/malignant/287.jpg,1
-skin_raw/Project Code/data/test/malignant/1128.jpg,1
-skin_raw/Project Code/data/train/malignant/432.jpg,1
-skin_raw/Project Code/data/train/malignant/400.jpg,1
-skin_raw/Project Code/data/train/malignant/396.jpg,1
-skin_raw/Project Code/data/train/malignant/877.jpg,1
-skin_raw/Project Code/data/train/malignant/1048.jpg,1
-skin_raw/Project Code/data/train/malignant/1293.jpg,1
-skin_raw/Project Code/data/train/malignant/978.jpg,1
-skin_raw/Project Code/data/train/malignant/332.jpg,1
-skin_raw/Project Code/data/train/malignant/928.jpg,1
-skin_raw/Project Code/data/train/malignant/897.jpg,1
-skin_raw/Project Code/data/test/malignant/1026.jpg,1
-skin_raw/Project Code/data/train/malignant/684.jpg,1
-skin_raw/Project Code/data/test/malignant/364.jpg,1
-skin_raw/Project Code/data/train/malignant/652.jpg,1
-skin_raw/Project Code/data/test/malignant/384.jpg,1
-skin_raw/Project Code/data/test/malignant/501.jpg,1
+skin_raw/Project Code/data/train/malignant/923.jpg,1
+skin_raw/Project Code/data/train/malignant/1149.jpg,1
+skin_raw/Project Code/data/test/malignant/1022.jpg,1
+skin_raw/Project Code/data/train/malignant/692.jpg,1
+skin_raw/Project Code/data/train/malignant/913.jpg,1
+skin_raw/Project Code/data/train/malignant/1201.jpg,1
+skin_raw/Project Code/data/train/malignant/1059.jpg,1
+skin_raw/Project Code/data/train/malignant/790.jpg,1
+skin_raw/Project Code/data/train/malignant/221.jpg,1
+skin_raw/Project Code/data/train/malignant/103.jpg,1
+skin_raw/Project Code/data/train/malignant/288.jpg,1
+skin_raw/Project Code/data/test/malignant/54.jpg,1
+skin_raw/Project Code/data/train/malignant/383.jpg,1
+skin_raw/Project Code/data/train/malignant/884.jpg,1
+skin_raw/Project Code/data/train/malignant/1349.jpg,1
+skin_raw/Project Code/data/train/malignant/127.jpg,1
+skin_raw/Project Code/data/train/malignant/745.jpg,1
+skin_raw/Project Code/data/train/malignant/1133.jpg,1
+skin_raw/Project Code/data/train/malignant/756.jpg,1
+skin_raw/Project Code/data/test/malignant/1189.jpg,1
+skin_raw/Project Code/data/train/malignant/1073.jpg,1
+skin_raw/Project Code/data/train/malignant/781.jpg,1
+skin_raw/Project Code/data/train/malignant/591.jpg,1
+skin_raw/Project Code/data/train/malignant/678.jpg,1
+skin_raw/Project Code/data/train/malignant/993.jpg,1
+skin_raw/Project Code/data/train/malignant/1098.jpg,1
+skin_raw/Project Code/data/train/malignant/936.jpg,1
+skin_raw/Project Code/data/train/malignant/1319.jpg,1
+skin_raw/Project Code/data/test/malignant/937.jpg,1
+skin_raw/Project Code/data/train/malignant/990.jpg,1
+skin_raw/Project Code/data/train/malignant/143.jpg,1
+skin_raw/Project Code/data/train/malignant/1433.jpg,1
+skin_raw/Project Code/data/train/malignant/577.jpg,1
+skin_raw/Project Code/data/train/malignant/664.jpg,1
+skin_raw/Project Code/data/train/malignant/1018.jpg,1
+skin_raw/Project Code/data/train/malignant/1391.jpg,1
+skin_raw/Project Code/data/train/malignant/175.jpg,1
+skin_raw/Project Code/data/train/malignant/979.jpg,1
+skin_raw/Project Code/data/test/malignant/1401.jpg,1
+skin_raw/Project Code/data/train/malignant/368.jpg,1
+skin_raw/Project Code/data/train/malignant/999.jpg,1
+skin_raw/Project Code/data/train/malignant/25.jpg,1
+skin_raw/Project Code/data/test/malignant/276.jpg,1
+skin_raw/Project Code/data/train/malignant/328.jpg,1
+skin_raw/Project Code/data/test/malignant/572.jpg,1
+skin_raw/Project Code/data/train/malignant/174.jpg,1
+skin_raw/Project Code/data/train/malignant/1045.jpg,1
+skin_raw/Project Code/data/train/malignant/118.jpg,1
+skin_raw/Project Code/data/train/malignant/220.jpg,1
+skin_raw/Project Code/data/train/malignant/951.jpg,1
 skin_raw/Project Code/data/train/malignant/697.jpg,1
-skin_raw/Project Code/data/train/malignant/1463.jpg,1
+skin_raw/Project Code/data/test/malignant/1286.jpg,1
 skin_raw/Project Code/data/test/malignant/74.jpg,1
-skin_raw/Project Code/data/train/malignant/921.jpg,1
-skin_raw/Project Code/data/train/malignant/1279.jpg,1
-skin_raw/Project Code/data/train/malignant/201.jpg,1
-skin_raw/Project Code/data/train/malignant/1400.jpg,1
-skin_raw/Project Code/data/test/malignant/948.jpg,1
-skin_raw/Project Code/data/train/malignant/415.jpg,1
-skin_raw/Project Code/data/train/malignant/1258.jpg,1
-skin_raw/Project Code/data/test/malignant/394.jpg,1
-skin_raw/Project Code/data/test/malignant/628.jpg,1
-skin_raw/Project Code/data/train/malignant/491.jpg,1
-skin_raw/Project Code/data/train/malignant/244.jpg,1
-skin_raw/Project Code/data/train/malignant/1010.jpg,1
-skin_raw/Project Code/data/train/malignant/229.jpg,1
-skin_raw/Project Code/data/train/malignant/453.jpg,1
-skin_raw/Project Code/data/train/malignant/206.jpg,1
-skin_raw/Project Code/data/train/malignant/447.jpg,1
-skin_raw/Project Code/data/train/malignant/1410.jpg,1
-skin_raw/Project Code/data/test/malignant/1027.jpg,1
-skin_raw/Project Code/data/train/malignant/178.jpg,1
-skin_raw/Project Code/data/train/malignant/698.jpg,1
-skin_raw/Project Code/data/test/malignant/1370.jpg,1
-skin_raw/Project Code/data/train/malignant/870.jpg,1
-skin_raw/Project Code/data/train/malignant/612.jpg,1
-skin_raw/Project Code/data/train/malignant/248.jpg,1
+skin_raw/Project Code/data/test/malignant/679.jpg,1
+skin_raw/Project Code/data/train/malignant/1199.jpg,1
+skin_raw/Project Code/data/test/malignant/110.jpg,1
+skin_raw/Project Code/data/train/malignant/1460.jpg,1
+skin_raw/Project Code/data/train/malignant/442.jpg,1
+skin_raw/Project Code/data/train/malignant/5.jpg,1
+skin_raw/Project Code/data/train/malignant/480.jpg,1
+skin_raw/Project Code/data/train/malignant/1356.jpg,1
+skin_raw/Project Code/data/test/malignant/348.jpg,1
+skin_raw/Project Code/data/train/malignant/496.jpg,1
+skin_raw/Project Code/data/train/malignant/1020.jpg,1
+skin_raw/Project Code/data/train/malignant/1424.jpg,1
+skin_raw/Project Code/data/train/malignant/61.jpg,1
+skin_raw/Project Code/data/train/malignant/451.jpg,1
+skin_raw/Project Code/data/train/malignant/1496.jpg,1
+skin_raw/Project Code/data/train/malignant/1191.jpg,1
+skin_raw/Project Code/data/test/malignant/1489.jpg,1
+skin_raw/Project Code/data/train/malignant/1247.jpg,1
+skin_raw/Project Code/data/train/malignant/1235.jpg,1
+skin_raw/Project Code/data/train/malignant/539.jpg,1
+skin_raw/Project Code/data/train/malignant/167.jpg,1
+skin_raw/Project Code/data/train/malignant/718.jpg,1
+skin_raw/Project Code/data/train/malignant/924.jpg,1
+skin_raw/Project Code/data/train/malignant/1420.jpg,1
+skin_raw/Project Code/data/train/malignant/645.jpg,1
+skin_raw/Project Code/data/train/malignant/541.jpg,1
+skin_raw/Project Code/data/train/malignant/1278.jpg,1
 skin_raw/Project Code/data/test/malignant/1218.jpg,1
-skin_raw/Project Code/data/train/malignant/1315.jpg,1
-skin_raw/Project Code/data/train/malignant/27.jpg,1
-skin_raw/Project Code/data/train/malignant/401.jpg,1
-skin_raw/Project Code/data/train/malignant/117.jpg,1
-skin_raw/Project Code/data/test/malignant/1187.jpg,1
-skin_raw/Project Code/data/train/malignant/7.jpg,1
-skin_raw/Project Code/data/test/malignant/511.jpg,1
-skin_raw/Project Code/data/train/malignant/376.jpg,1
+skin_raw/Project Code/data/train/malignant/950.jpg,1
+skin_raw/Project Code/data/test/malignant/739.jpg,1
+skin_raw/Project Code/data/train/malignant/515.jpg,1
+skin_raw/Project Code/data/train/malignant/1061.jpg,1
+skin_raw/Project Code/data/train/malignant/669.jpg,1
+skin_raw/Project Code/data/train/malignant/329.jpg,1
+skin_raw/Project Code/data/train/malignant/123.jpg,1
+skin_raw/Project Code/data/train/malignant/818.jpg,1
 skin_raw/Project Code/data/train/malignant/676.jpg,1
+skin_raw/Project Code/data/train/malignant/662.jpg,1
 skin_raw/Project Code/data/train/malignant/1314.jpg,1
-skin_raw/Project Code/data/train/malignant/505.jpg,1
-skin_raw/Project Code/data/train/malignant/553.jpg,1
-skin_raw/Project Code/data/test/malignant/570.jpg,1
-skin_raw/Project Code/data/train/malignant/548.jpg,1
-skin_raw/Project Code/data/train/malignant/1140.jpg,1
-skin_raw/Project Code/data/test/malignant/508.jpg,1
-skin_raw/Project Code/data/test/malignant/670.jpg,1
-skin_raw/Project Code/data/train/malignant/460.jpg,1
-skin_raw/Project Code/data/train/malignant/831.jpg,1
+skin_raw/Project Code/data/train/malignant/77.jpg,1
+skin_raw/Project Code/data/train/malignant/908.jpg,1
+skin_raw/Project Code/data/test/malignant/1083.jpg,1
+skin_raw/Project Code/data/train/malignant/1327.jpg,1
+skin_raw/Project Code/data/train/malignant/1214.jpg,1
+skin_raw/Project Code/data/train/malignant/1357.jpg,1
+skin_raw/Project Code/data/test/malignant/1120.jpg,1
+skin_raw/Project Code/data/train/malignant/632.jpg,1
+skin_raw/Project Code/data/train/malignant/585.jpg,1
+skin_raw/Project Code/data/train/malignant/785.jpg,1
 skin_raw/Project Code/data/train/malignant/783.jpg,1
-skin_raw/Project Code/data/train/malignant/737.jpg,1
-skin_raw/Project Code/data/train/malignant/385.jpg,1
+skin_raw/Project Code/data/train/malignant/128.jpg,1
+skin_raw/Project Code/data/train/malignant/59.jpg,1
+skin_raw/Project Code/data/train/malignant/1264.jpg,1
 skin_raw/Project Code/data/test/malignant/257.jpg,1
-skin_raw/Project Code/data/train/malignant/761.jpg,1
 skin_raw/Project Code/data/train/malignant/823.jpg,1
-skin_raw/Project Code/data/train/malignant/240.jpg,1
-skin_raw/Project Code/data/train/malignant/493.jpg,1
-skin_raw/Project Code/data/train/malignant/245.jpg,1
-skin_raw/Project Code/data/test/malignant/864.jpg,1
-skin_raw/Project Code/data/test/malignant/1065.jpg,1
+skin_raw/Project Code/data/test/malignant/81.jpg,1
+skin_raw/Project Code/data/train/malignant/48.jpg,1
+skin_raw/Project Code/data/train/malignant/1108.jpg,1
+skin_raw/Project Code/data/test/malignant/1374.jpg,1
+skin_raw/Project Code/data/train/malignant/16.jpg,1
 skin_raw/Project Code/data/train/malignant/863.jpg,1
-skin_raw/Project Code/data/test/malignant/445.jpg,1
-skin_raw/Project Code/data/train/malignant/388.jpg,1
-skin_raw/Project Code/data/test/malignant/52.jpg,1
-skin_raw/Project Code/data/train/malignant/387.jpg,1
-skin_raw/Project Code/data/train/malignant/433.jpg,1
+skin_raw/Project Code/data/train/malignant/758.jpg,1
+skin_raw/Project Code/data/train/malignant/1408.jpg,1
 skin_raw/Project Code/data/train/malignant/273.jpg,1
-skin_raw/Project Code/data/train/malignant/586.jpg,1
+skin_raw/Project Code/data/train/malignant/1353.jpg,1
+skin_raw/Project Code/data/train/malignant/1051.jpg,1
+skin_raw/Project Code/data/train/malignant/611.jpg,1
+skin_raw/Project Code/data/train/malignant/942.jpg,1
+skin_raw/Project Code/data/train/malignant/1042.jpg,1
 skin_raw/Project Code/data/train/malignant/637.jpg,1
-skin_raw/Project Code/data/train/malignant/386.jpg,1
-skin_raw/Project Code/data/train/malignant/903.jpg,1
+skin_raw/Project Code/data/train/malignant/671.jpg,1
+skin_raw/Project Code/data/train/malignant/892.jpg,1
+skin_raw/Project Code/data/test/benign/1514.jpg,0
 skin_raw/Project Code/data/train/benign/212.jpg,0
-skin_raw/Project Code/data/train/benign/1708.jpg,0
-skin_raw/Project Code/data/train/benign/1207.jpg,0
-skin_raw/Project Code/data/train/benign/1497.jpg,0
-skin_raw/Project Code/data/train/benign/1697.jpg,0
-skin_raw/Project Code/data/train/benign/682.jpg,0
+skin_raw/Project Code/data/train/benign/979.jpg,0
 skin_raw/Project Code/data/test/benign/1126.jpg,0
+skin_raw/Project Code/data/train/benign/1016.jpg,0
+skin_raw/Project Code/data/test/benign/681.jpg,0
 skin_raw/Project Code/data/train/benign/1038.jpg,0
-skin_raw/Project Code/data/train/benign/1667.jpg,0
-skin_raw/Project Code/data/train/benign/1035.jpg,0
-skin_raw/Project Code/data/train/benign/965.jpg,0
-skin_raw/Project Code/data/train/benign/1124.jpg,0
-skin_raw/Project Code/data/train/benign/1455.jpg,0
-skin_raw/Project Code/data/train/benign/1083.jpg,0
-skin_raw/Project Code/data/train/benign/1305.jpg,0
-skin_raw/Project Code/data/test/benign/10.jpg,0
+skin_raw/Project Code/data/test/benign/317.jpg,0
+skin_raw/Project Code/data/train/benign/471.jpg,0
+skin_raw/Project Code/data/train/benign/1679.jpg,0
+skin_raw/Project Code/data/train/benign/239.jpg,0
+skin_raw/Project Code/data/train/benign/509.jpg,0
+skin_raw/Project Code/data/train/benign/55.jpg,0
+skin_raw/Project Code/data/test/benign/1642.jpg,0
+skin_raw/Project Code/data/train/benign/853.jpg,0
 skin_raw/Project Code/data/train/benign/1759.jpg,0
-skin_raw/Project Code/data/train/benign/1202.jpg,0
-skin_raw/Project Code/data/train/benign/997.jpg,0
-skin_raw/Project Code/data/train/benign/740.jpg,0
-skin_raw/Project Code/data/train/malignant/352.jpg,1
-skin_raw/Project Code/data/train/malignant/1090.jpg,1
+skin_raw/Project Code/data/train/malignant/336.jpg,1
+skin_raw/Project Code/data/train/malignant/1325.jpg,1
+skin_raw/Project Code/data/train/malignant/1153.jpg,1
+skin_raw/Project Code/data/train/malignant/509.jpg,1
+skin_raw/Project Code/data/test/malignant/1221.jpg,1
+skin_raw/Project Code/data/train/malignant/131.jpg,1
 skin_raw/Project Code/data/train/malignant/162.jpg,1
-skin_raw/Project Code/data/train/malignant/624.jpg,1
-skin_raw/Project Code/data/test/malignant/1292.jpg,1
-skin_raw/Project Code/data/test/malignant/1262.jpg,1
-skin_raw/Project Code/data/test/malignant/375.jpg,1
-skin_raw/Project Code/data/train/malignant/291.jpg,1
-skin_raw/Project Code/data/test/malignant/399.jpg,1
-skin_raw/Project Code/data/train/malignant/239.jpg,1
-skin_raw/Project Code/data/test/malignant/195.jpg,1
-skin_raw/Project Code/data/train/malignant/1066.jpg,1
+skin_raw/Project Code/data/train/malignant/349.jpg,1
+skin_raw/Project Code/data/test/malignant/1268.jpg,1
+skin_raw/Project Code/data/train/malignant/1411.jpg,1
+skin_raw/Project Code/data/train/malignant/302.jpg,1
+skin_raw/Project Code/data/train/malignant/1281.jpg,1
+skin_raw/Project Code/data/train/malignant/1299.jpg,1
 skin_raw/Project Code/data/test/malignant/1366.jpg,1
-skin_raw/Project Code/data/train/malignant/657.jpg,1
-skin_raw/Project Code/data/test/malignant/1185.jpg,1
-skin_raw/Project Code/data/train/benign/89.jpg,0
-skin_raw/Project Code/data/train/benign/339.jpg,0
-skin_raw/Project Code/data/train/benign/34.jpg,0
-skin_raw/Project Code/data/train/benign/270.jpg,0
-skin_raw/Project Code/data/train/benign/822.jpg,0
-skin_raw/Project Code/data/train/benign/546.jpg,0
-skin_raw/Project Code/data/train/benign/1658.jpg,0
-skin_raw/Project Code/data/train/benign/992.jpg,0
+skin_raw/Project Code/data/train/malignant/1491.jpg,1
+skin_raw/Project Code/data/train/malignant/125.jpg,1
+skin_raw/Project Code/data/train/benign/238.jpg,0
+skin_raw/Project Code/data/train/benign/1669.jpg,0
+skin_raw/Project Code/data/train/benign/410.jpg,0
+skin_raw/Project Code/data/train/benign/867.jpg,0
+skin_raw/Project Code/data/train/benign/1517.jpg,0
+skin_raw/Project Code/data/test/benign/712.jpg,0
+skin_raw/Project Code/data/train/benign/165.jpg,0
+skin_raw/Project Code/data/train/benign/755.jpg,0
+skin_raw/Project Code/data/train/benign/1341.jpg,0
 skin_raw/Project Code/data/test/benign/95.jpg,0
+skin_raw/Project Code/data/train/benign/506.jpg,0
+skin_raw/Project Code/data/train/benign/1079.jpg,0
+skin_raw/Project Code/data/train/benign/145.jpg,0
 skin_raw/Project Code/data/train/benign/951.jpg,0
+skin_raw/Project Code/data/train/benign/59.jpg,0
 skin_raw/Project Code/data/train/benign/1039.jpg,0
 skin_raw/Project Code/data/train/benign/391.jpg,0
-skin_raw/Project Code/data/train/benign/20.jpg,0
-skin_raw/Project Code/data/train/benign/1568.jpg,0
+skin_raw/Project Code/data/train/benign/234.jpg,0
+skin_raw/Project Code/data/train/benign/1205.jpg,0
+skin_raw/Project Code/data/test/benign/1044.jpg,0
+skin_raw/Project Code/data/train/benign/986.jpg,0
+skin_raw/Project Code/data/train/benign/614.jpg,0
 skin_raw/Project Code/data/train/benign/1054.jpg,0
 skin_raw/Project Code/data/train/benign/351.jpg,0
-skin_raw/Project Code/data/test/benign/437.jpg,0
-skin_raw/Project Code/data/train/malignant/300.jpg,1
-skin_raw/Project Code/data/train/malignant/549.jpg,1
-skin_raw/Project Code/data/train/malignant/47.jpg,1
-skin_raw/Project Code/data/train/malignant/1210.jpg,1
-skin_raw/Project Code/data/train/malignant/1179.jpg,1
-skin_raw/Project Code/data/test/malignant/1227.jpg,1
-skin_raw/Project Code/data/train/malignant/1298.jpg,1
-skin_raw/Project Code/data/train/malignant/20.jpg,1
-skin_raw/Project Code/data/train/malignant/882.jpg,1
-skin_raw/Project Code/data/train/malignant/1044.jpg,1
-skin_raw/Project Code/data/train/malignant/1078.jpg,1
-skin_raw/Project Code/data/train/malignant/1036.jpg,1
-skin_raw/Project Code/data/test/malignant/836.jpg,1
-skin_raw/Project Code/data/train/malignant/1449.jpg,1
-skin_raw/Project Code/data/train/malignant/558.jpg,1
-skin_raw/Project Code/data/train/malignant/487.jpg,1
+skin_raw/Project Code/data/train/benign/1567.jpg,0
+skin_raw/Project Code/data/test/benign/354.jpg,0
+skin_raw/Project Code/data/train/malignant/527.jpg,1
+skin_raw/Project Code/data/train/malignant/277.jpg,1
+skin_raw/Project Code/data/train/malignant/1157.jpg,1
+skin_raw/Project Code/data/train/malignant/403.jpg,1
+skin_raw/Project Code/data/test/malignant/1443.jpg,1
+skin_raw/Project Code/data/train/malignant/100.jpg,1
+skin_raw/Project Code/data/test/malignant/402.jpg,1
+skin_raw/Project Code/data/test/malignant/1430.jpg,1
+skin_raw/Project Code/data/test/malignant/894.jpg,1
+skin_raw/Project Code/data/train/malignant/886.jpg,1
+skin_raw/Project Code/data/train/malignant/1107.jpg,1
+skin_raw/Project Code/data/test/malignant/887.jpg,1
+fitz_raw/nv/co-ne_f1_10_8169683a.jpg,0
+fitz_raw/nv/co-ne_f1_18_58e9650f.jpg,0
+fitz_raw/nv/co-ne_f3_30_5444d551.jpg,0
+fitz_raw/nv/co-ne_f4_61_ea98d1de.jpg,0
+fitz_raw/nv/ep-ne_f1_33_d9e73408.jpg,0
+fitz_raw/nv/ep-ne_f2_16_6665cb85.jpg,0
+fitz_raw/nv/ep-ne_f2_71_aa5803ec.jpg,0
+fitz_raw/nv/ep-ne_f3_83_d406d851.jpg,0
+fitz_raw/nv/ep-ne_f4_49_dc3ea7bc.jpg,0
+fitz_raw/nv/ep-ne_f4_67_3f51e939.jpg,0
+fitz_raw/nv/ep-ne_f4_73_3c38201c.jpg,0
+fitz_raw/nv/ha-ne_f1_10_aedc4330.jpg,0
+fitz_raw/nv/ha-ne_f3_2_ee0cca6b.jpg,0
+fitz_raw/nv/ha-ne_f3_51_e4ba0957.jpg,0
+fitz_raw/nv/ha-ne_f3_55_dafa8331.jpg,0
+fitz_raw/nv/ha-ne_f4_40_931d34de.jpg,0
+fitz_raw/nv/ha-ne_f4_61_50320d3e.jpg,0
+fitz_raw/nv/ha-ne_f4_9_f5289a44.jpg,0
+fitz_raw/nv/ha-ne_f5_59_535e7269.jpg,0
+fitz_raw/nv/ha-ne_f5_66_d65d5710.jpg,0
+fitz_raw/nv/ha-ne_f5_74_572a802d.jpg,0
+fitz_raw/nv/ne-ne_f1_43_dd6b1892.jpg,0
+fitz_raw/nv/ne-ne_f1_56_f4f27399.jpg,0
+fitz_raw/nv/ne-ne_f1_70_aae5e1fc.jpg,0
+fitz_raw/nv/ne-ne_f1_7_fa866bb4.jpg,0
+fitz_raw/nv/ne-ne_f2_16_1470949e.jpg,0
+fitz_raw/nv/ne-ne_f2_21_6ba4d970.jpg,0
+fitz_raw/nv/ne-ne_f2_31_377119a9.jpg,0
+fitz_raw/nv/ne-ne_f2_46_b6d24e57.jpg,0
+fitz_raw/nv/ne-ne_f2_52_85cd5587.jpg,0
+fitz_raw/nv/ne-ne_f2_61_3f80bf8d.jpg,0
+fitz_raw/nv/ne-ne_f3_57_9a0245a8.jpg,0
+fitz_raw/nv/ne-ne_f4_83_1d76114e.jpg,0
+fitz_raw/nv/ne-ne_f6_47_53f2eadf.jpg,0
+fitz_raw/bkl/se-de_f1_45_af78740a.jpg,0
+fitz_raw/bkl/se-de_f1_72_f5f1472a.jpg,0
+fitz_raw/bkl/se-de_f2_33_1ea190a4.jpg,0
+fitz_raw/bkl/se-de_f2_41_b081ebda.jpg,0
+fitz_raw/bkl/se-de_f2_55_3935f490.jpg,0
+fitz_raw/bkl/se-de_f2_8_2e8921cf.jpg,0
+fitz_raw/bkl/se-de_f3_42_9c0d3923.jpg,0
+fitz_raw/bkl/se-de_f3_81_34cbc1fd.jpg,0
+fitz_raw/bkl/se-de_f3_83_ebd83ebc.jpg,0
+fitz_raw/bkl/se-de_f4_24_5251b077.jpg,0
+fitz_raw/bkl/se-de_f4_3_d884c99e.jpg,0
+fitz_raw/bkl/se-de_f4_64_a903d609.jpg,0
+fitz_raw/bkl/se-de_f4_80_fa9ee8c9.jpg,0
+fitz_raw/bkl/se-de_f4_84_1ed03876.jpg,0
+fitz_raw/bkl/se-de_f4_92_76a2cee8.jpg,0
+fitz_raw/bkl/se-de_f4_94_2fd347d0.jpg,0
+fitz_raw/bkl/se-de_f5_107_6096acdc.jpg,0
+fitz_raw/bkl/se-ke_f1_5_edb47f0f.jpg,0
+fitz_raw/bkl/se-ke_f1_68_d5b3b908.jpg,0
+fitz_raw/bkl/se-ke_f2_7_c329c20e.jpg,0
+fitz_raw/bkl/se-ke_f3_43_c53b8392.jpg,0
+fitz_raw/bkl/se-ke_f4_54_8469304f.jpg,0
+fitz_raw/bkl/se-ke_f5_47_c1cde759.jpg,0
+fitz_raw/df/defi_f2_21_374de221.jpg,0
+fitz_raw/df/defi_f2_73_61c220d1.jpg,0
+fitz_raw/df/defi_f3_8_7c966614.jpg,0
+fitz_raw/df/defi_f4_76_df53b37a.jpg,0
+fitz_raw/mel/ma-me_f0_63_0041c755.jpg,1
+fitz_raw/mel/ma-me_f1_64_b2b9e1cd.jpg,1
+fitz_raw/mel/ma-me_f1_79_7e1a6331.jpg,1
+fitz_raw/mel/ma-me_f1_98_a5caf184.jpg,1
+fitz_raw/mel/ma-me_f2_23_a8ffa90c.jpg,1
+fitz_raw/mel/ma-me_f2_33_b5fa3405.jpg,1
+fitz_raw/mel/ma-me_f3_70_ada18724.jpg,1
+fitz_raw/mel/ma-me_f4_76_a13eaf28.jpg,1
+fitz_raw/mel/ma-me_f5_32_7e6838d6.jpg,1
+fitz_raw/mel/me_f0_103_e276cd90.jpg,1
+fitz_raw/mel/me_f1_137_a933cf00.jpg,1
+fitz_raw/mel/me_f1_151_2fdb31f6.jpg,1
+fitz_raw/mel/me_f1_20_b222feca.jpg,1
+fitz_raw/mel/me_f1_24_e4e6247b.jpg,1
+fitz_raw/mel/me_f1_49_361c860d.jpg,1
+fitz_raw/mel/me_f2_102_1e4917eb.jpg,1
+fitz_raw/mel/me_f2_131_7eb72f83.jpg,1
+fitz_raw/mel/me_f2_155_4874ae43.jpg,1
+fitz_raw/mel/me_f2_18_62d27778.jpg,1
+fitz_raw/mel/me_f2_86_2ddc13cb.jpg,1
+fitz_raw/mel/me_f2_8_cc63958a.jpg,1
+fitz_raw/mel/me_f3_101_d9491d49.jpg,1
+fitz_raw/mel/me_f3_11_227aabac.jpg,1
+fitz_raw/mel/me_f3_178_68528c33.jpg,1
+fitz_raw/mel/me_f3_27_64c07aac.jpg,1
+fitz_raw/mel/me_f4_128_bb6ae8c9.jpg,1
+fitz_raw/mel/me_f4_181_8ad1a126.jpg,1
+fitz_raw/mel/me_f4_66_835a931b.jpg,1
+fitz_raw/mel/me_f4_75_879ce3af.jpg,1
+fitz_raw/mel/me_f5_105_d4862d1b.jpg,1
+fitz_raw/mel/me_f5_215_0393b043.jpg,1
+fitz_raw/mel/me_f6_122_617f9ddb.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_15_4ef7b096.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_16_20cc2e08.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_42_97daccbe.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_76_16b8f543.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_104_d7da287f.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_32_2e9026dc.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_43_2c41b068.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_45_d58998eb.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_60_32dc52b5.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_64_0ee34d8c.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_6_923228f2.jpg,1
+fitz_raw/mel/su-sp-me-ss_f3_107_a4b48f03.jpg,1
+fitz_raw/mel/su-sp-me-ss_f3_80_deba1747.jpg,1
+fitz_raw/mel/su-sp-me-ss_f3_85_1c31b43c.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f1_32_b9139340.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f1_40_0a5c5912.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_119_0e6bfff5.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_142_21a8b19f.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_18_9f0704d5.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_211_6eab9709.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_232_5b80aba1.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_250_04672ea1.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_28_1b1a8cfb.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_296_7091705f.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_393_b18b6e01.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_44_6e2b2c6a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_61_9a2703b5.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_92_6cdf2680.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_108_7775a597.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_129_dbb854f5.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_137_635cdb6a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_157_6a727240.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_207_961f0669.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_227_ace82452.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_263_f420eb73.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_264_9d0ac058.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_297_8d948015.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_310_7cd58d11.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_329_0639e79a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_345_518264d1.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_347_19e7cad9.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_348_dbc4723c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_356_3bf3afa6.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_45_4f0f7269.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_104_0c0700fc.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_20_4a42c72a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_274_c22dfb44.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_316_053a5ee8.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_328_2fb99937.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_364_4ab6234e.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_37_bc3fd36c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_40_220357a1.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_438_8dff4409.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_466_c558af11.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_212_2d924a5a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_333_dec2d1ae.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_371_6ed58ed2.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_398_185942f8.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_413_8a556d85.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_464_cb9baa2c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_346_89867fea.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_407_849d8621.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_433_79aaed87.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_168_35547617.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_1_a42224fc.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_245_b572f265.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_284_cdf127eb.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_330_3da1490e.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_473_821d29df.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_99_cd3b917c.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_202_0fb1d076.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_219_c8c64c76.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_246_e64510bd.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_308_d4ffe324.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_339_5c4f07ca.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_347_da2e70d6.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_474_f7e7fb15.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_495_a49c0cf6.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_69_26108459.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_76_4cdf3362.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_80_4dc08af9.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_101_006e06ab.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_153_96861ac5.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_155_818305b5.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_189_3bf48f4f.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_197_251b6e7d.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_235_50ef3044.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_278_5ebf2926.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_311_4f219841.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_325_d58c221e.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_328_7e8db713.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_335_9ad4add8.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_35_6f6f8c6b.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_394_b76381e0.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_405_19052eee.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_430_44db8ec0.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_453_26628fb7.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_526_f6d1989a.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_539_39bef788.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_564_1ed53774.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_577_73850da7.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_71_7fe4dcdc.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_355_d10f7d68.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_356_2bca2886.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_362_6e620c3a.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_414_752f4f78.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_519_1aec33dc.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_562_aff8f883.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_215_06d1d14e.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_221_16f3f152.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_250_6577604c.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_264_fb37df7e.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_395_22bd8aa5.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_46_4ef4e764.jpg,1

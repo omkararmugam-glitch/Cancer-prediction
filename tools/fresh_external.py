@@ -49,9 +49,13 @@ def files(root, d):
     return sorted(f for f in p.rglob("*") if f.suffix.lower() in IMG) if p.exists() else []
 
 
-def main(root):
-    root = Path(root); out = {}; gate = trust.Gate()
+def main(root, keys=None):
+    root = Path(root); gate = trust.Gate()
+    out_path = MODELS / "external_fresh.json"
+    out = json.loads(out_path.read_text()) if keys and out_path.exists() else {}
     for key, spec in SETS.items():
+        if keys and key not in keys:
+            continue
         m = meta(key); classes = m["classes"]; pos = positives(key, m)
         paths, y = [], []
         for cname, dirs in spec["classes"].items():
@@ -92,8 +96,8 @@ def main(root):
             r["tumour_detected"] = round(float((risk >= thr)[cancer].mean()), 4)
         out[key] = r
         print(key, json.dumps(r), flush=True)
-    (MODELS / "external_fresh.json").write_text(json.dumps(out, indent=1))
+    out_path.write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/home/user/ext_data/new")
+    main(sys.argv[1] if len(sys.argv) > 1 else "/home/user/ext_data/new", sys.argv[2:] or None)

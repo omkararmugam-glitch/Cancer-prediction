@@ -1,14 +1,7 @@
 {
- "arch": "efficientnet_b2",
- "members": [
-  {
-   "file": "brain_b2.pt",
-   "arch": "efficientnet_b2",
-   "img": 288
-  }
- ],
- "selected": "B2",
- "threshold": 0.5,
+ "arch": "efficientnet_b0",
+ "img": 224,
+ "prep": null,
  "classes": [
   "Glioma",
   "Meningioma",
@@ -20,1052 +13,541 @@
   "Meningioma",
   "Pituitary"
  ],
- "n_train": 2421,
- "n_val": 303,
- "n_test": 303,
- "test_accuracy": 0.9537953795379538,
- "test_macro_f1": 0.9545703165622016,
- "test_cancer_auc": 1.0,
- "test_cancer_sensitivity": 0.9925373134328358,
- "test_cancer_specificity": 1.0,
+ "n_train": 3440,
+ "n_val": 431,
+ "n_test": 431,
+ "test_accuracy": 0.9373549883990719,
+ "test_macro_f1": 0.9302283239103891,
+ "test_cancer_auc": 0.9959915611814346,
+ "test_cancer_sensitivity": 0.9848101265822785,
+ "test_cancer_specificity": 0.9722222222222222,
  "confusion_matrix": [
   [
-   88,
+   130,
    3,
-   0,
-   0
+   1,
+   2
   ],
   [
-   1,
-   90,
-   1,
-   0
+   9,
+   115,
+   6,
+   3
   ],
   [
    0,
    0,
    35,
-   0
+   1
   ],
   [
+   1,
+   1,
    0,
-   7,
-   2,
-   76
+   124
   ]
  ],
  "report": {
   "Glioma": {
-   "precision": 0.9887640449438202,
-   "recall": 0.967032967032967,
-   "f1-score": 0.9777777777777777,
-   "support": 91.0
+   "precision": 0.9285714285714286,
+   "recall": 0.9558823529411765,
+   "f1-score": 0.9420289855072463,
+   "support": 136.0
   },
   "Meningioma": {
-   "precision": 0.9,
-   "recall": 0.9782608695652174,
-   "f1-score": 0.9375,
-   "support": 92.0
+   "precision": 0.9663865546218487,
+   "recall": 0.8646616541353384,
+   "f1-score": 0.9126984126984127,
+   "support": 133.0
   },
   "No tumor": {
-   "precision": 0.9210526315789473,
-   "recall": 1.0,
-   "f1-score": 0.958904109589041,
-   "support": 35.0
+   "precision": 0.8333333333333334,
+   "recall": 0.9722222222222222,
+   "f1-score": 0.8974358974358975,
+   "support": 36.0
   },
   "Pituitary": {
-   "precision": 1.0,
-   "recall": 0.8941176470588236,
-   "f1-score": 0.9440993788819876,
-   "support": 85.0
+   "precision": 0.9538461538461539,
+   "recall": 0.9841269841269841,
+   "f1-score": 0.96875,
+   "support": 126.0
   },
-  "accuracy": 0.9537953795379538,
+  "accuracy": 0.9373549883990719,
   "macro avg": {
-   "precision": 0.9524541691306919,
-   "recall": 0.959852870914252,
-   "f1-score": 0.9545703165622016,
-   "support": 303.0
+   "precision": 0.9205343675931912,
+   "recall": 0.9442233033564303,
+   "f1-score": 0.9302283239103891,
+   "support": 431.0
   },
   "weighted avg": {
-   "precision": 0.9571431359575935,
-   "recall": 0.9537953795379538,
-   "f1-score": 0.9539203591365121,
-   "support": 303.0
+   "precision": 0.9396745740952103,
+   "recall": 0.9373549883990719,
+   "f1-score": 0.9370650190848415,
+   "support": 431.0
   }
  },
  "history": [
   {
    "epoch": 1,
-   "loss": 0.841463317855337,
-   "val_acc": 0.8778877887788779,
-   "val_f1": 0.8768567595930059
+   "loss": 0.9435206349505935,
+   "val_acc": 0.7076566125290024,
+   "val_f1": 0.6878296892647096
   },
   {
    "epoch": 2,
-   "loss": 0.4859869273326359,
-   "val_acc": 0.8448844884488449,
-   "val_f1": 0.8378562613942654
+   "loss": 0.6310088279635407,
+   "val_acc": 0.8631090487238979,
+   "val_f1": 0.8577182351888676
   },
   {
    "epoch": 3,
-   "loss": 0.39292735492872927,
-   "val_acc": 0.9042904290429042,
-   "val_f1": 0.9062083161077269
+   "loss": 0.49730021870413493,
+   "val_acc": 0.8793503480278422,
+   "val_f1": 0.8839118797378515
   },
   {
    "epoch": 4,
-   "loss": 0.3445530831690713,
-   "val_acc": 0.9570957095709571,
-   "val_f1": 0.9597134740943646
+   "loss": 0.3962463062863017,
+   "val_acc": 0.8816705336426914,
+   "val_f1": 0.8798402079179511
   },
   {
    "epoch": 5,
-   "loss": 0.3054337001127529,
-   "val_acc": 0.9471947194719472,
-   "val_f1": 0.9439828739235857
+   "loss": 0.3491903425649155,
+   "val_acc": 0.8979118329466357,
+   "val_f1": 0.8928671483315446
   },
   {
    "epoch": 6,
-   "loss": 0.275609434512665,
-   "val_acc": 0.9471947194719472,
-   "val_f1": 0.945164552516053
+   "loss": 0.31826811710069347,
+   "val_acc": 0.9211136890951276,
+   "val_f1": 0.9063324898983278
   },
   {
    "epoch": 7,
-   "loss": 0.2612396624156238,
-   "val_acc": 0.9570957095709571,
-   "val_f1": 0.9594164330135326
+   "loss": 0.2942858759746995,
+   "val_acc": 0.9211136890951276,
+   "val_f1": 0.9101971918524168
   },
   {
    "epoch": 8,
-   "loss": 0.2477825409073024,
-   "val_acc": 0.9636963696369637,
-   "val_f1": 0.9650477797715685
-  },
-  {
-   "epoch": 9,
-   "loss": 0.24311133764933476,
-   "val_acc": 0.9603960396039604,
-   "val_f1": 0.9600976230376738
-  },
-  {
-   "epoch": 10,
-   "loss": 0.24043448980880738,
-   "val_acc": 0.9636963696369637,
-   "val_f1": 0.9630148388847644
-  },
-  {
-   "epoch": 11,
-   "loss": 0.23698934525534518,
-   "val_acc": 0.9636963696369637,
-   "val_f1": 0.9629157942060816
-  },
-  {
-   "epoch": 12,
-   "loss": 0.23625409116876958,
-   "val_acc": 0.966996699669967,
-   "val_f1": 0.9657289790488245
+   "loss": 0.28876751675162204,
+   "val_acc": 0.9211136890951276,
+   "val_f1": 0.9065380151419411
   }
  ],
- "previous": {
-  "arch": "efficientnet_b0",
-  "img": 224,
-  "classes": [
-   "Glioma",
-   "Meningioma",
-   "No tumor",
-   "Pituitary"
-  ],
-  "positive": [
-   "Glioma",
-   "Meningioma",
-   "Pituitary"
-  ],
-  "n_train": 2421,
-  "n_val": 303,
-  "n_test": 303,
-  "test_accuracy": 0.9471947194719472,
-  "test_macro_f1": 0.9514007161463639,
-  "test_cancer_auc": 0.9990405117270789,
-  "test_cancer_sensitivity": 1.0,
-  "test_cancer_specificity": 0.9428571428571428,
-  "confusion_matrix": [
-   [
-    86,
-    5,
-    0,
-    0
-   ],
-   [
-    0,
-    92,
-    0,
-    0
-   ],
-   [
-    1,
-    1,
-    33,
-    0
-   ],
-   [
-    0,
-    9,
-    0,
-    76
-   ]
-  ],
-  "report": {
-   "Glioma": {
-    "precision": 0.9885057471264368,
-    "recall": 0.945054945054945,
-    "f1-score": 0.9662921348314607,
-    "support": 91.0
-   },
-   "Meningioma": {
-    "precision": 0.8598130841121495,
-    "recall": 1.0,
-    "f1-score": 0.9246231155778895,
-    "support": 92.0
-   },
-   "No tumor": {
-    "precision": 1.0,
-    "recall": 0.9428571428571428,
-    "f1-score": 0.9705882352941176,
-    "support": 35.0
-   },
-   "Pituitary": {
-    "precision": 1.0,
-    "recall": 0.8941176470588236,
-    "f1-score": 0.9440993788819876,
-    "support": 85.0
-   },
-   "accuracy": 0.9471947194719472,
-   "macro avg": {
-    "precision": 0.9620797078096466,
-    "recall": 0.9455074337427278,
-    "f1-score": 0.9514007161463639,
-    "support": 303.0
-   },
-   "weighted avg": {
-    "precision": 0.9539829264911667,
-    "recall": 0.9471947194719472,
-    "f1-score": 0.9479107140036034,
-    "support": 303.0
-   }
-  },
-  "history": [
-   {
-    "epoch": 1,
-    "loss": 0.8433999737546938,
-    "val_acc": 0.8646864686468647,
-    "val_f1": 0.8574856366231296
-   },
-   {
-    "epoch": 2,
-    "loss": 0.45975649470093327,
-    "val_acc": 0.900990099009901,
-    "val_f1": 0.8991180626211351
-   },
-   {
-    "epoch": 3,
-    "loss": 0.40193385604687437,
-    "val_acc": 0.9273927392739274,
-    "val_f1": 0.9173571922950261
-   },
-   {
-    "epoch": 4,
-    "loss": 0.31929919060868994,
-    "val_acc": 0.9207920792079208,
-    "val_f1": 0.9112532829161789
-   },
-   {
-    "epoch": 5,
-    "loss": 0.29293388847180113,
-    "val_acc": 0.9273927392739274,
-    "val_f1": 0.9205778349740179
-   },
-   {
-    "epoch": 6,
-    "loss": 0.25972020107820376,
-    "val_acc": 0.9504950495049505,
-    "val_f1": 0.9515477848070609
-   },
-   {
-    "epoch": 7,
-    "loss": 0.250438819624382,
-    "val_acc": 0.9603960396039604,
-    "val_f1": 0.9602204829377824
-   },
-   {
-    "epoch": 8,
-    "loss": 0.24604178148328348,
-    "val_acc": 0.9570957095709571,
-    "val_f1": 0.957481752544372
-   }
-  ],
-  "threshold": 0.5,
-  "test_ci": {
-   "accuracy_95ci": [
-    0.9094,
-    0.9784
-   ],
-   "cancer_auc_95ci": [
-    0.9965,
-    1.0
-   ],
-   "test_groups": 246
-  },
-  "calibration": {
-   "temperature": 0.7441,
-   "abstain_below": 0.83,
-   "abstain_if_members_disagree": false,
-   "val_error_full": 0.0462,
-   "test_ece_before": 0.0651,
-   "test_ece_after": 0.032,
-   "test_brier_before": 0.0785,
-   "test_brier_after": 0.0794,
-   "test_nll_before": 0.1674,
-   "test_nll_after": 0.1408,
-   "test_coverage": 0.9274,
-   "test_accuracy_when_answering": 0.9786,
-   "reliability_after": [
-    {
-     "confidence": 0.5628,
-     "accuracy": 0.5714,
-     "n": 7
-    },
-    {
-     "confidence": 0.6462,
-     "accuracy": 0.25,
-     "n": 4
-    },
-    {
-     "confidence": 0.7689,
-     "accuracy": 0.6667,
-     "n": 6
-    },
-    {
-     "confidence": 0.8604,
-     "accuracy": 0.7857,
-     "n": 14
-    },
-    {
-     "confidence": 0.9813,
-     "accuracy": 0.9815,
-     "n": 270
-    }
-   ],
-   "reliability_before": [
-    {
-     "confidence": 0.5339,
-     "accuracy": 0.5,
-     "n": 10
-    },
-    {
-     "confidence": 0.6634,
-     "accuracy": 0.5,
-     "n": 6
-    },
-    {
-     "confidence": 0.7612,
-     "accuracy": 0.75,
-     "n": 12
-    },
-    {
-     "confidence": 0.8617,
-     "accuracy": 0.8,
-     "n": 25
-    },
-    {
-     "confidence": 0.9474,
-     "accuracy": 1.0,
-     "n": 248
-    }
-   ],
-   "risk_coverage": [
-    {
-     "cutoff": 0.4,
-     "coverage": 1.0,
-     "accuracy": 0.9472
-    },
-    {
-     "cutoff": 0.41,
-     "coverage": 0.9967,
-     "accuracy": 0.947
-    },
-    {
-     "cutoff": 0.42,
-     "coverage": 0.9967,
-     "accuracy": 0.947
-    },
-    {
-     "cutoff": 0.43,
-     "coverage": 0.9967,
-     "accuracy": 0.947
-    },
-    {
-     "cutoff": 0.44,
-     "coverage": 0.9967,
-     "accuracy": 0.947
-    },
-    {
-     "cutoff": 0.45,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.46,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.47,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.48,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.49,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.5,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.51,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.52,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.53,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.54,
-     "coverage": 0.9934,
-     "accuracy": 0.9468
-    },
-    {
-     "cutoff": 0.55,
-     "coverage": 0.9868,
-     "accuracy": 0.9532
-    },
-    {
-     "cutoff": 0.56,
-     "coverage": 0.9769,
-     "accuracy": 0.9527
-    },
-    {
-     "cutoff": 0.57,
-     "coverage": 0.9769,
-     "accuracy": 0.9527
-    },
-    {
-     "cutoff": 0.58,
-     "coverage": 0.9769,
-     "accuracy": 0.9527
-    },
-    {
-     "cutoff": 0.59,
-     "coverage": 0.9769,
-     "accuracy": 0.9527
-    },
-    {
-     "cutoff": 0.6,
-     "coverage": 0.9703,
-     "accuracy": 0.9558
-    },
-    {
-     "cutoff": 0.61,
-     "coverage": 0.9703,
-     "accuracy": 0.9558
-    },
-    {
-     "cutoff": 0.62,
-     "coverage": 0.9703,
-     "accuracy": 0.9558
-    },
-    {
-     "cutoff": 0.63,
-     "coverage": 0.967,
-     "accuracy": 0.9556
-    },
-    {
-     "cutoff": 0.64,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.65,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.66,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.67,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.68,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.69,
-     "coverage": 0.9604,
-     "accuracy": 0.9622
-    },
-    {
-     "cutoff": 0.7,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.71,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.72,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.73,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.74,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.75,
-     "coverage": 0.9571,
-     "accuracy": 0.9655
-    },
-    {
-     "cutoff": 0.76,
-     "coverage": 0.9505,
-     "accuracy": 0.9653
-    },
-    {
-     "cutoff": 0.77,
-     "coverage": 0.9472,
-     "accuracy": 0.9652
-    },
-    {
-     "cutoff": 0.78,
-     "coverage": 0.9406,
-     "accuracy": 0.9719
-    },
-    {
-     "cutoff": 0.79,
-     "coverage": 0.9406,
-     "accuracy": 0.9719
-    },
-    {
-     "cutoff": 0.8,
-     "coverage": 0.9373,
-     "accuracy": 0.9718
-    },
-    {
-     "cutoff": 0.81,
-     "coverage": 0.9307,
-     "accuracy": 0.9752
-    },
-    {
-     "cutoff": 0.82,
-     "coverage": 0.9274,
-     "accuracy": 0.9786
-    },
-    {
-     "cutoff": 0.83,
-     "coverage": 0.9274,
-     "accuracy": 0.9786
-    },
-    {
-     "cutoff": 0.84,
-     "coverage": 0.9274,
-     "accuracy": 0.9786
-    },
-    {
-     "cutoff": 0.85,
-     "coverage": 0.9208,
-     "accuracy": 0.9785
-    },
-    {
-     "cutoff": 0.86,
-     "coverage": 0.9175,
-     "accuracy": 0.9784
-    },
-    {
-     "cutoff": 0.87,
-     "coverage": 0.9175,
-     "accuracy": 0.9784
-    },
-    {
-     "cutoff": 0.88,
-     "coverage": 0.9043,
-     "accuracy": 0.9818
-    },
-    {
-     "cutoff": 0.89,
-     "coverage": 0.901,
-     "accuracy": 0.9817
-    },
-    {
-     "cutoff": 0.9,
-     "coverage": 0.8911,
-     "accuracy": 0.9815
-    },
-    {
-     "cutoff": 0.91,
-     "coverage": 0.8878,
-     "accuracy": 0.9851
-    },
-    {
-     "cutoff": 0.92,
-     "coverage": 0.8812,
-     "accuracy": 0.9888
-    },
-    {
-     "cutoff": 0.93,
-     "coverage": 0.8779,
-     "accuracy": 0.9887
-    },
-    {
-     "cutoff": 0.94,
-     "coverage": 0.8614,
-     "accuracy": 0.9962
-    },
-    {
-     "cutoff": 0.95,
-     "coverage": 0.8548,
-     "accuracy": 0.9961
-    },
-    {
-     "cutoff": 0.96,
-     "coverage": 0.8251,
-     "accuracy": 1.0
-    },
-    {
-     "cutoff": 0.97,
-     "coverage": 0.7822,
-     "accuracy": 1.0
-    },
-    {
-     "cutoff": 0.98,
-     "coverage": 0.6502,
-     "accuracy": 1.0
-    },
-    {
-     "cutoff": 0.99,
-     "coverage": 0.1452,
-     "accuracy": 1.0
-    }
-   ]
-  }
- },
+ "threshold": 0.5,
  "test_ci": {
   "accuracy_95ci": [
-   0.9172,
-   0.9832
+   0.9124,
+   0.9624
   ],
   "cancer_auc_95ci": [
-   1.0,
-   1.0
+   0.9903,
+   0.9995
   ],
-  "test_groups": 246
+  "test_groups": 375
  },
  "calibration": {
-  "temperature": 0.7693,
-  "abstain_below": 0.91,
+  "temperature": 1.0313,
+  "class_bias": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "abstain_below": 0.9,
   "abstain_if_members_disagree": false,
-  "val_error_full": 0.033,
-  "test_ece_before": 0.0487,
-  "test_ece_after": 0.0176,
-  "test_brier_before": 0.0702,
-  "test_brier_after": 0.0685,
-  "test_nll_before": 0.1688,
-  "test_nll_after": 0.1518,
-  "test_coverage": 0.9307,
-  "test_accuracy_when_answering": 0.9787,
+  "val_error_full": 0.0789,
+  "test_ece_before": 0.0409,
+  "test_ece_after": 0.0502,
+  "test_brier_before": 0.1074,
+  "test_brier_after": 0.1084,
+  "test_nll_before": 0.2591,
+  "test_nll_after": 0.2621,
+  "test_coverage": 0.7448,
+  "test_accuracy_when_answering": 0.9688,
   "reliability_after": [
    {
-    "confidence": 0.5575,
+    "confidence": 0.4694,
     "accuracy": 0.3333,
-    "n": 3
+    "n": 6
    },
    {
-    "confidence": 0.6643,
-    "accuracy": 0.6,
-    "n": 5
+    "confidence": 0.5492,
+    "accuracy": 0.5556,
+    "n": 9
    },
    {
-    "confidence": 0.7417,
-    "accuracy": 0.8571,
-    "n": 7
+    "confidence": 0.6361,
+    "accuracy": 0.6364,
+    "n": 11
    },
    {
-    "confidence": 0.8425,
-    "accuracy": 0.75,
-    "n": 4
+    "confidence": 0.7614,
+    "accuracy": 0.875,
+    "n": 16
    },
    {
-    "confidence": 0.9805,
-    "accuracy": 0.9787,
-    "n": 282
+    "confidence": 0.8741,
+    "accuracy": 0.9552,
+    "n": 67
+   },
+   {
+    "confidence": 0.9379,
+    "accuracy": 0.9688,
+    "n": 321
    }
   ],
   "reliability_before": [
    {
-    "confidence": 0.575,
-    "accuracy": 0.4,
-    "n": 5
+    "confidence": 0.4733,
+    "accuracy": 0.3333,
+    "n": 6
    },
    {
-    "confidence": 0.6491,
-    "accuracy": 0.75,
-    "n": 8
+    "confidence": 0.5546,
+    "accuracy": 0.5556,
+    "n": 9
    },
    {
-    "confidence": 0.7351,
-    "accuracy": 0.75,
-    "n": 4
+    "confidence": 0.6454,
+    "accuracy": 0.6364,
+    "n": 11
    },
    {
-    "confidence": 0.855,
-    "accuracy": 1.0,
-    "n": 8
+    "confidence": 0.7608,
+    "accuracy": 0.8333,
+    "n": 12
    },
    {
-    "confidence": 0.9463,
-    "accuracy": 0.9782,
-    "n": 275
+    "confidence": 0.869,
+    "accuracy": 0.9412,
+    "n": 51
+   },
+   {
+    "confidence": 0.9415,
+    "accuracy": 0.9707,
+    "n": 341
    }
   ],
   "risk_coverage": [
    {
     "cutoff": 0.4,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9977,
+    "accuracy": 0.9372
    },
    {
     "cutoff": 0.41,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9977,
+    "accuracy": 0.9372
    },
    {
     "cutoff": 0.42,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9977,
+    "accuracy": 0.9372
    },
    {
     "cutoff": 0.43,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9954,
+    "accuracy": 0.9394
    },
    {
     "cutoff": 0.44,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9954,
+    "accuracy": 0.9394
    },
    {
     "cutoff": 0.45,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9954,
+    "accuracy": 0.9394
    },
    {
     "cutoff": 0.46,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9954,
+    "accuracy": 0.9394
    },
    {
     "cutoff": 0.47,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9907,
+    "accuracy": 0.9415
    },
    {
     "cutoff": 0.48,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9884,
+    "accuracy": 0.9437
    },
    {
     "cutoff": 0.49,
-    "coverage": 0.9967,
-    "accuracy": 0.957
+    "coverage": 0.9884,
+    "accuracy": 0.9437
    },
    {
     "cutoff": 0.5,
-    "coverage": 0.9934,
-    "accuracy": 0.9601
+    "coverage": 0.9838,
+    "accuracy": 0.9458
    },
    {
     "cutoff": 0.51,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9838,
+    "accuracy": 0.9458
    },
    {
     "cutoff": 0.52,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9838,
+    "accuracy": 0.9458
    },
    {
     "cutoff": 0.53,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9768,
+    "accuracy": 0.9477
    },
    {
     "cutoff": 0.54,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9745,
+    "accuracy": 0.9476
    },
    {
     "cutoff": 0.55,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9745,
+    "accuracy": 0.9476
    },
    {
     "cutoff": 0.56,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9698,
+    "accuracy": 0.9522
    },
    {
     "cutoff": 0.57,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9675,
+    "accuracy": 0.9544
    },
    {
     "cutoff": 0.58,
-    "coverage": 0.9901,
-    "accuracy": 0.96
+    "coverage": 0.9652,
+    "accuracy": 0.9543
    },
    {
     "cutoff": 0.59,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.9629,
+    "accuracy": 0.9542
    },
    {
     "cutoff": 0.6,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.9629,
+    "accuracy": 0.9542
    },
    {
     "cutoff": 0.61,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.9606,
+    "accuracy": 0.9565
    },
    {
     "cutoff": 0.62,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.9582,
+    "accuracy": 0.9588
    },
    {
     "cutoff": 0.63,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.9536,
+    "accuracy": 0.9586
    },
    {
     "cutoff": 0.64,
-    "coverage": 0.9835,
-    "accuracy": 0.9664
+    "coverage": 0.949,
+    "accuracy": 0.9633
    },
    {
     "cutoff": 0.65,
-    "coverage": 0.9769,
-    "accuracy": 0.9662
+    "coverage": 0.942,
+    "accuracy": 0.9631
    },
    {
     "cutoff": 0.66,
-    "coverage": 0.9769,
-    "accuracy": 0.9662
+    "coverage": 0.9397,
+    "accuracy": 0.963
    },
    {
     "cutoff": 0.67,
-    "coverage": 0.9736,
-    "accuracy": 0.9695
+    "coverage": 0.9374,
+    "accuracy": 0.9629
    },
    {
     "cutoff": 0.68,
-    "coverage": 0.9703,
-    "accuracy": 0.9694
+    "coverage": 0.9374,
+    "accuracy": 0.9629
    },
    {
     "cutoff": 0.69,
-    "coverage": 0.967,
-    "accuracy": 0.9727
+    "coverage": 0.9374,
+    "accuracy": 0.9629
    },
    {
     "cutoff": 0.7,
-    "coverage": 0.967,
-    "accuracy": 0.9727
+    "coverage": 0.9374,
+    "accuracy": 0.9629
    },
    {
     "cutoff": 0.71,
-    "coverage": 0.967,
-    "accuracy": 0.9727
+    "coverage": 0.935,
+    "accuracy": 0.9628
    },
    {
     "cutoff": 0.72,
-    "coverage": 0.9637,
-    "accuracy": 0.976
+    "coverage": 0.9327,
+    "accuracy": 0.9627
    },
    {
     "cutoff": 0.73,
-    "coverage": 0.9604,
-    "accuracy": 0.9759
+    "coverage": 0.9281,
+    "accuracy": 0.9625
    },
    {
     "cutoff": 0.74,
-    "coverage": 0.9571,
-    "accuracy": 0.9759
+    "coverage": 0.9281,
+    "accuracy": 0.9625
    },
    {
     "cutoff": 0.75,
-    "coverage": 0.9472,
-    "accuracy": 0.9756
+    "coverage": 0.9281,
+    "accuracy": 0.9625
    },
    {
     "cutoff": 0.76,
-    "coverage": 0.9472,
-    "accuracy": 0.9756
+    "coverage": 0.9165,
+    "accuracy": 0.9646
    },
    {
     "cutoff": 0.77,
-    "coverage": 0.9472,
-    "accuracy": 0.9756
+    "coverage": 0.9165,
+    "accuracy": 0.9646
    },
    {
     "cutoff": 0.78,
-    "coverage": 0.9439,
-    "accuracy": 0.9755
+    "coverage": 0.9165,
+    "accuracy": 0.9646
    },
    {
     "cutoff": 0.79,
-    "coverage": 0.9439,
-    "accuracy": 0.9755
+    "coverage": 0.9095,
+    "accuracy": 0.9668
    },
    {
     "cutoff": 0.8,
-    "coverage": 0.9439,
-    "accuracy": 0.9755
+    "coverage": 0.9002,
+    "accuracy": 0.9665
    },
    {
     "cutoff": 0.81,
-    "coverage": 0.9439,
-    "accuracy": 0.9755
+    "coverage": 0.8933,
+    "accuracy": 0.9662
    },
    {
     "cutoff": 0.82,
-    "coverage": 0.9439,
-    "accuracy": 0.9755
+    "coverage": 0.8933,
+    "accuracy": 0.9662
    },
    {
     "cutoff": 0.83,
-    "coverage": 0.9373,
-    "accuracy": 0.9754
+    "coverage": 0.8886,
+    "accuracy": 0.9661
    },
    {
     "cutoff": 0.84,
-    "coverage": 0.9373,
-    "accuracy": 0.9754
+    "coverage": 0.8817,
+    "accuracy": 0.9658
    },
    {
     "cutoff": 0.85,
-    "coverage": 0.934,
-    "accuracy": 0.9788
+    "coverage": 0.8724,
+    "accuracy": 0.9681
    },
    {
     "cutoff": 0.86,
-    "coverage": 0.934,
-    "accuracy": 0.9788
+    "coverage": 0.8654,
+    "accuracy": 0.9678
    },
    {
     "cutoff": 0.87,
-    "coverage": 0.934,
-    "accuracy": 0.9788
+    "coverage": 0.8515,
+    "accuracy": 0.9673
    },
    {
     "cutoff": 0.88,
-    "coverage": 0.934,
-    "accuracy": 0.9788
+    "coverage": 0.8306,
+    "accuracy": 0.9665
    },
    {
     "cutoff": 0.89,
-    "coverage": 0.9307,
-    "accuracy": 0.9787
+    "coverage": 0.7958,
+    "accuracy": 0.9708
    },
    {
     "cutoff": 0.9,
-    "coverage": 0.9307,
-    "accuracy": 0.9787
+    "coverage": 0.7448,
+    "accuracy": 0.9688
    },
    {
     "cutoff": 0.91,
-    "coverage": 0.9307,
-    "accuracy": 0.9787
+    "coverage": 0.6729,
+    "accuracy": 0.9655
    },
    {
     "cutoff": 0.92,
-    "coverage": 0.9274,
-    "accuracy": 0.9786
+    "coverage": 0.5476,
+    "accuracy": 0.9661
    },
    {
     "cutoff": 0.93,
-    "coverage": 0.9208,
-    "accuracy": 0.9785
+    "coverage": 0.4107,
+    "accuracy": 0.9605
    },
    {
     "cutoff": 0.94,
-    "coverage": 0.9109,
-    "accuracy": 0.9783
+    "coverage": 0.2831,
+    "accuracy": 0.9426
    },
    {
     "cutoff": 0.95,
-    "coverage": 0.9076,
-    "accuracy": 0.9782
+    "coverage": 0.1833,
+    "accuracy": 0.9494
    },
    {
     "cutoff": 0.96,
-    "coverage": 0.901,
-    "accuracy": 0.978
+    "coverage": 0.1392,
+    "accuracy": 0.9333
    },
    {
     "cutoff": 0.97,
-    "coverage": 0.8713,
-    "accuracy": 0.9773
+    "coverage": 0.0882,
+    "accuracy": 0.9211
    },
    {
     "cutoff": 0.98,
-    "coverage": 0.5941,
-    "accuracy": 0.9889
+    "coverage": 0.0766,
+    "accuracy": 0.9091
    },
    {
     "cutoff": 0.99,
-    "coverage": 0.1056,
+    "coverage": 0.0464,
     "accuracy": 1.0
    }
   ]
+ },
+ "test_by_source": {
+  "Original brain MRI set (mostly T1 contrast)": {
+   "images": 291,
+   "accuracy": 0.9519,
+   "cancer_auc": 0.9938,
+   "sensitivity": 0.9765,
+   "specificity": 0.9722
+  },
+  "Bahawal Victoria Hospital, Pakistan (T2)": {
+   "images": 140,
+   "accuracy": 0.9071,
+   "cancer_auc": null,
+   "sensitivity": 1.0,
+   "specificity": 0.0
+  }
  }
 }

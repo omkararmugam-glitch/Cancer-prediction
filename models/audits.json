@@ -1,33 +1,33 @@
 {
  "brain": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.6367,
-   "model_balanced_accuracy": 0.9599,
+   "probe_balanced_accuracy": 0.6292,
+   "model_balanced_accuracy": 0.9442,
    "chance": 0.25,
    "top_features": [
-    "file_kb",
-    "height",
-    "p75"
+    "is_png",
+    "entropy",
+    "width"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": 0.2251,
+   "randomisation_rank_correlation": -0.1177,
    "images": 20
   }
  },
  "skin": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.79,
-   "model_balanced_accuracy": 0.9006,
+   "probe_balanced_accuracy": 0.7176,
+   "model_balanced_accuracy": 0.8724,
    "chance": 0.5,
    "top_features": [
     "g_mean",
-    "p75",
+    "r_mean",
     "b_mean"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.1174,
+   "randomisation_rank_correlation": -0.0608,
    "images": 20
   }
  },
@@ -100,33 +100,33 @@
  },
  "colon_histo": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.9899,
-   "model_balanced_accuracy": 1.0,
+   "probe_balanced_accuracy": 0.8467,
+   "model_balanced_accuracy": 0.9925,
    "chance": 0.5,
    "top_features": [
+    "p1",
     "entropy",
-    "r_mean",
     "p75"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.0964,
+   "randomisation_rank_correlation": 0.0436,
    "images": 20
   }
  },
  "oral": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.571,
-   "model_balanced_accuracy": 0.587,
+   "probe_balanced_accuracy": 0.6667,
+   "model_balanced_accuracy": 0.5714,
    "chance": 0.3333,
    "top_features": [
     "file_kb",
-    "edges",
-    "aspect"
+    "is_png",
+    "edges"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.0474,
+   "randomisation_rank_correlation": -0.2041,
    "images": 20
   }
  }

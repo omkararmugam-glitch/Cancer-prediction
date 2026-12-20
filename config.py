@@ -15,25 +15,27 @@ MODULES = {
         "icon": "🧠",
         "modality": "Brain MRI slice",
         "dirs": {
-            "Glioma": ["brain_raw/Training/glioma_tumor", "brain_raw/Testing/glioma_tumor"],
-            "Meningioma": ["brain_raw/Training/meningioma_tumor", "brain_raw/Testing/meningioma_tumor"],
+            # second hospital: Bahawal Victoria Hospital, Pakistan (T2-weighted; zenodo 7047164, CC BY 4.0)
+            "Glioma": ["brain_raw/Training/glioma_tumor", "brain_raw/Testing/glioma_tumor", "bvh_raw/glioma"],
+            "Meningioma": ["brain_raw/Training/meningioma_tumor", "brain_raw/Testing/meningioma_tumor", "bvh_raw/meningioma"],
             "No tumor": ["brain_raw/Training/no_tumor", "brain_raw/Testing/no_tumor"],
-            "Pituitary": ["brain_raw/Training/pituitary_tumor", "brain_raw/Testing/pituitary_tumor"],
+            "Pituitary": ["brain_raw/Training/pituitary_tumor", "brain_raw/Testing/pituitary_tumor", "bvh_raw/pituitary"],
         },
         "positive": ["Glioma", "Meningioma", "Pituitary"],
-        "source": "https://github.com/sartajbhuvaji/brain-tumor-classification-dataset",
-        "about": "Classifies a T1-weighted contrast MRI slice as glioma, meningioma, pituitary tumor or no tumor.",
+        "source": "https://github.com/sartajbhuvaji/brain-tumor-classification-dataset, plus Bahawal Victoria Hospital T2 MRI (Pakistan, CC BY 4.0), via https://zenodo.org/records/7047164",
+        "about": "Classifies a brain MRI slice (T1 with contrast or T2) as glioma, meningioma, pituitary tumor or no tumor.",
     },
     "skin": {
         "title": "Skin cancer (dermoscopy)",
         "icon": "🩹",
-        "modality": "Dermoscopic / close-up skin lesion photo",
+        "modality": "Dermoscopic or clinical close-up skin lesion photo",
         "dirs": {
-            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign"],
-            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant"],
+            # second source: Fitzpatrick17k clinical photos, all skin tones ("Fitz Selected", zenodo 17470940, CC BY 4.0)
+            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign", "fitz_raw/nv", "fitz_raw/bkl", "fitz_raw/df"],
+            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant", "fitz_raw/mel", "fitz_raw/bcc", "fitz_raw/scc"],
         },
         "positive": ["Malignant"],
-        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL",
+        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL, plus Fitzpatrick17k clinical photos (Fitz Selected, CC BY 4.0), via https://zenodo.org/records/17470940",
         "about": "Classifies a skin lesion image as benign or malignant (melanoma and other malignant lesions).",
     },
     "breast": {
@@ -102,11 +104,12 @@ MODULES = {
         "icon": "🧫",
         "modality": "H&E-stained colon tissue slide patch",
         "dirs": {
-            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/colon_image_sets/colon_aca"],
-            "Benign tissue": ["lc25000_raw/lung_colon_image_set/colon_image_sets/colon_n"],
+            # second hospital: IRCCS Istituto Tumori Bari, Italy (zenodo 7109754, CC BY 4.0; 1,000 tumour + 1,000 normal-mucosa tiles)
+            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/colon_image_sets/colon_aca", "bari_raw/tumor"],
+            "Benign tissue": ["lc25000_raw/lung_colon_image_set/colon_image_sets/colon_n", "bari_raw/normal"],
         },
         "positive": ["Adenocarcinoma"],
-        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification",
+        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification, plus 1,000 tumour and 1,000 normal-mucosa tiles from IRCCS Istituto Tumori Bari (Italy, CC BY 4.0), via https://zenodo.org/records/7109754",
         "about": "Classifies a colon tissue histopathology image as adenocarcinoma or benign.",
     },
     "oral": {
@@ -114,12 +117,13 @@ MODULES = {
         "icon": "👄",
         "modality": "Clinical photo of the oral cavity",
         "dirs": {
-            "Normal": ["oral_raw/Content_3class_new/normal"],
-            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer"],
+            # second source: oral cancer lips/tongue photos (zenodo 11371663, CC BY 4.0; cancer vs healthy only)
+            "Normal": ["oral_raw/Content_3class_new/normal", "oralz_raw/healthy"],
+            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer", "oralz_raw/cancer"],
             "Pre-cancer": ["oral_raw/Content_3class_new/pre_cancer"],
         },
         "positive": ["Oral cancer", "Pre-cancer"],
-        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification",
+        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification, plus lips/tongue photos (CC BY 4.0), via https://zenodo.org/records/11371663",
         "about": "Classifies a mouth photo as normal, pre-cancerous lesion or oral cancer. Pre-cancer counts towards the alert.",
     },
 }

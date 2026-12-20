@@ -6,11 +6,11 @@
   "removed_as_near_copies_of_ours": 589,
   "cancer_images": 1351,
   "non_cancer_images": 1060,
-  "cancer_auc": 0.9104,
-  "sensitivity": 0.6936,
-  "specificity": 0.9698,
+  "cancer_auc": 0.8726,
+  "sensitivity": 0.6595,
+  "specificity": 0.9774,
   "threshold": 0.5,
-  "internal_cancer_auc": 1.0
+  "internal_cancer_auc": 0.996
  },
  "breast": {
   "dataset": "BUS-BRA (breast ultrasound, Brazil, 1,064 patients; benign vs malignant)",

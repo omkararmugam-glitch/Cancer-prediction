@@ -1,9 +1,9 @@
 {
- "modality_accuracy_val": 1.0,
- "modality_accuracy_test": 0.999,
- "distance_cutoff": 68.698,
- "test_images_accepted": 0.9898,
- "everyday_photos_refused": 1.0,
+ "modality_accuracy_val": 0.9955,
+ "modality_accuracy_test": 0.9955,
+ "distance_cutoff": 67.107,
+ "test_images_accepted": 0.9874,
+ "everyday_photos_refused": 0.9286,
  "everyday_photos": {
   "astronaut": true,
   "coffee": true,
@@ -17,7 +17,7 @@
   "moon": true,
   "hubble_deep_field": true,
   "immunohistochemistry": true,
-  "retina": true,
+  "retina": false,
   "cat": true
  },
  "per_module_images": {

@@ -45,35 +45,35 @@ So this project now evaluates the way a clinic would see it:
 
 | Module | Model | Old random split | Old model, leak-free part of old test | **New group split** | 95% CI (group bootstrap) | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images (groups) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Brain tumor (MRI) | B2 | 97.0% | 96.1% (n=232) | **95.4%** | 91.7%–98.3% | 1.000 | 99.3% | 100.0% | 0.50 | 303 (246) |
-| Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **89.7%** | 85.7%–93.4% | 0.967 | 98.0% | 76.7% | 0.20 | 330 (312) |
+| Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
+| Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **87.8%** | 85.0%–90.5% | 0.954 | 97.7% | 70.4% | 0.25 | 539 (520) |
 | Breast cancer (ultrasound) | B2 + B0 | 91.1% | 91.1% (n=56) | **84.6%** | 78.9%–89.8% | 0.935 | 86.4% | 89.2% | 0.35 | 266 (164) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
-| Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **100.0%** | 100.0%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 (50) |
-| Oral cancer (mouth photo) | B0 | 75.0% | 74.4% (n=43) | **74.5%** | 60.4%–87.2% | 1.000 | 100.0% | 92.6% | 0.50 | 47 (43) |
+| Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **99.2%** | 98.2%–100.0% | 1.000 | 100.0% | 98.5% | 0.50 | 398 (248) |
+| Oral cancer (mouth photo) | B0 | 75.0% | 74.4% (n=43) | **75.0%** | 62.5%–86.4% | 1.000 | 100.0% | 100.0% | 0.50 | 60 (56) |
 
 **Leakage, calibration and "not sure" answers (test split)**
 
 | Module | Images | Near-copy groups | Old test images with a near-copy in training | Calibration error before → after | Answers given | Accuracy when answering |
 |---|---|---|---|---|---|---|
-| Brain tumor (MRI) | 3027 | 2458 | 23.9% | 0.049 → 0.018 | 93.1% | 97.9% |
-| Skin cancer (dermoscopy) | 3296 | 3175 | 5.8% | 0.035 → 0.031 | 87.3% | 94.1% |
+| Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
+| Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.028 → 0.025 | 75.0% | 95.5% |
 | Breast cancer (ultrasound) | 2654 | 1679 | 29.1% | 0.111 → 0.070 | 88.0% | 88.5% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
-| Colon cancer (histopathology) | 1981 | 489 | 94.5% | 0.034 → 0.000 | 100.0% | 100.0% |
-| Oral cancer (mouth photo) | 466 | 434 | 10.4% | 0.169 → 0.190 | 100.0% | 74.5% |
+| Colon cancer (histopathology) | 3980 | 2488 | 94.5% | 0.029 → 0.006 | 99.5% | 99.5% |
+| Oral cancer (mouth photo) | 592 | 554 | 10.4% | 0.119 → 0.094 | 66.7% | 90.0% |
 
-**5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once; lung CT and breast 8 epochs on both sources, oral 12)
+**5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once; lung CT and breast 8 epochs on both sources, oral 12 on both oral sources)
 
 | Module | 5-fold group CV accuracy | Macro F1 | Cancer AUC | Images |
 |---|---|---|---|---|
 | Lung cancer (CT) | 84.1% ± 7.6% | 63.5% ± 8.4% | 0.993 ± 0.006 | 1901 |
 | Breast cancer (ultrasound) | 83.2% ± 1.4% | 79.3% ± 2.4% | 0.906 ± 0.021 | 2654 |
-| Oral cancer (mouth photo) | 76.0% ± 2.2% | 62.6% ± 2.6% | 0.987 ± 0.010 | 466 |
+| Oral cancer (mouth photo) | 78.7% ± 3.5% | 66.2% ± 5.4% | 0.970 ± 0.021 | 592 |
 
 **Scores per hospital / data source** (`tools/per_source.py`, same test split as above)
 
@@ -83,12 +83,20 @@ So this project now evaluates the way a clinic would see it:
 | Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
 | Breast cancer (ultrasound) | BUSI (Egypt) | 93 | 77.4% | 0.973 | 100.0% | 79.4% |
 | Breast cancer (ultrasound) | BUS-BRA (Brazil) | 173 | 88.4% | 0.928 | 78.4% | 94.3% |
+| Brain tumor (MRI) | Original brain MRI set (mostly T1 contrast) | 291 | 95.2% | 0.994 | 97.7% | 97.2% |
+| Brain tumor (MRI) | Bahawal Victoria Hospital, Pakistan (T2) | 140 | 90.7% | – | 100.0% | – |
+| Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 88.4% | 0.938 | 97.3% | 62.3% |
+| Skin cancer (dermoscopy) | ISIC dermoscopy | 332 | 87.4% | 0.962 | 98.0% | 73.2% |
+| Colon cancer (histopathology) | IRCCS Istituto Tumori Bari (Italy) | 198 | 98.5% | 1.000 | 100.0% | 96.9% |
+| Colon cancer (histopathology) | LC25000 (USA) | 200 | 100.0% | 1.000 | 100.0% | 100.0% |
+| Oral cancer (mouth photo) | Original oral photo set | 53 | 73.6% | 1.000 | 100.0% | 100.0% |
+| Oral cancer (mouth photo) | Oral lips/tongue photos (Zenodo) | 7 | 85.7% | 1.000 | 100.0% | 100.0% |
 
 **Outside-hospital tests** (`tools/external_test.py`). Lung CT and breast are *leave-one-hospital-out*: the old single-source model (IQ-OTH only, BUSI only) scored on the second source before it was merged into training.
 
 | Module | Outside dataset | Images | Cancer AUC outside (ours inside) | Sensitivity | Specificity |
 |---|---|---|---|---|---|
-| Brain tumor (MRI) | [Br35H (brain MRI, tumour vs no tumour)](https://github.com/Chamoth/DS3) | 2411 | 0.910 (1.000) | 69.4% | 97.0% |
+| Brain tumor (MRI) | [Br35H (brain MRI, tumour vs no tumour)](https://github.com/Chamoth/DS3) | 2411 | 0.873 (0.996) | 66.0% | 97.7% |
 | Breast cancer (ultrasound) | [BUS-BRA (breast ultrasound, Brazil, 1,064 patients; benign vs malignant)](https://zenodo.org/records/8231412) | 1875 | 0.712 (0.972) | 40.9% | 88.6% |
 | Lung cancer (CT) | [Chest CT-Scan images (cancer vs normal)](https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning) | 1000 | 0.812 (1.000) | 96.7% | 56.3% |
 
@@ -109,29 +117,44 @@ lung CT number is the IQ-OTH part alone: **84.3%** (was 75.5% before the second 
 almost never predicted it (1 of 10 test cases). A log-prior boost for that class, chosen on validation
 (`RARE` in `tools/calibrate.py`), now catches 7 of 10 and lifts macro F1 from 0.60 to 0.80. Retraining with
 class-balanced sampling and equalised images scored worse on validation, so it was not kept.
-Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%). With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
+Oral photos stay near 75%; that set is small (592 images with the second source) and the 5-fold group CV agrees (78.7% ± 3.5%). With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
 
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
 
-### New-hospital stress test (`tools/fresh_external.py`, Dec 2026)
+### More hospitals in training (Dec 2026)
 
-Four more public image sets, never used for training or any choice, from different hospitals and cameras
-(all CC BY 4.0 on Zenodo; near-copies of our own images were checked for and none found):
+A first stress test on four outside sets the models had never seen went badly (`models/external_fresh_before.json`):
+brain MRI from Pakistan 21.2%, colon tiles from Germany 50.1%, oral photos 39.3%, skin clinical photos 72.7%. The
+models had learned one scanner, stain or camera each. So the free, openly licensed sources were added to training
+(each with a leak-free group split, so their test images stay unseen):
 
-| Module | Outside set | Images | Accuracy | Our own test | What changed |
-|---|---|---|---|---|---|
-| Brain MRI | Bahawal Victoria Hospital, Pakistan ([7047164](https://zenodo.org/records/7047164)) | 1,287 | **21.2%** | 95.4% | T2-weighted scans; we trained on mostly T1 with contrast |
-| Colon tissue | Kather 2016, Germany ([53169](https://zenodo.org/records/53169)) | 1,250 | **50.1%** (AUC 0.51) | 100% | Smaller 150 px tiles, other stain and zoom; every tile called cancer |
-| Oral photos | Oral cancer photos ([11371663](https://zenodo.org/records/11371663)) | 168 | **39.3%** (AUC 0.80) | 74.5% | Finds 99% of cancers but calls 83% of healthy mouths cancer |
-| Skin | Fitzpatrick17k clinical photos ([17470940](https://zenodo.org/records/17470940)) | 2,091 | **72.7%** (AUC 0.65) | 89.7% | Phone/clinic photos, not dermoscope images; 91% of benign spots called cancer |
+| Module | Added to training | Images added | Before (old model on that source) | After (new model, that source's unseen test images) |
+|---|---|---|---|---|
+| Brain MRI | Bahawal Victoria Hospital, Pakistan, T2 MRI ([7047164](https://zenodo.org/records/7047164)) | 1,275 | 21.2% | **90.7%** (140 images) |
+| Skin | Fitzpatrick17k clinical photos, all skin tones ([17470940](https://zenodo.org/records/17470940)) | 2,088 | 72.7% | **88.4%** (207 images, AUC 0.94) |
+| Colon tissue | IRCCS Istituto Tumori Bari, Italy ([7109754](https://zenodo.org/records/7109754)) | 1,999 | not tested | **98.5%** (198 images) |
+| Oral photos | Lips/tongue photos ([11371663](https://zenodo.org/records/11371663)) | 126 | 39.3% | 6 of 7 (too few to judge) |
 
-No reachable outside set exists for kidney CT, lung CT or lung tissue. **The plain lesson: these models only
-work on images like the ones they were trained on.** On a new scanner, sequence, stain or camera they fail,
-mostly by over-calling cancer, and the wrong-image gate did not catch the brain or colon shift (it accepted
-99% and 86%). It did reject 49% of the oral and 60% of the skin photos as unfamiliar, which is the right
-reaction. Fixing this needs training data from those sources (or MRI-sequence and stain normalisation); it is
-not something a threshold can tune away. Full numbers: `models/external_fresh.json`.
+"After" uses unseen images from a source the model was trained on, so it is a seen-hospital, new-image score.
+These sets publish no patient ids; the near-copy grouping removes repeated slices and tiles but cannot promise
+that one patient's images never sit on both sides, so read the brain and colon numbers as upper bounds.
+
+**The honest test is a hospital still never trained on:**
+
+| Module | Never-seen hospital | Before | After |
+|---|---|---|---|
+| Colon tissue | Kather 2016, Germany ([53169](https://zenodo.org/records/53169)), 1,250 tiles | 50.1%, AUC 0.51 (every tile called cancer) | **82.9%, AUC 0.96** (cancer found 98%, normal tissue correct 68%) |
+| Brain MRI | Br35H (tumour vs none), 2,411 images after removing near-copies | AUC 0.910, sensitivity 69% | AUC 0.873, sensitivity 66% (slightly worse) |
+
+Adding an Italian hospital fixed most of the colon failure on a German one. Adding Pakistani T2 scans did not help
+on Br35H; the brain model is now one EfficientNet-B0 (the B2 was not retrained on CPU), which may explain part of
+the small drop. No second outside set is openly downloadable for skin or oral. The two oral screening-camp sets
+found ([SMART, Tamil Nadu community health workers](https://zenodo.org/records/16899860), and
+[3,000 phone photos from Sri Lanka](https://zenodo.org/records/10664056)) need an access request from an
+institutional email; they are the best next step for the oral model. Cost of the change: our original test sources
+moved a little (brain original set 95.2%, ISIC dermoscopy 87.4%), and the wrong-image check now lets 1 of 14
+everyday photos through (was 0), because clinical skin photos look more like ordinary photos.
 
 ## Trust features in the app
 
@@ -155,17 +178,17 @@ not something a threshold can tune away. Full numbers: `models/external_fresh.js
 
 | Module | Shortcut probe (20 image statistics), balanced accuracy | CNN balanced accuracy | Chance | Grad-CAM rank correlation after randomising last layers |
 |---|---|---|---|---|
-| Brain tumor (MRI) | 64% (file_kb, height, p75) | 96% | 25% | 0.23 |
-| Skin cancer (dermoscopy) | 79% (g_mean, p75, b_mean) | 90% | 50% | -0.12 |
+| Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
+| Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 87% | 50% | -0.06 |
 | Breast cancer (ultrasound) | 43% (p75, p25, height) | 72% | 33% | 0.24 |
 | Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
 | Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
 | Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |
-| Colon cancer (histopathology) | 99% (entropy, r_mean, p75) | 100% | 50% | -0.10 |
-| Oral cancer (mouth photo) | 57% (file_kb, edges, aspect) | 59% | 33% | -0.05 |
+| Colon cancer (histopathology) | 85% (p1, entropy, p75) | 99% | 50% | 0.04 |
+| Oral cancer (mouth photo) | 67% (file_kb, is_png, edges) | 57% | 33% | -0.20 |
 
 A high shortcut probe means the classes differ in how the images were made (size, compression, brightness), not
-only in anatomy. Lung CT is the clearest case: the probe beats the CNN. On the tissue slides the probe is also
+only in anatomy. Lung CT is the clearest case: the probe beats the CNN. Oral photos now show it too (67% vs 57%): the second oral source has its own file sizes and formats, and it holds only cancer and healthy photos. The brain probe's top feature, PNG files, marks the Pakistani T2 scans (converted from BMP). On the tissue slides the probe is also
 high because stain colour and texture genuinely differ between tissue types. All Grad-CAM maps change a lot
 when the last layers are randomised (rank correlation 0.36 or lower), so they do reflect what the network learned
 ([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). On lung CT, 16% of the heat falls inside

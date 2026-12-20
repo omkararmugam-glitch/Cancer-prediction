@@ -95,7 +95,9 @@ def main(keys):
         known = {r["path"] for r in rows}
         for label, (cls, dirs) in enumerate(MODULES[key]["dirs"].items()):
             for d in dirs:
-                if not (DATA / d).exists():
+                # only whole new sources join; a folder already sampled before (LC25000 kept 1,000 of 5,000
+                # per class) stays at its old sample
+                if not (DATA / d).exists() or any(p.startswith(d + "/") for p in known):
                     continue
                 for f in sorted((DATA / d).iterdir()):
                     rel = str(f.relative_to(DATA))

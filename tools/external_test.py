@@ -38,9 +38,12 @@ SETS = {
 }
 
 
-def main(root):
-    root = Path(root); out = {}
+def main(root, keys=None):
+    root = Path(root)
+    out = json.loads((MODELS / "external.json").read_text()) if keys and (MODELS / "external.json").exists() else {}
     for key, spec in SETS.items():
+        if keys and key not in keys:
+            continue
         paths, ybin = [], []
         for lab, dirs in spec["dirs"].items():
             for d in dirs:
@@ -73,4 +76,4 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "ext_data")
+    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "ext_data", sys.argv[2:] or None)

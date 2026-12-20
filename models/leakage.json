@@ -1,18 +1,31 @@
 {
  "brain": {
-  "images": 3027,
-  "groups": 2458,
+  "old_model_on_old_test": {
+   "n": 305,
+   "accuracy": 0.9705,
+   "macro_f1": 0.9692,
+   "cancer_auc": 0.9975
+  },
+  "old_model_on_clean_remnant": {
+   "n": 232,
+   "accuracy": 0.9612,
+   "macro_f1": 0.9606,
+   "cancer_auc": 0.9966
+  },
+  "added_after_random_split": 1275,
+  "images": 4302,
+  "groups": 3733,
   "largest_group": 8,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
   "published_groups": null,
-  "old_test_with_near_copy_in_train": 0.2295,
-  "old_test_sharing_group_with_train": 0.2393,
+  "old_test_with_near_copy_in_train": 0.223,
+  "old_test_sharing_group_with_train": 0.2328,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 2421,
-   "val": 303,
-   "test": 303
+   "train": 3440,
+   "val": 431,
+   "test": 431
   },
   "old_test_clean": [
    "brain_raw/Training/glioma_tumor/gg (218).jpg",
@@ -58,6 +71,7 @@
    "brain_raw/Training/glioma_tumor/gg (732).jpg",
    "brain_raw/Training/glioma_tumor/gg (223).jpg",
    "brain_raw/Training/glioma_tumor/gg (167).jpg",
+   "brain_raw/Training/glioma_tumor/gg (810).jpg",
    "brain_raw/Training/glioma_tumor/gg (341).jpg",
    "brain_raw/Training/glioma_tumor/gg (84).jpg",
    "brain_raw/Training/glioma_tumor/gg (170).jpg",
@@ -226,6 +240,7 @@
    "brain_raw/Training/pituitary_tumor/p (456).jpg",
    "brain_raw/Training/pituitary_tumor/p (479).jpg",
    "brain_raw/Training/pituitary_tumor/p (212).jpg",
+   "brain_raw/Training/pituitary_tumor/p (121).jpg",
    "brain_raw/Training/pituitary_tumor/p (133).jpg",
    "brain_raw/Training/pituitary_tumor/p (491).jpg",
    "brain_raw/Training/pituitary_tumor/p (345).jpg",
@@ -247,23 +262,24 @@
    "brain_raw/Training/pituitary_tumor/p (565).jpg",
    "brain_raw/Training/pituitary_tumor/p (350).jpg",
    "brain_raw/Training/pituitary_tumor/p (182).jpg"
-  ],
-  "old_model_on_old_test": {
-   "n": 305,
-   "accuracy": 0.9705,
-   "macro_f1": 0.9692,
-   "cancer_auc": 0.9975
-  },
-  "old_model_on_clean_remnant": {
-   "n": 232,
-   "accuracy": 0.9612,
-   "macro_f1": 0.9606,
-   "cancer_auc": 0.9966
-  }
+  ]
  },
  "skin": {
-  "images": 3296,
-  "groups": 3175,
+  "old_model_on_old_test": {
+   "n": 330,
+   "accuracy": 0.903,
+   "macro_f1": 0.9023,
+   "cancer_auc": 0.9679
+  },
+  "old_model_on_clean_remnant": {
+   "n": 311,
+   "accuracy": 0.8971,
+   "macro_f1": 0.8962,
+   "cancer_auc": 0.965
+  },
+  "added_after_random_split": 2088,
+  "images": 5384,
+  "groups": 5250,
   "largest_group": 14,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
@@ -272,9 +288,9 @@
   "old_test_sharing_group_with_train": 0.0576,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 2636,
-   "val": 330,
-   "test": 330
+   "train": 4306,
+   "val": 539,
+   "test": 539
   },
   "old_test_clean": [
    "skin_raw/Project Code/data/train/benign/89.jpg",
@@ -588,19 +604,7 @@
    "skin_raw/Project Code/data/train/malignant/1152.jpg",
    "skin_raw/Project Code/data/train/malignant/1077.jpg",
    "skin_raw/Project Code/data/train/malignant/1386.jpg"
-  ],
-  "old_model_on_old_test": {
-   "n": 330,
-   "accuracy": 0.903,
-   "macro_f1": 0.9023,
-   "cancer_auc": 0.9679
-  },
-  "old_model_on_clean_remnant": {
-   "n": 311,
-   "accuracy": 0.8971,
-   "macro_f1": 0.8962,
-   "cancer_auc": 0.965
-  }
+  ]
  },
  "breast": {
   "old_model_on_old_test": {
@@ -815,8 +819,21 @@
   }
  },
  "colon_histo": {
-  "images": 1981,
-  "groups": 489,
+  "old_model_on_old_test": {
+   "n": 199,
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "cancer_auc": 1.0
+  },
+  "old_model_on_clean_remnant": {
+   "n": 11,
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "cancer_auc": 1.0
+  },
+  "added_after_random_split": 1999,
+  "images": 3980,
+  "groups": 2488,
   "largest_group": 11,
   "threshold_ncc": 0.95,
   "rotations_checked": true,
@@ -825,9 +842,9 @@
   "old_test_sharing_group_with_train": 0.9447,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 1584,
-   "val": 198,
-   "test": 199
+   "train": 3184,
+   "val": 398,
+   "test": 398
   },
   "old_test_clean": [
    "lc25000_raw/lung_colon_image_set/colon_image_sets/colon_aca/colonca3764.jpeg",
@@ -841,23 +858,24 @@
    "lc25000_raw/lung_colon_image_set/colon_image_sets/colon_n/colonn523.jpeg",
    "lc25000_raw/lung_colon_image_set/colon_image_sets/colon_n/colonn3793.jpeg",
    "lc25000_raw/lung_colon_image_set/colon_image_sets/colon_n/colonn4047.jpeg"
-  ],
+  ]
+ },
+ "oral": {
   "old_model_on_old_test": {
-   "n": 199,
-   "accuracy": 1.0,
-   "macro_f1": 1.0,
+   "n": 48,
+   "accuracy": 0.75,
+   "macro_f1": 0.6211,
    "cancer_auc": 1.0
   },
   "old_model_on_clean_remnant": {
-   "n": 11,
-   "accuracy": 1.0,
-   "macro_f1": 1.0,
+   "n": 43,
+   "accuracy": 0.7442,
+   "macro_f1": 0.6121,
    "cancer_auc": 1.0
-  }
- },
- "oral": {
-  "images": 466,
-  "groups": 434,
+  },
+  "added_after_random_split": 126,
+  "images": 592,
+  "groups": 554,
   "largest_group": 3,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
@@ -866,9 +884,9 @@
   "old_test_sharing_group_with_train": 0.1042,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 372,
-   "val": 47,
-   "test": 47
+   "train": 473,
+   "val": 59,
+   "test": 60
   },
   "old_test_clean": [
    "oral_raw/Content_3class_new/normal/normal.234.jpeg",
@@ -914,18 +932,6 @@
    "oral_raw/Content_3class_new/pre_cancer/pre_cancer.99.jpg",
    "oral_raw/Content_3class_new/pre_cancer/pre_cancer.279.jpg",
    "oral_raw/Content_3class_new/pre_cancer/pre_cancer.214.jpg"
-  ],
-  "old_model_on_old_test": {
-   "n": 48,
-   "accuracy": 0.75,
-   "macro_f1": 0.6211,
-   "cancer_auc": 1.0
-  },
-  "old_model_on_clean_remnant": {
-   "n": 43,
-   "accuracy": 0.7442,
-   "macro_f1": 0.6121,
-   "cancer_auc": 1.0
-  }
+  ]
  }
 }
