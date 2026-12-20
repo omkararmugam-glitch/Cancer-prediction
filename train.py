@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--arch", default="efficientnet_b0")
     ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--tag", default="", help="suffix for output files, e.g. _b2 (keeps the existing model)")
+    ap.add_argument("--ema", action="store_true", help="keep an exponential moving average of the weights and use it")
+    ap.add_argument("--mix", action="store_true", help="MixUp/CutMix training (implies class-balanced sampling)")
     ap.add_argument("--strong", action="store_true", help="stronger augmentation for unseen scanners/cameras")
     ap.add_argument("--prep", default=None, choices=["equalize"], help="extra preprocessing, stored in the model json")
     ap.add_argument("--balance", action="store_true",
@@ -59,6 +61,8 @@ def main():
 
     counts = np.bincount([y for _, y in tr.dataset.rows], minlength=len(classes))
     w = torch.tensor(counts.sum() / (len(classes) * counts), dtype=torch.float32)  # balance rare classes
+    if a.mix:
+        a.balance = True
     if a.balance:  # rare classes are seen more often, with fresh augmentations each time, instead of weighted
         sw = [1.0 / counts[y] for _, y in tr.dataset.rows]
         sampler = torch.utils.data.WeightedRandomSampler(sw, len(sw), replacement=True)
@@ -68,19 +72,36 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(tr), pct_start=0.15)
     crit = nn.CrossEntropyLoss(weight=w, label_smoothing=0.05)
+    if a.mix:  # Zhang et al. 2018 / Yun et al. 2019: blends two training images and their labels
+        from timm.data import Mixup
+        from timm.loss import SoftTargetCrossEntropy
+        mixer = Mixup(mixup_alpha=0.2, cutmix_alpha=1.0, prob=0.6, switch_prob=0.5, label_smoothing=0.05, num_classes=len(classes))
+        soft = SoftTargetCrossEntropy()
+    ema = None
+    if a.ema:  # Polyak averaging; the averaged weights are evaluated and saved
+        from timm.utils import ModelEmaV3
+        ema = ModelEmaV3(model, decay=0.998)
 
     best, hist = -1, []
     for ep in range(a.epochs):
         model.train(); t0 = time.time(); tot = 0
         for x, y in tr:
-            opt.zero_grad(); loss = crit(model(x), y); loss.backward(); opt.step(); sched.step()
+            opt.zero_grad()
+            if a.mix and len(y) % 2 == 0:
+                xm, ym = mixer(x, y); loss = soft(model(xm), ym)
+            else:
+                loss = crit(model(x), y)
+            loss.backward(); opt.step(); sched.step()
+            if ema is not None:
+                ema.update(model)
             tot += loss.item() * len(y)
-        p, y = predict(model, va)
+        evm = ema.module if ema is not None else model
+        p, y = predict(evm, va)
         f1 = f1_score(y, p.argmax(1), average="macro")
         hist.append({"epoch": ep + 1, "loss": tot / len(tr.dataset), "val_acc": accuracy_score(y, p.argmax(1)), "val_f1": f1})
         print(f"[{a.module}] ep{ep+1} loss {hist[-1]['loss']:.3f} val_acc {hist[-1]['val_acc']:.3f} f1 {f1:.3f} {time.time()-t0:.0f}s", flush=True)
         if f1 > best:
-            best = f1; torch.save(model.state_dict(), MODELS / f"{a.module}{a.tag}.pt")
+            best = f1; torch.save(evm.state_dict(), MODELS / f"{a.module}{a.tag}.pt")
 
     model.load_state_dict(torch.load(MODELS / f"{a.module}{a.tag}.pt"))
     pv, yv = predict(model, va)
@@ -88,7 +109,7 @@ def main():
     pos = [classes.index(c) for c in m["positive"]]
     ybin, pbin = np.isin(y, pos), p[:, pos].sum(1)
     metrics = {
-        "arch": a.arch, "img": a.img, "prep": a.prep, "strong_aug": a.strong, "classes": classes, "positive": m["positive"],
+        "arch": a.arch, "img": a.img, "prep": a.prep, "strong_aug": a.strong, "ema": a.ema, "mix": a.mix, "epochs": a.epochs, "classes": classes, "positive": m["positive"],
         "n_train": len(tr.dataset), "n_val": len(va.dataset), "n_test": len(te.dataset),
         "test_accuracy": accuracy_score(y, yh), "test_macro_f1": f1_score(y, yh, average="macro"),
         "test_cancer_auc": roc_auc_score(ybin, pbin),

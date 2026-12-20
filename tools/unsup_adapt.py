@@ -6,13 +6,13 @@
 Scores the shipped model, +EM, +AdaBN and +AdaBN+EM on each outside set (accuracy, cancer-vs-not accuracy at the
 shipped alert threshold, cancer AUC).
 
-usage: python tools/unsup_adapt.py breast|skin name=dir:class,dir:class ...   -> models/unsup_{key}.json
+usage: [UNSUP_OUT=suffix] python tools/unsup_adapt.py breast|skin name=dir:class,dir:class ...   -> models/unsup_{key}{suffix}.json
 """
 import copy, csv, json, sys
 from pathlib import Path
 import numpy as np, torch
 from PIL import Image
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evalkit import MODELS, SPLITS, meta, members, positives  # noqa: E402
 from calibrate import boost, scale  # noqa: E402
@@ -61,9 +61,11 @@ def main(key, sets):
                 res[("adabn" if ada else "plain") + ("+em" if use_em else "")] = {
                     "accuracy": round(float((Q.argmax(1) == y).mean()), 4),
                     "cancer_vs_not_accuracy": round(float(((risk >= thr) == yb).mean()), 4),
+                    "balanced_accuracy": round(float(balanced_accuracy_score(y, Q.argmax(1))), 4),
                     "cancer_auc": round(float(roc_auc_score(yb, risk)), 4)}
         out[name] = res; print(key, name, json.dumps(res), flush=True)
-    (MODELS / f"unsup_{key}.json").write_text(json.dumps(out, indent=1))
+    import os
+    (MODELS / f"unsup_{key}{os.environ.get('UNSUP_OUT', '')}.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

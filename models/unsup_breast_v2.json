@@ -1,0 +1,56 @@
+{
+ "sichuan": {
+  "images": 496,
+  "plain": {
+   "accuracy": 0.7601,
+   "cancer_vs_not_accuracy": 0.754,
+   "balanced_accuracy": 0.7229,
+   "cancer_auc": 0.8508
+  },
+  "plain+em": {
+   "accuracy": 0.6653,
+   "cancer_vs_not_accuracy": 0.621,
+   "balanced_accuracy": 0.5616,
+   "cancer_auc": 0.8545
+  },
+  "adabn": {
+   "accuracy": 0.6653,
+   "cancer_vs_not_accuracy": 0.7661,
+   "balanced_accuracy": 0.6808,
+   "cancer_auc": 0.8497
+  },
+  "adabn+em": {
+   "accuracy": 0.6633,
+   "cancer_vs_not_accuracy": 0.7742,
+   "balanced_accuracy": 0.6222,
+   "cancer_auc": 0.8367
+  }
+ },
+ "poland": {
+  "images": 252,
+  "plain": {
+   "accuracy": 0.6429,
+   "cancer_vs_not_accuracy": 0.7222,
+   "balanced_accuracy": 0.654,
+   "cancer_auc": 0.8342
+  },
+  "plain+em": {
+   "accuracy": 0.4683,
+   "cancer_vs_not_accuracy": 0.6548,
+   "balanced_accuracy": 0.5186,
+   "cancer_auc": 0.8144
+  },
+  "adabn": {
+   "accuracy": 0.6786,
+   "cancer_vs_not_accuracy": 0.7341,
+   "balanced_accuracy": 0.6814,
+   "cancer_auc": 0.8293
+  },
+  "adabn+em": {
+   "accuracy": 0.4563,
+   "cancer_vs_not_accuracy": 0.6865,
+   "balanced_accuracy": 0.4995,
+   "cancer_auc": 0.8141
+  }
+ }
+}

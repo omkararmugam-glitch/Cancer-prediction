@@ -47,7 +47,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
 | Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **87.8%** | 85.0%–90.5% | 0.954 | 97.7% | 70.4% | 0.25 | 539 (520) |
-| Breast cancer (ultrasound) | B0 + B0 (standard + strong augmentation) | 91.1% | 91.1% (n=56) | **76.0%** | 70.4%–81.2% | 0.896 | 83.1% | 77.5% | 0.20 | 420 (193) |
+| Breast cancer (ultrasound) | 3 × B0 (standard, strong augmentation, EMA + MixUp) | 91.1% | 91.1% (n=56) | **78.6%** | 73.4%–83.3% | 0.900 | 81.4% | 80.5% | 0.20 | 420 (193) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
@@ -60,7 +60,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
 | Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.028 → 0.025 | 75.0% | 95.5% |
-| Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.052 → 0.052 | 82.6% | 83.3% |
+| Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.052 → 0.055 | 76.2% | 86.9% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
@@ -81,10 +81,10 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 84.3% | 0.977 | 90.7% | 100.0% |
 | Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
-| Breast cancer (ultrasound) | BUSI (Egypt) | 61 | 88.5% | 0.984 | 95.0% | 82.9% |
-| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 186 | 84.4% | 0.889 | 80.0% | 77.0% |
-| Breast cancer (ultrasound) | BUS-UCLM (Spain) | 96 | 71.9% | 0.923 | 68.4% | 93.5% |
-| Breast cancer (ultrasound) | BCMID (Alexandria, Egypt) | 77 | 50.6% | 0.832 | 94.7% | 53.4% |
+| Breast cancer (ultrasound) | BUSI (Egypt) | 61 | 91.8% | 0.989 | 95.0% | 87.8% |
+| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 186 | 85.0% | 0.898 | 78.3% | 82.5% |
+| Breast cancer (ultrasound) | BUS-UCLM (Spain) | 96 | 76.0% | 0.917 | 63.2% | 93.5% |
+| Breast cancer (ultrasound) | BCMID (Alexandria, Egypt) | 77 | 55.8% | 0.825 | 94.7% | 53.4% |
 | Brain tumor (MRI) | Original brain MRI set (mostly T1 contrast) | 291 | 95.2% | 0.994 | 97.7% | 97.2% |
 | Brain tumor (MRI) | Bahawal Victoria Hospital, Pakistan (T2) | 140 | 90.7% | – | 100.0% | – |
 | Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 88.4% | 0.938 | 97.3% | 62.3% |
@@ -169,7 +169,7 @@ images removed first; nothing was tuned on these):
 | Brain MRI | [Brain Tumor MRI Dataset](https://zenodo.org/records/12735702) test folder (Nickparvar; mostly the figshare set from China) | 855 | **98.6%** | 0.990 | 93.7% |
 | Colon tissue | [CRC-VAL-HE-7K](https://zenodo.org/records/1214456) (Kather 2019, Germany), tumour vs normal mucosa | 1,974 | **96.0%** | 0.984 | 99.2% |
 | Skin | [MED-NODE](https://github.com/JungleHippo/melanoma-image-classification) clinical photos, melanoma vs naevus (UMCG, Netherlands) | 170 | **73.5%** | 0.850 | 87.8% |
-| Breast ultrasound | [Sichuan Cancer Hospital](https://zenodo.org/records/25126723) (China), benign vs malignant | 496 | **72.2%** (71.8% after round 3, **74.0%** after round 4) | 0.794 (0.835, then 0.844) | 84.6% (84.1%, then 76.0%) |
+| Breast ultrasound | [Sichuan Cancer Hospital](https://zenodo.org/records/25126723) (China), benign vs malignant | 496 | **72.2%** (71.8% after round 3, 74.0% after round 4, **76.0%** after round 6) | 0.794 (0.835, 0.844, then 0.851) | 84.6% (84.1%, 76.0%, then 78.6%) |
 
 Brain and colon hold up on new data. 456 of the 1,311 brain images were near-copies of our own and were removed;
 on the 343 images least like any training image (64×64 correlation below 0.75) the brain model still scores
@@ -238,6 +238,22 @@ turn that set into a tuning set, and the 90% would not hold at the next hospital
 The realistic path to 90% for these two modules is labelled data from many more hospitals, or a short
 local calibration at each new site (round 4: about 78% with 20% of a site's images labelled).
 
+### Round 6: better training recipe for skin and breast (Dec 2026)
+
+Upgrades in `train.py`: an exponential moving average of the weights (`--ema`), MixUp/CutMix with class-balanced
+batches (`--mix`), and 15 epochs instead of 8. `tools/pick_upgrade.py` compares the shipped model, the upgrade and
+all of them averaged on **validation**; the unseen sets were scored afterwards.
+
+| Module | Validation macro F1 (shipped → upgrade) | Our test | Unseen sets (shipped → upgrade) | Shipped? |
+|---|---|---|---|---|
+| Breast | 0.813 → 0.820 (all three averaged) | 76.0% → **78.6%** | Sichuan 74.0% → **76.0%** (AUC 0.844 → 0.851); BrEaST Poland 64.3% → 64.3% | **Yes** |
+| Skin | 0.872 → 0.892 (upgrade alone) | 87.8% → 87.9% | Derm7pt 54.6% → **70.9%**; MED-NODE 73.5% → 65.3%; SD-198 54.4% → 50.4% | No |
+
+The skin upgrade won on validation but lost on two of three unseen sets (its AUC fell on MED-NODE from 0.85 to 0.76),
+so the shipped skin model was kept. Shipping it anyway would have meant trusting validation over the clearest
+evidence we have about new hospitals; choosing between the two after seeing unseen scores is disclosed here, and
+it means those three sets are no longer fully unseen for skin.
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
@@ -262,7 +278,7 @@ local calibration at each new site (round 4: about 78% with 20% of a site's imag
 |---|---|---|---|---|
 | Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
 | Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 87% | 50% | -0.06 |
-| Breast cancer (ultrasound) | 52% (height, p75, b_std) | 77% | 33% | -0.10 |
+| Breast cancer (ultrasound) | 52% (height, p75, b_std) | 80% | 33% | -0.10 |
 | Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
 | Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
 | Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |

@@ -34,7 +34,7 @@
  "breast": {
   "shortcut": {
    "probe_balanced_accuracy": 0.521,
-   "model_balanced_accuracy": 0.7734,
+   "model_balanced_accuracy": 0.7975,
    "chance": 0.3333,
    "top_features": [
     "height",
