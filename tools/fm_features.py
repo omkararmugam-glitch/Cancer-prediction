@@ -1,7 +1,7 @@
 """Frozen 'foundation' features: Google's ViT-B/16 pretrained on ImageNet-21k (14M images; AugReg, Steiner et al. 2022;
 weights from storage.googleapis.com/vit_models, Apache-2.0), loaded into timm. Caches 768-d features per image.
 
-usage: python tools/fm_features.py breast|skin [EXTRA_ROOT:dir ...]   -> ../work/fm/{key}_{split}.npz
+usage: [FM=b16|s16|ti16] python tools/fm_features.py breast|skin [EXTRA_ROOT:dir ...]   -> ../work/fm/{key}_{split}.npz
 """
 import sys
 from pathlib import Path
@@ -13,13 +13,16 @@ from config import DATA, SPLITS  # noqa: E402
 import csv
 
 W = Path(__file__).resolve().parents[2] / "fm"
-OUT = Path(__file__).resolve().parents[2] / "work" / "fm"
+import os
+FM = os.environ.get("FM", "b16")  # b16 (86M params), s16 (22M) or ti16 (5.7M)
+ARCH = {"b16": "vit_base_patch16_224", "s16": "vit_small_patch16_224", "ti16": "vit_tiny_patch16_224"}[FM]
+OUT = Path(__file__).resolve().parents[2] / "work" / ("fm" if FM == "b16" else f"fm_{FM}")
 TF = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize([0.5] * 3, [0.5] * 3)])
 
 
 def model():
-    m = timm.create_model("vit_base_patch16_224", pretrained=False, num_classes=0)
-    m.load_state_dict(torch.load(W / "vit_b16_i21k.pt", map_location="cpu")); return m.eval()
+    m = timm.create_model(ARCH, pretrained=False, num_classes=0)
+    m.load_state_dict(torch.load(W / f"vit_{FM}_i21k.pt", map_location="cpu")); return m.eval()
 
 
 @torch.no_grad()

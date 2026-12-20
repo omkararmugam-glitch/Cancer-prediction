@@ -15,7 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evalkit import MODELS, meta, members, member_probs, positives  # noqa: E402
 from calibrate import boost, scale  # noqa: E402
 
-FM = Path(__file__).resolve().parents[2] / "work" / "fm"
+import os
+_fm = os.environ.get("FM", "b16")
+FM = Path(__file__).resolve().parents[2] / "work" / ("fm" if _fm == "b16" else f"fm_{_fm}")
 key = sys.argv[1]; m = meta(key); pos = positives(key, m); n = len(m["classes"]); cal = m.get("calibration", {})
 bias = np.array(cal.get("class_bias") or [0.0] * n); T = cal.get("temperature", 1.0)
 L = {s: np.load(FM / f"{key}_{s}.npz") for s in ("train", "val", "test")}
@@ -50,4 +52,4 @@ for f in sorted(FM.glob(f"{key}_ext_*.npz")):
     pv = lr.predict_proba(sc.transform(e["X"]))
     out[name] = {"images": int(len(e["y"])), "cnn": score(pc, e["y"]), "vit": score(pv, e["y"]), "fused": score(w * pv + (1 - w) * pc, e["y"])}
 print(json.dumps(out, indent=1))
-(MODELS / f"fm_probe_{key}.json").write_text(json.dumps(out, indent=1))
+(MODELS / f"fm_probe_{key}{'' if _fm == 'b16' else '_' + _fm}.json").write_text(json.dumps(out, indent=1))

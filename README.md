@@ -215,6 +215,29 @@ Skin stays on the earlier model. **Neither module is near 95% on a new hospital.
 the numbers were more hospitals (breast) and stronger pretrained features (skin); a small labelled sample from each
 new hospital adds a few points more.
 
+### Round 5: small models and many unseen datasets (Dec 2026)
+
+Goal: 90%+ on unseen data with models small enough for the free app. Everything was chosen on validation; each
+unseen set below was scored once per approach. Skin was tested on three sets and breast on two (BrEaST, Poland,
+252 scans, is new). "Shipped" is the model in the app now.
+
+| Module | Unseen dataset | Shipped model | + ViT-Tiny blend (22 MB) | + ViT-Small blend (87 MB) | Label-free adaptation (AdaBN + EM) |
+|---|---|---|---|---|---|
+| Skin | MED-NODE clinical photos (Netherlands), 170 | **73.5%** (AUC 0.85) | 72.9% | 71.8% (AUC 0.86) | 65.9% |
+| Skin | SD-198 clinical photos (DermQuest), 460 | **54.4%** (AUC 0.74) | 52.2% | 45.2% (AUC 0.75) | 66.3% |
+| Skin | Derm7pt dermoscopy (Italy), 1,002 | **54.6%** (AUC 0.71) | 54.3% | 63.1% (AUC 0.78) | 69.4% |
+| Breast | Sichuan Cancer Hospital (China), 496 | **74.0%** (AUC 0.84) | – (validation chose 0%) | 70.8% (AUC 0.82) | 67.7% |
+| Breast | BrEaST (Poland, new), 252 | **64.3%** (AUC 0.84) | – (validation chose 0%) | 61.9% (AUC 0.88) | 62.7% |
+
+No approach helped on every set, so the shipped models were not changed. The label-free step (re-estimating
+the network's internal statistics and the cancer rate from a batch of the new hospital's unlabelled images,
+`tools/unsup_adapt.py`) gave +10 to +15 points on SD-198 and Derm7pt but cost 8 points on MED-NODE. The
+ranking quality (AUC 0.71 to 0.88) is better than the accuracy suggests: much of the loss is the cut-off,
+because each hospital has a different mix of cases. Testing again and again until one unseen set shows 90% would
+turn that set into a tuning set, and the 90% would not hold at the next hospital, so that was not done.
+The realistic path to 90% for these two modules is labelled data from many more hospitals, or a short
+local calibration at each new site (round 4: about 78% with 20% of a site's images labelled).
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a

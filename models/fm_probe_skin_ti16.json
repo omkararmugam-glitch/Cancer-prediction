@@ -1,0 +1,88 @@
+{
+ "vit_C": 0.01,
+ "val_macro_f1_by_weight": {
+  "0.0": 0.872,
+  "0.1": 0.8739,
+  "0.2": 0.8757,
+  "0.3": 0.8834,
+  "0.4": 0.8813,
+  "0.5": 0.8796,
+  "0.6": 0.8723,
+  "0.7": 0.8725,
+  "0.8": 0.8668,
+  "0.9": 0.8574,
+  "1.0": 0.8502
+ },
+ "chosen_vit_weight": 0.3,
+ "own_test": {
+  "cnn": {
+   "class_accuracy": 0.8776,
+   "cancer_auc": 0.9543,
+   "cancer_vs_not_accuracy": 0.8776
+  },
+  "vit": {
+   "class_accuracy": 0.8386,
+   "cancer_auc": 0.9131,
+   "cancer_vs_not_accuracy": 0.8386
+  },
+  "fused": {
+   "class_accuracy": 0.8831,
+   "cancer_auc": 0.9581,
+   "cancer_vs_not_accuracy": 0.8831
+  }
+ },
+ "derm7pt": {
+  "images": 1002,
+  "cnn": {
+   "class_accuracy": 0.5459,
+   "cancer_auc": 0.7145,
+   "cancer_vs_not_accuracy": 0.5459
+  },
+  "vit": {
+   "class_accuracy": 0.5329,
+   "cancer_auc": 0.7376,
+   "cancer_vs_not_accuracy": 0.5329
+  },
+  "fused": {
+   "class_accuracy": 0.5429,
+   "cancer_auc": 0.7441,
+   "cancer_vs_not_accuracy": 0.5429
+  }
+ },
+ "mednode": {
+  "images": 170,
+  "cnn": {
+   "class_accuracy": 0.7353,
+   "cancer_auc": 0.8497,
+   "cancer_vs_not_accuracy": 0.7353
+  },
+  "vit": {
+   "class_accuracy": 0.7529,
+   "cancer_auc": 0.8374,
+   "cancer_vs_not_accuracy": 0.7529
+  },
+  "fused": {
+   "class_accuracy": 0.7294,
+   "cancer_auc": 0.8756,
+   "cancer_vs_not_accuracy": 0.7294
+  }
+ },
+ "sd198": {
+  "images": 460,
+  "cnn": {
+   "class_accuracy": 0.5435,
+   "cancer_auc": 0.7379,
+   "cancer_vs_not_accuracy": 0.5435
+  },
+  "vit": {
+   "class_accuracy": 0.4609,
+   "cancer_auc": 0.7178,
+   "cancer_vs_not_accuracy": 0.4609
+  },
+  "fused": {
+   "class_accuracy": 0.5217,
+   "cancer_auc": 0.7627,
+   "cancer_vs_not_accuracy": 0.5217
+  }
+ }
+}

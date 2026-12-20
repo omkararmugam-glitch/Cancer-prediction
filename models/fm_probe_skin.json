@@ -31,6 +31,24 @@
    "cancer_vs_not_accuracy": 0.8813
   }
  },
+ "derm7pt": {
+  "images": 1002,
+  "cnn": {
+   "class_accuracy": 0.5459,
+   "cancer_auc": 0.7145,
+   "cancer_vs_not_accuracy": 0.5459
+  },
+  "vit": {
+   "class_accuracy": 0.503,
+   "cancer_auc": 0.8129,
+   "cancer_vs_not_accuracy": 0.503
+  },
+  "fused": {
+   "class_accuracy": 0.505,
+   "cancer_auc": 0.8013,
+   "cancer_vs_not_accuracy": 0.505
+  }
+ },
  "mednode": {
   "images": 170,
   "cnn": {

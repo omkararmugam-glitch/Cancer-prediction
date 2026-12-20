@@ -1,0 +1,48 @@
+{
+ "sichuan": {
+  "images": 496,
+  "plain": {
+   "accuracy": 0.7399,
+   "cancer_vs_not_accuracy": 0.752,
+   "cancer_auc": 0.8438
+  },
+  "plain+em": {
+   "accuracy": 0.6472,
+   "cancer_vs_not_accuracy": 0.623,
+   "cancer_auc": 0.841
+  },
+  "adabn": {
+   "accuracy": 0.6573,
+   "cancer_vs_not_accuracy": 0.7621,
+   "cancer_auc": 0.8433
+  },
+  "adabn+em": {
+   "accuracy": 0.6774,
+   "cancer_vs_not_accuracy": 0.7742,
+   "cancer_auc": 0.8388
+  }
+ },
+ "poland": {
+  "images": 252,
+  "plain": {
+   "accuracy": 0.6429,
+   "cancer_vs_not_accuracy": 0.7063,
+   "cancer_auc": 0.8363
+  },
+  "plain+em": {
+   "accuracy": 0.4048,
+   "cancer_vs_not_accuracy": 0.6389,
+   "cancer_auc": 0.8076
+  },
+  "adabn": {
+   "accuracy": 0.6984,
+   "cancer_vs_not_accuracy": 0.7381,
+   "cancer_auc": 0.8259
+  },
+  "adabn+em": {
+   "accuracy": 0.627,
+   "cancer_vs_not_accuracy": 0.6706,
+   "cancer_auc": 0.82
+  }
+ }
+}
