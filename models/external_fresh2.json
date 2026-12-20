@@ -1,0 +1,110 @@
+{
+ "brain": {
+  "dataset": "Brain Tumor MRI Dataset (Nickparvar), its 1,311-image test folder",
+  "url": "https://zenodo.org/records/12735702",
+  "images": 855,
+  "removed_as_near_copies_of_ours": 456,
+  "accuracy": 0.986,
+  "per_class": {
+   "Glioma": {
+    "images": 220,
+    "correct": 0.9909
+   },
+   "Meningioma": {
+    "images": 159,
+    "correct": 0.9937
+   },
+   "No tumor": {
+    "images": 244,
+    "correct": 0.9713
+   },
+   "Pituitary": {
+    "images": 232,
+    "correct": 0.9914
+   }
+  },
+  "answered": 0.9053,
+  "accuracy_when_answered": 0.9935,
+  "gate_accepts": 0.9988,
+  "internal_test_accuracy": 0.9374,
+  "cancer_auc": 0.9899,
+  "sensitivity": 0.9984,
+  "specificity": 0.9713,
+  "internal_cancer_auc": 0.996
+ },
+ "breast": {
+  "dataset": "Sichuan Cancer Hospital breast ultrasound (China)",
+  "url": "https://zenodo.org/records/25126723",
+  "images": 496,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.7218,
+  "per_class": {
+   "Benign": {
+    "images": 188,
+    "correct": 0.5319
+   },
+   "Malignant": {
+    "images": 308,
+    "correct": 0.8377
+   }
+  },
+  "answered": 0.6895,
+  "accuracy_when_answered": 0.7953,
+  "gate_accepts": 0.9738,
+  "internal_test_accuracy": 0.8459,
+  "cancer_auc": 0.7936,
+  "sensitivity": 0.8701,
+  "specificity": 0.5426,
+  "internal_cancer_auc": 0.9347
+ },
+ "skin": {
+  "dataset": "MED-NODE clinical photos (UMCG, Netherlands)",
+  "url": "https://github.com/JungleHippo/melanoma-image-classification",
+  "images": 170,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.7353,
+  "per_class": {
+   "Benign": {
+    "images": 100,
+    "correct": 0.65
+   },
+   "Malignant": {
+    "images": 70,
+    "correct": 0.8571
+   }
+  },
+  "answered": 0.4765,
+  "accuracy_when_answered": 0.8395,
+  "gate_accepts": 0.9471,
+  "internal_test_accuracy": 0.8776,
+  "cancer_auc": 0.8497,
+  "sensitivity": 0.9571,
+  "specificity": 0.37,
+  "internal_cancer_auc": 0.9543
+ },
+ "colon_histo": {
+  "dataset": "CRC-VAL-HE-7K colorectal tiles (Kather 2019, Germany)",
+  "url": "https://zenodo.org/records/1214456",
+  "images": 1974,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.9595,
+  "per_class": {
+   "Adenocarcinoma": {
+    "images": 1233,
+    "correct": 0.974
+   },
+   "Benign tissue": {
+    "images": 741,
+    "correct": 0.9352
+   }
+  },
+  "answered": 0.9524,
+  "accuracy_when_answered": 0.9782,
+  "gate_accepts": 0.9858,
+  "internal_test_accuracy": 0.9925,
+  "cancer_auc": 0.9841,
+  "sensitivity": 0.974,
+  "specificity": 0.9352,
+  "internal_cancer_auc": 0.9999
+ }
+}

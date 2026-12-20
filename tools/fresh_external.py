@@ -43,17 +43,33 @@ SETS = {
                          "Benign": ["fitz/nv", "fitz/bkl", "fitz/df"]}},
 }
 
+# Round 2 (Dec 2026): one more never-trained set per module, after the brain/skin/colon/oral sets above
+# were added to training. Results go to models/external_fresh2.json.
+SETS2 = {
+    "brain": {"name": "Brain Tumor MRI Dataset (Nickparvar), its 1,311-image test folder", "url": "https://zenodo.org/records/12735702",
+              "classes": {"Glioma": ["brain/Testing/glioma"],
+                          "Meningioma": ["brain/Testing/meningioma"],
+                          "No tumor": ["brain/Testing/notumor"],
+                          "Pituitary": ["brain/Testing/pituitary"]}},
+    "breast": {"name": "Sichuan Cancer Hospital breast ultrasound (China)", "url": "https://zenodo.org/records/25126723",
+               "classes": {"Benign": ["breast_sorted/benign"], "Malignant": ["breast_sorted/malignant"]}},
+    "colon_histo": {"name": "CRC-VAL-HE-7K colorectal tiles (Kather 2019, Germany)", "url": "https://zenodo.org/records/1214456",
+                    "classes": {"Adenocarcinoma": ["crc7k/CRC-VAL-HE-7K/TUM"], "Benign tissue": ["crc7k/CRC-VAL-HE-7K/NORM"]}},
+    "skin": {"name": "MED-NODE clinical photos (UMCG, Netherlands)", "url": "https://github.com/JungleHippo/melanoma-image-classification",
+             "classes": {"Malignant": ["mn/complete_mednode_dataset/melanoma"], "Benign": ["mn/complete_mednode_dataset/naevus"]}},
+}
+
 
 def files(root, d):
     p = root / d
     return sorted(f for f in p.rglob("*") if f.suffix.lower() in IMG) if p.exists() else []
 
 
-def main(root, keys=None):
+def main(root, keys=None, sets=SETS, out_name="external_fresh.json"):
     root = Path(root); gate = trust.Gate()
-    out_path = MODELS / "external_fresh.json"
+    out_path = MODELS / out_name
     out = json.loads(out_path.read_text()) if keys and out_path.exists() else {}
-    for key, spec in SETS.items():
+    for key, spec in sets.items():
         if keys and key not in keys:
             continue
         m = meta(key); classes = m["classes"]; pos = positives(key, m)
@@ -100,4 +116,8 @@ def main(root, keys=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/home/user/ext_data/new", sys.argv[2:] or None)
+    args = sys.argv[1:]
+    if args and args[0] == "--round2":  # python tools/fresh_external.py --round2 ROOT [module ...]
+        main(args[1], args[2:] or None, SETS2, "external_fresh2.json")
+    else:
+        main(args[0] if args else "/home/user/ext_data/new", args[1:] or None)

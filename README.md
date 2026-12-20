@@ -156,6 +156,27 @@ institutional email; they are the best next step for the oral model. Cost of the
 moved a little (brain original set 95.2%, ISIC dermoscopy 87.4%), and the wrong-image check now lets 1 of 14
 everyday photos through (was 0), because clinical skin photos look more like ordinary photos.
 
+### One more never-seen dataset per module (round 2, Dec 2026)
+
+After the retraining above, each model was scored once more on a real dataset it has never trained on
+(`python tools/fresh_external.py --round2 ROOT`, results in `models/external_fresh2.json`; near-copies of our
+images removed first; nothing was tuned on these):
+
+| Module | Never-seen dataset | Images | Accuracy there | Cancer AUC | Our own test |
+|---|---|---|---|---|---|
+| Brain MRI | [Brain Tumor MRI Dataset](https://zenodo.org/records/12735702) test folder (Nickparvar; mostly the figshare set from China) | 855 | **98.6%** | 0.990 | 93.7% |
+| Colon tissue | [CRC-VAL-HE-7K](https://zenodo.org/records/1214456) (Kather 2019, Germany), tumour vs normal mucosa | 1,974 | **96.0%** | 0.984 | 99.2% |
+| Skin | [MED-NODE](https://github.com/JungleHippo/melanoma-image-classification) clinical photos, melanoma vs naevus (UMCG, Netherlands) | 170 | **73.5%** | 0.850 | 87.8% |
+| Breast ultrasound | [Sichuan Cancer Hospital](https://zenodo.org/records/25126723) (China), benign vs malignant | 496 | **72.2%** | 0.794 | 84.6% |
+
+Brain and colon hold up on new data. 456 of the 1,311 brain images were near-copies of our own and were removed;
+on the 343 images least like any training image (64×64 correlation below 0.75) the brain model still scores
+96.2%. Colon on a second German hospital is far better than the 50.1% before Bari tiles were added. Skin and breast
+drop 12 to 15 points: on MED-NODE the model catches 96% of melanomas but calls most naevi suspicious, and on the
+Sichuan scans it misreads about half of the benign masses. These two need data from more hospitals before
+they can be trusted outside the sets they learned from. No openly downloadable new set was found for kidney CT,
+lung CT, lung tissue or oral photos.
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a

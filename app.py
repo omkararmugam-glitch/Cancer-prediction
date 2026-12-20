@@ -167,8 +167,9 @@ def performance_extras():
                                     "Cancer AUC": "–" if v["cancer_auc"] is None else f"{v['cancer_auc']:.3f}",
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
-    fresh = report("external_fresh.json").get(key)
-    if fresh:
+    for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key)):
+        if not fresh:
+            continue
         st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")
         st.caption(f"[{fresh['dataset']}]({fresh['url']}), {fresh['images']} images, never used for training or any choice. "
                    "A big drop means the model only works on images like its training data (same scanner, sequence, stain or camera).")
