@@ -22,6 +22,8 @@ outside-hospital test and sanity checks). It refuses wrong image types and says 
 
 ## Results: honest, leakage-free evaluation (Dec 2026)
 
+The full write-up, with figures, is in [`paper/main.pdf`](paper/main.pdf) (LaTeX source in `paper/`).
+
 Most published scores on these eight datasets (often 98–100%) come from splitting **image by image**. These datasets
 hold many near-copies: neighbouring slices of one CT scan, several photos of one lesion, or the rotated copies that
 LC25000 was built from. An image-level split puts near-copies of the same patient or tissue tile in both training
@@ -46,7 +48,7 @@ So this project now evaluates the way a clinic would see it:
 | Brain tumor (MRI) | B2 | 97.0% | 96.1% (n=232) | **95.4%** | 91.7%–98.3% | 1.000 | 99.3% | 100.0% | 0.50 | 303 (246) |
 | Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **89.7%** | 85.7%–93.4% | 0.967 | 98.0% | 76.7% | 0.20 | 330 (312) |
 | Breast cancer (ultrasound) | B2 + B0 | 91.1% | 91.1% (n=56) | **84.6%** | 78.9%–89.8% | 0.935 | 86.4% | 89.2% | 0.35 | 266 (164) |
-| Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **90.5%** | 81.0%–97.3% | 0.991 | 96.2% | 100.0% | 0.50 | 190 (96) |
+| Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
 | Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **100.0%** | 100.0%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 199 (50) |
@@ -59,7 +61,7 @@ So this project now evaluates the way a clinic would see it:
 | Brain tumor (MRI) | 3027 | 2458 | 23.9% | 0.049 → 0.018 | 93.1% | 97.9% |
 | Skin cancer (dermoscopy) | 3296 | 3175 | 5.8% | 0.035 → 0.031 | 87.3% | 94.1% |
 | Breast cancer (ultrasound) | 2654 | 1679 | 29.1% | 0.111 → 0.070 | 88.0% | 88.5% |
-| Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.083 | 83.7% | 97.5% |
+| Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
 | Colon cancer (histopathology) | 1981 | 489 | 94.5% | 0.034 → 0.000 | 100.0% | 100.0% |
@@ -77,7 +79,7 @@ So this project now evaluates the way a clinic would see it:
 
 | Module | Source | Test images | Accuracy | Cancer AUC | Sensitivity | Specificity |
 |---|---|---|---|---|---|---|
-| Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 82.4% | 0.976 | 90.7% | 100.0% |
+| Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 84.3% | 0.977 | 90.7% | 100.0% |
 | Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
 | Breast cancer (ultrasound) | BUSI (Egypt) | 93 | 77.4% | 0.973 | 100.0% | 79.4% |
 | Breast cancer (ultrasound) | BUS-BRA (Brazil) | 173 | 88.4% | 0.928 | 78.4% | 94.3% |
@@ -95,12 +97,19 @@ alert threshold shown, which was chosen on validation to flag at least 95% of va
 
 **What the numbers say.** Brain MRI, skin and the tissue slides hold up: their scores barely move once leakage is
 removed. Kidney CT drops 9 points and the old IQ-OTH-only lung CT model about 21, in line with the published audits.
-The fix for the weak modules was **a second hospital**, not a bigger network: lung CT went from 75.5% to **90.5%**
+The fix for the weak modules was **a second hospital**, not a bigger network: lung CT went from 75.5% to **91.6%**
 (IQ-OTH + Chest CT-Scan images) and breast ultrasound from 74.4% to **84.6%** (BUSI + BUS-BRA). Single-hospital
 models transfer badly (breast AUC 0.97 at home, 0.71 on BUS-BRA), which is why both sources are now trained on
-together. Two cautions: the Chest CT-Scan part scores 100%, which is more likely a dataset shortcut than skill, and
-the lung CT *benign* class (about 120 images from few patients) is almost never predicted, so lung CT macro F1 is only
-0.60. Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%). With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
+together. **Read the lung CT number with care:** the Chest CT-Scan part scores 100% because of a dataset shortcut.
+Its normal scans are brighter, larger files from other collections, and 7 plain image statistics tell its normal
+from cancer scans 98.5% of the time (balanced, 5-fold). Histogram equalisation did not remove it, so the honest
+lung CT number is the IQ-OTH part alone: **84.3%** (was 75.5% before the second source).
+
+**Lung CT benign nodules.** The IQ-OTH benign class has only about 120 images from few patients, and the model
+almost never predicted it (1 of 10 test cases). A log-prior boost for that class, chosen on validation
+(`RARE` in `tools/calibrate.py`), now catches 7 of 10 and lifts macro F1 from 0.60 to 0.80. Retraining with
+class-balanced sampling and equalised images scored worse on validation, so it was not kept.
+Oral photos stay near 75%; that set is small (466 images) and the 5-fold group CV agrees (76.0% ± 2.2%). With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
 
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
@@ -192,6 +201,9 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   The AI engines answer only from the retrieved passages, with [n] citations; if one fails (bad key, rate
   limit), the app falls back to the free knowledge-base answer. Free tiers have daily limits.
 - To extend it, edit or add Markdown files in `knowledge/` (keep the `module:`, `sources:` header and `Tags:` lines).
+- **Medical review.** Each file has a `reviewed_by:` line. Until a doctor fills it in (e.g.
+  `reviewed_by: "Dr A. Kumar (oncologist), 2027-01-10"`), the app says under every answer that the text was checked
+  against its sources but not yet signed off by a doctor. The project keeps a section-by-section review checklist for the doctor.
 
 Not medical advice: the assistant gives general information and always points to a specialist.
 

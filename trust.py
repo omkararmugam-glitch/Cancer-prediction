@@ -26,7 +26,10 @@ def decide(member_probs: np.ndarray, meta: dict):
     """member_probs: (n_members, n_classes). Returns calibrated probs, whether the model should say
     "not sure", and the reason."""
     cal = meta.get("calibration", {})
-    p = scale(member_probs.mean(0), cal.get("temperature", 1.0))
+    p = member_probs.mean(0)
+    if any(cal.get("class_bias", [])):  # rare-class boost chosen on validation (tools/calibrate.py)
+        p = p * np.exp(np.array(cal["class_bias"])); p = p / p.sum()
+    p = scale(p, cal.get("temperature", 1.0))
     reasons = []
     if p.max() < cal.get("abstain_below", 0.0):
         reasons.append(f"confidence {p.max():.0%} is below the {cal['abstain_below']:.0%} cut-off")

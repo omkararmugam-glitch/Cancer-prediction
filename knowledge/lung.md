@@ -1,11 +1,14 @@
 ---
 module: lung, lung_histo
 title: Lung cancer and lung nodules (CT and tissue slides)
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - Mayo Clinic – Lung cancer: https://www.mayoclinic.org/diseases-conditions/lung-cancer/symptoms-causes/syc-20374620
   - American Cancer Society – What is lung cancer: https://www.cancer.org/cancer/types/lung-cancer/about/what-is.html
   - American Lung Association – Lung nodules: https://www.lung.org/lung-health-diseases/warning-signs-of-lung-disease/nodules
   - National Cancer Institute – Non-small cell lung cancer treatment: https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq
+  - US Preventive Services Task Force – Lung cancer screening (2021): https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening
+  - Fleischner Society 2017 guidelines for incidental pulmonary nodules (MacMahon et al., Radiology): https://pubmed.ncbi.nlm.nih.gov/28240562/
 ---
 ## Malignant lung finding: what it means
 Tags: malignant lung cancer CT
@@ -21,15 +24,19 @@ Squamous cell lung cancer starts in the flat cells lining the airways, usually i
 
 ## Benign lung nodules and benign tissue
 Tags: benign normal lung nodule
-Most small lung nodules are not cancer; they are often scars from old infections (such as tuberculosis or fungal infections), granulomas or benign tumors like hamartomas. Small nodules are usually followed with repeat CT scans; a nodule that stays the same size for about 2 years is very likely benign. "Benign tissue" on a slide means normal lung tissue without cancer cells in that patch.
+Most small lung nodules are not cancer; they are often scars from old infections (such as tuberculosis or fungal infections), granulomas or benign tumors like hamartomas. Small nodules are usually followed with repeat CT scans. A solid nodule that stays the same size for about 2 years is very likely benign; hazy (ground-glass or part-solid) nodules grow slowly, so they are followed for up to 5 years (Fleischner Society 2017). "Benign tissue" on a slide means normal lung tissue without cancer cells in that patch.
+
+## Normal chest CT
+Tags: normal
+A "normal" result means the model did not find a nodule or mass on this slice. One slice cannot show the whole chest, and small nodules are easy to miss on a single image. If you have symptoms or a doctor asked for the scan, rely on the radiologist's full report and follow their advice.
 
 ## Lung cancer: causes and risk factors
 Tags: malignant adenocarcinoma squamous cause risk smoking
-Smoking causes most lung cancers (roughly 80–90% of deaths); risk rises with the number of years and cigarettes smoked, and drops after quitting. Other causes and risk factors: second-hand smoke; radon gas in homes; workplace exposure to asbestos, diesel exhaust, arsenic, chromium, nickel and silica; air pollution and indoor smoke from burning wood, coal or biomass for cooking; previous chest radiation; family history; and lung scarring diseases. Bidi and hookah smoking also raise risk.
+Smoking causes most lung cancers (about 80% of lung cancer deaths); risk rises with the number of years and cigarettes smoked, and drops after quitting. Other causes and risk factors: second-hand smoke; radon gas in homes; workplace exposure to asbestos, diesel exhaust, arsenic, chromium, nickel and silica; air pollution and indoor smoke from burning wood, coal or biomass for cooking; previous chest radiation; family history; and lung scarring diseases. Bidi and hookah smoking also raise risk.
 
 ## Lung: symptoms to watch for
 Tags: malignant adenocarcinoma squamous benign symptoms
-Seek medical care for: a cough that does not go away or changes, coughing up blood, chest pain, shortness of breath, hoarseness, unexplained weight loss, loss of appetite, tiredness, or repeated chest infections. Early lung cancer often has no symptoms, which is why screening with low-dose CT is offered to people at high risk (for example, current or former heavy smokers aged 50–80 in some guidelines).
+Seek medical care for: a cough that does not go away or changes, coughing up blood, chest pain, shortness of breath, hoarseness, unexplained weight loss, loss of appetite, tiredness, or repeated chest infections. Early lung cancer often has no symptoms, which is why screening with a yearly low-dose CT is offered to people at high risk. The US Preventive Services Task Force (2021) advises it for adults aged 50–80 with at least 20 pack-years of smoking who still smoke or quit within the past 15 years; other countries use similar rules.
 
 ## Lung: recommended next steps
 Tags: malignant adenocarcinoma squamous benign recommendation next steps diagnosis treatment

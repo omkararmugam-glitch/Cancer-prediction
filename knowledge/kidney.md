@@ -1,6 +1,7 @@
 ---
 module: kidney
 title: Kidney tumor, cyst and stone (CT)
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - American Cancer Society – Kidney cancer risk factors: https://www.cancer.org/cancer/types/kidney-cancer/causes-risks-prevention/risk-factors.html
   - Mayo Clinic – Kidney cancer: https://www.mayoclinic.org/diseases-conditions/kidney-cancer/symptoms-causes/syc-20352664

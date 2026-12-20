@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .streamlit/secrets.toml
 models/*cvtmp*
+paper/*.aux
+paper/*.log
+paper/*.out

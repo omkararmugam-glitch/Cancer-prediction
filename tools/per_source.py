@@ -9,7 +9,7 @@ import sys
 import numpy as np
 from sklearn.metrics import accuracy_score, roc_auc_score
 
-from calibrate import scale
+from calibrate import boost, scale
 from evalkit import MODELS, meta, positives, split_rows
 
 NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images", "breast_raw": "BUSI (Egypt)",
@@ -18,7 +18,8 @@ NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images"
 for key in sys.argv[1:]:
     m = meta(key); pos = positives(key, m)
     z = np.load(MODELS / f"{key}_eval.npz")
-    p = scale(z["test_members"].mean(0), m["calibration"]["temperature"]); y = z["test_y"]
+    cal = m["calibration"]; p = z["test_members"].mean(0)
+    p = scale(boost(p, np.array(cal.get("class_bias") or [0.0] * p.shape[1])), cal["temperature"]); y = z["test_y"]
     src = np.array([path.split("/")[0] for path, _ in split_rows(key, "test")])
     out = {}
     for s in np.unique(src):

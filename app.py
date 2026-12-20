@@ -38,7 +38,7 @@ def load(key):
     for sp in specs:
         m = build_model(len(meta["classes"]), arch=sp["arch"])
         m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))
-        members.append((m.eval(), make_eval_tf(sp["img"])))
+        members.append((m.eval(), make_eval_tf(sp["img"], sp.get("prep"))))
     return members, meta
 
 
@@ -296,6 +296,10 @@ def show_explanation(pred, n, prob, unsure=False):
             st.markdown(f"**{label}**")
             st.markdown(c.text)
         st.caption("Sources: " + " · ".join(f"[{n_}]({u})" for n_, u in sections[0][1].sources) if sections else "")
+        if sections:
+            rv = sections[0][1].reviewed
+            st.caption(f"Medical review: checked by {rv}." if rv else
+                       "Medical review: written from the sources above and checked against them, but not yet signed off by a doctor.")
         st.info(rag.DISCLAIMER, icon="ℹ️")
 
 def support_note(answer, hits):

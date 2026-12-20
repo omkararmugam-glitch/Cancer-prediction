@@ -1,6 +1,7 @@
 ---
 module: brain
 title: Brain tumors (glioma, meningioma, pituitary tumor)
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - Mayo Clinic – Brain tumor: https://www.mayoclinic.org/diseases-conditions/brain-tumor/symptoms-causes/syc-20350084
   - Mayo Clinic – Glioma: https://www.mayoclinic.org/diseases-conditions/glioma/symptoms-causes/syc-20350251

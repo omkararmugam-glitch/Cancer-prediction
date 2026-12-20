@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\title{Most published cancer-imaging scores on eight public datasets are inflated by leakage:\\
+a leakage-free re-evaluation of a free, CPU-trained screening app}
+\author{Omkar\thanks{Code, trained weights, splits and every number in this paper:
+\url{https://github.com/omkararmugam-glitch/cancer-prediction}.}\\[2pt]
+\small [Affiliation]}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Public cancer-imaging datasets hold many near-copies of the same case, so image-level splits overstate accuracy.
+We re-evaluated eight EfficientNet classifiers (brain MRI, skin dermoscopy, breast ultrasound, lung CT, kidney CT,
+lung and colon histopathology, oral photos) with a leakage-free group split built from image similarity and
+published group lists. Up to 96\% of old test images had a near-copy in training. Leak-free accuracy fell from
+99.8\% to 91.0\% on kidney CT and from 96.3\% to 75.5\% on lung CT, while brain MRI (95.4\%) and skin (89.7\%) held.
+Single-hospital models transferred poorly (breast AUC 0.97 at home, 0.71 at a second hospital). Adding a free
+second source raised breast ultrasound to 84.6\% and lung CT to 84.3\% on its original hospital's images; the
+added lung CT set itself scores 100\% through an acquisition shortcut that seven image statistics reproduce.
+A validation-chosen prior boost made the rare benign-nodule class detectable (1 to 7 of 10 test cases).
+Calibration, abstention and a wrong-image gate let the app answer 84--93\% of brain MRI and lung CT images at
+97--98\% accuracy. Honest splits and more hospitals mattered more than bigger models. All training ran on a
+4-core CPU with free data and no paid services.
+\end{abstract}
+
+\section{Introduction}
+Public medical-imaging datasets hold many near-copies of the same case, so splitting them image by image tests
+memory rather than diagnosis. The copies come from neighbouring slices of one CT or MRI scan, several photos of
+one lesion, and augmentation done before release. LC25000, for example, holds about 20 rotated or flipped copies
+of each of 250 original tiles per class~\cite{batchkala2024}. Audits published in 2026 found the same problem in
+brain MRI~\cite{vangala2026}, breast ultrasound~\cite{chakir2026}, kidney CT~\cite{kidney2026} and lung
+CT~\cite{iqoth2026}; only 2 of 59 kidney CT papers state the level at which they split their data.
+
+We built OncoVision, a free Streamlit app with eight EfficientNet classifiers trained on a 4-core CPU, using the
+usual image-level splits. Here we re-evaluate all eight with a leakage-free group split and ask three questions.
+How much did leakage inflate our own scores? Which modules hold up? And what does an honest app need beyond
+accuracy?
+
+\section{Data and methods}
+\paragraph{Datasets.} Eight public sets, all downloaded free from GitHub mirrors or Zenodo: brain MRI (SARTAJ,
+4 classes, 3,027 images), dermoscopy (ISIC subset, benign vs malignant, 3,296), breast ultrasound (BUSI, 3 classes,
+779, plus 1,875 BUS-BRA images from a second hospital~\cite{busbra}, grouped by patient id), lung CT (IQ-OTH/NCCD,
+3 classes, 1,054, plus 847 Chest CT-Scan images as a second source), kidney CT (4 classes, 3,944), LC25000 lung
+and colon tissue (2,963 and 1,981) and oral photos (3 classes, 466). Byte-identical files were removed first.
+
+\paragraph{Group split.} Each image was reduced to a $64\times64$ greyscale vector, mean-centred and unit-normalised,
+so a dot product is the normalised cross-correlation (NCC). Images with NCC $\ge 0.95$ were linked and linked chains
+form groups, which gathers the slices of one scan. For tissue tiles all 8 rotations and flips were compared. We
+merged two published group lists (LC25000 original tiles~\cite{batchkala2024} and kidney CT pseudo-scans) and BUS-BRA
+patient ids. Groups, not images, were split 80/10/10 with stratified group $k$-fold (seed 42).
+
+\paragraph{Models.} EfficientNet-B0 (224\,px) and B2 (288\,px) were fine-tuned from ImageNet with AdamW,
+one-cycle learning rate, class-weighted cross-entropy with label smoothing, and flips, rotations, crops and colour
+jitter. For each module the B0, the B2 or their average was chosen by validation macro-F1.
+
+\paragraph{Validation-only choices.} On validation images we fitted a temperature~\cite{guo2017}, picked the cancer
+alert threshold (the highest value up to 0.5 that flags at least 95\% of cancers) and a ``not sure'' cut-off: the
+lowest confidence that halves the validation error rate while answering at least 70\% of images. Ensembles also
+abstain when their two networks disagree. For lung CT only, where the rare benign class was almost never predicted,
+we added a log-prior boost $b$ to that class (logit adjustment~\cite{menon2021}): the largest $b\in[0,1]$ with the
+best validation macro-F1. The test split was scored once.
+
+\paragraph{Uncertainty.} 95\% intervals come from 2,000 bootstrap resamples of whole test groups. For the three
+small sets we also ran 5-fold group cross-validation with B0, so every image is tested once.
+
+\paragraph{Outside data and sanity checks.} The brain model was scored on Br35H after removing 589 near-copies of
+our own data; the single-source lung CT and breast models were scored on the second source before it was merged.
+A shortcut probe trains a logistic regression on 20 global image statistics (size, file size, brightness
+percentiles, colour, edges, entropy). A Grad-CAM randomisation test~\cite{adebayo2018} re-initialises the last block
+and measures how much heatmaps change. A wrong-image gate uses frozen ImageNet features, a logistic regression across
+the 8 modalities and a Mahalanobis distance.
+
+\section{Results}
+\subsection{Leak-free scores}
+Leakage inflated five of the eight modules (Table~\ref{tab:main}, Figure~\ref{fig:leak}). Where near-copies were
+rare (skin, oral), scores barely moved; where almost every old test image had a twin in training (kidney, IQ-OTH lung
+CT), scores fell by 9 and 21 points. LC25000 stays near 100\% even with whole original tiles held out, because its
+tissue classes differ in stain and texture.
+
+\begin{table}[t]
+\centering\small
+\caption{Old random-split and leak-free group-split test accuracy. ``Near-copy'': share of old test images with a
+near-copy (NCC $\ge 0.95$) in training.}\label{tab:main}
+\begin{tabular}{lrrrrr}
+\toprule
+Module & Near-copy & Old split & Leak-free & 95\% CI & Cancer AUC\\
+\midrule
+Brain MRI & 24\% & 97.0\% & 95.4\% & 91.7--98.3 & 1.000\\
+Skin dermoscopy & 6\% & 90.3\% & 89.7\% & 85.7--93.4 & 0.967\\
+Kidney CT & 96\% & 99.8\% & 91.0\% & 73.9--100 & 0.984\\
+Lung tissue (LC25000) & 96\% & 99.7\% & 99.3\% & 98.2--100 & 1.000\\
+Colon tissue (LC25000) & 95\% & 100\% & 100\% & 100--100 & 1.000\\
+Lung CT, IQ-OTH/NCCD only & 94\% & 96.3\% & 75.5\% & 41.5--95.7 & 1.000\\
+Lung CT, two sources & -- & -- & 91.6\% & 82.0--98.7 & 0.991\\
+Breast US, BUSI only & 29\% & 91.1\% & 74.4\% & 60.7--88.2 & 0.972\\
+Breast US, two hospitals & -- & -- & 84.6\% & 78.9--89.8 & 0.935\\
+Oral photos & 10\% & 75.0\% & 74.5\% & 60.4--87.2 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.85\linewidth]{figures/fig1_leakage.png}
+\caption{Test accuracy before (grey) and after (blue) the leak-free split, with 95\% group-bootstrap intervals.
+Orange: single-source lung CT and breast models before a second source was added.}\label{fig:leak}
+\end{figure}
+
+\subsection{A second hospital}
+Adding a second source raised both weak modules, but each source scores differently (Table~\ref{tab:source}). On
+the IQ-OTH images alone, lung CT accuracy rose from 75.5\% to 84.3\%. The perfect score on the Chest CT-Scan set is a
+shortcut, not skill (Figure~\ref{fig:examples}b): its normal scans are brighter (mean grey level 111 vs 67), larger
+files (median 185 vs 87\,KB) and often wider than 600\,px (51\% vs 1\%). A logistic regression on seven such
+statistics separates normal from cancer with 98.5\% balanced accuracy (5-fold). Histogram equalisation of every lung
+CT image did not lower the CNN's score on this set, so other acquisition cues remain; we treat 84.3\% as the honest
+lung CT number.
+
+\begin{table}[t]
+\centering\small
+\caption{Test scores per data source for the two-source models.}\label{tab:source}
+\begin{tabular}{llrrrrr}
+\toprule
+Module & Source & Images & Accuracy & AUC & Sensitivity & Specificity\\
+\midrule
+Lung CT & IQ-OTH/NCCD (Iraq) & 102 & 84.3\% & 0.977 & 90.7\% & 100\%\\
+Lung CT & Chest CT-Scan images & 88 & 100\% & 1.000 & 100\% & 100\%\\
+Breast US & BUSI (Egypt) & 93 & 77.4\% & 0.973 & 100\% & 79.4\%\\
+Breast US & BUS-BRA (Brazil) & 173 & 88.4\% & 0.928 & 78.4\% & 94.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/fig2_examples.png}
+\caption{(a) An old IQ-OTH/NCCD test slice and its near-identical training twin. (b) Chest CT-Scan set: normal scans
+are brighter and differently framed than cancer scans, a cue unrelated to disease.}\label{fig:examples}
+\end{figure}
+
+Models trained on one hospital fail on the other (Figure~\ref{fig:hosp}). The IQ-OTH-only lung model scored AUC 0.812
+on the Chest CT-Scan set (sensitivity 96.7\%, specificity 56.3\%); the BUSI-only breast model scored AUC 0.712 on all
+1,875 BUS-BRA images (sensitivity 40.9\%, specificity 88.6\%); the brain model scored AUC 0.910 on Br35H.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.8\linewidth]{figures/fig3_hospitals.png}
+\caption{Cancer AUC on the model's own test set (blue) and on a hospital it never saw (orange).}\label{fig:hosp}
+\end{figure}
+
+Five-fold group cross-validation confirms the gain on the small sets (Table~\ref{tab:cv}). The two-hospital breast
+score is steadier (SD 1.4 vs 2.3 points), while its AUC is lower, as expected from the harder BUS-BRA images.
+
+\begin{table}[t]
+\centering\small
+\caption{5-fold group cross-validation (EfficientNet-B0; single-source runs 12 epochs, two-source runs 8).}\label{tab:cv}
+\begin{tabular}{llrrrr}
+\toprule
+Module & Data & Images & Accuracy & Macro F1 & Cancer AUC\\
+\midrule
+Lung CT & IQ-OTH/NCCD only & 1,054 & $78.8 \pm 8.2$ & $61.0 \pm 5.0$ & $0.982 \pm 0.025$\\
+Lung CT & two sources & 1,901 & $84.1 \pm 7.6$ & $63.5 \pm 8.4$ & $0.993 \pm 0.006$\\
+Breast US & BUSI only & 779 & $82.8 \pm 2.3$ & $81.4 \pm 2.1$ & $0.944 \pm 0.031$\\
+Breast US & two hospitals & 2,654 & $83.2 \pm 1.4$ & $79.3 \pm 2.4$ & $0.906 \pm 0.021$\\
+Oral photos & one source & 466 & $76.0 \pm 2.2$ & $62.6 \pm 2.6$ & $0.987 \pm 0.010$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rare classes}
+The lung CT benign class (82 training images from few patients) was almost never predicted: 1 of 10 test cases,
+macro F1 0.60. The validation-chosen boost ($b=0.3$) catches 7 of 10 and lifts macro F1 to 0.80, at the cost of 7
+IQ-OTH normal scans called benign. Retraining with class-balanced sampling and equalised images scored worse on
+validation (macro F1 0.61 vs 0.75) and was not kept.
+
+\subsection{Calibration and ``not sure''}
+Temperature scaling cut the expected calibration error on test for brain (0.049 to 0.018), lung tissue (0.060 to
+0.015), lung CT (0.204 to 0.104) and breast (0.111 to 0.070); it did not help kidney CT or oral photos, whose test
+sets differ most from validation, as also reported under distribution shift~\cite{mehrtens2025}. With abstention, brain MRI answers 93\% of test images at 97.9\% accuracy, lung CT
+84\% at 97.5\% and breast 88\% at 88.5\% (Figure~\ref{fig:abstain}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=.6\linewidth]{figures/fig4_abstain.png}
+\caption{Accuracy on answered images as the ``not sure'' cut-off rises. Dots: the cut-off chosen on
+validation.}\label{fig:abstain}
+\end{figure}
+
+\subsection{Sanity checks}
+Twenty plain image statistics reach 73\% balanced accuracy on lung CT, above the CNN's 66\%, so class still leaks
+through acquisition. On breast the CNN (83\%) stays far ahead of the probe (54\%). Grad-CAM maps change strongly when
+the last layers are randomised (rank correlation $\le 0.36$ for every module). The gate tells the eight image types
+apart 99.9\% of the time, accepts 99\% of real test images and refused all 14 everyday photos we tried.
+
+\section{Discussion}
+A leak-free split is the single most important change for small medical-imaging sets. It costs nothing, and it moved
+our lung CT score by 21 points and kidney CT by 9. Published scores near 99\% on IQ-OTH/NCCD, kidney CT and LC25000
+should be read as near-copy recall until they report a group split.
+
+More architecture did not fix the weak modules; more hospitals did. Ensembles, larger inputs and calibration each
+added one or two points. A second free source added 10 points to breast and 9 to lung CT on its original hospital's
+images. The leave-one-hospital-out drops (breast AUC 0.97 to 0.71) show why: a model trained on one hospital learns
+that hospital. A second source can also bring its own shortcut, as the Chest CT-Scan set shows, so per-source scores
+and a shortcut probe should be reported with every merged dataset.
+
+Accuracy is not enough for an app people may trust. Calibrated confidence, a ``not sure'' answer, a wrong-image gate
+and similar training cases let the app say when it should not be believed. These are cheap to add and should be
+standard.
+
+\paragraph{Limitations.} Group splits from image similarity are a proxy: without patient ids, two different-looking
+slices of one patient can fall on both sides. Test sets are small (16 to 312 groups), so single scores carry wide
+intervals. Lung CT still leans on acquisition shortcuts, and its benign class rests on 82 training images. No module
+has been tested prospectively or on raw DICOM; the app is for education and research, not diagnosis. All models were
+trained on a 4-core CPU with short schedules.
+
+\begin{thebibliography}{99}\small
+\bibitem{batchkala2024} G.~Batchkala, B.~Li, J.~Rittscher. Evaluating histopathology foundation models for few-shot
+tissue clustering: LC25000 augmented dataset cleaning. MICCAI DEMI workshop, 2024.
+\bibitem{vangala2026} Vangala et al. Scores that hold, benchmarks that leak: dataset contamination in public
+brain-tumour MRI classification. arXiv:2610.00421, 2026.
+\bibitem{chakir2026} Chakir and Mohssin. Data leakage and cross-dataset generalization in breast ultrasound
+classification. SSRN 7331273, 2026.
+\bibitem{kidney2026} Measuring data leakage in the absence of patient identifiers: a public kidney CT benchmark.
+Zenodo 23101877, 2026.
+\bibitem{iqoth2026} IQ-OTH/NCCD patient-level benchmark. \url{https://github.com/Iraqi-ali/iq-oth-nccd-patient-level-benchmark}, 2026.
+\bibitem{busbra} W.~G\'omez-Flores, M.~J.~Gregorio-Calas, W.~C.~de~A.~Pereira. BUS-BRA: a breast ultrasound dataset
+for assessing computer-aided diagnosis systems. Medical Physics, 2024. doi:10.1002/mp.16812.
+\bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, K.~Q.~Weinberger. On calibration of modern neural networks. ICML, 2017.
+\bibitem{menon2021} A.~K.~Menon et al. Long-tail learning via logit adjustment. ICLR, 2021.
+\bibitem{adebayo2018} J.~Adebayo et al. Sanity checks for saliency maps. NeurIPS, 2018.
+\bibitem{mehrtens2025} Mehrtens, Bucher, Brinker. Pitfalls of conformal predictions for medical image
+classification. arXiv:2506.18162, 2025.
+\end{thebibliography}
+\end{document}

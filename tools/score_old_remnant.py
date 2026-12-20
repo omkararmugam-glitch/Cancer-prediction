@@ -18,7 +18,7 @@ def probs(meta, paths, n):
     out = 0
     for s in members:
         m = build_model(n, arch=s["arch"]); m.load_state_dict(torch.load(old / s["file"], map_location="cpu")); m.eval()
-        tf = make_eval_tf(s.get("img") or 224)
+        tf = make_eval_tf(s.get("img") or 224, s.get("prep"))
         out = out + torch.cat([m(torch.stack([tf(Image.open(DATA / p).convert("RGB")) for p in paths[i:i+32]])).softmax(1) for i in range(0, len(paths), 32)]).numpy()
     return out / len(members)
 

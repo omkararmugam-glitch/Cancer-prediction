@@ -25,7 +25,7 @@ B0 = {"arch": "efficientnet_b0", "img": 224}
 @torch.no_grad()
 def probs_for(key, spec, n_cls, split):
     m = build_model(n_cls, arch=spec["arch"]); m.load_state_dict(torch.load(MODELS / spec["file"], map_location="cpu")); m.eval()
-    tf = make_eval_tf(spec["img"])
+    tf = make_eval_tf(spec["img"], spec.get("prep"))
     rows = list(csv.DictReader(open(SPLITS / f"{key}_{split}.csv")))
     P, Y = [], []
     for i in range(0, len(rows), 32):
@@ -43,9 +43,9 @@ def main():
         base = base["previous"]
     classes, positive = base["classes"], base["positive"]
     pos = [classes.index(c) for c in positive]
-    b0 = {"file": f"{key}.pt", **B0}
+    b0 = {"file": f"{key}.pt", **B0, "prep": base.get("prep")}
     b2_meta = json.loads((MODELS / f"{key}_b2.json").read_text())
-    b2 = {"file": f"{key}_b2.pt", "arch": b2_meta["arch"], "img": b2_meta["img"]}
+    b2 = {"file": f"{key}_b2.pt", "arch": b2_meta["arch"], "img": b2_meta["img"], "prep": b2_meta.get("prep")}
     p0v, yv = probs_for(key, b0, len(classes), "val"); p0t, yt = probs_for(key, b0, len(classes), "test")
     z = np.load(MODELS / f"{key}_b2_probs.npz"); p2v, p2t = z["val"], z["test"]
     assert (z["val_y"] == yv).all() and (z["test_y"] == yt).all()

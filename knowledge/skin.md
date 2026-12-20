@@ -1,6 +1,7 @@
 ---
 module: skin
 title: Skin cancer (melanoma and other malignant skin lesions)
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - American Academy of Dermatology – ABCDEs of melanoma: https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes
   - American Cancer Society – Melanoma causes, risk factors and prevention: https://www.cancer.org/cancer/types/melanoma-skin-cancer/causes-risks-prevention.html

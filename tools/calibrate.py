@@ -85,6 +85,17 @@ def answers(p, disagree, tau):
     return (p.max(1) >= tau) & ~disagree
 
 
+# Rare classes the model almost never predicts get a log-prior boost (logit adjustment, Menon et al. 2021),
+# picked on validation: the boost with the best validation macro-F1; among ties the largest, so the rare class is favoured.
+RARE = {"lung": "Benign"}
+
+
+def boost(p, bias):
+    z = np.log(np.clip(p, 1e-12, 1)) + bias
+    e = np.exp(z - z.max(-1, keepdims=True))
+    return e / e.sum(-1, keepdims=True)
+
+
 def main(keys):
     for key in keys:
         m = meta(key); m.pop("calibration", None)
@@ -98,6 +109,16 @@ def main(keys):
                             **{f"{s}_y": data[s][1] for s in data})
         (Pv, yv, _), (Pt, yt, _) = data["val"], data["test"]
         pv, pt = Pv.mean(0), Pt.mean(0)
+        bias = np.zeros(len(classes))
+        if key in RARE:
+            ci = classes.index(RARE[key]); best = (-1, 0)
+            for b in np.round(np.arange(0, 1.01, 0.05), 2):
+                bb = bias.copy(); bb[ci] = b
+                best = max(best, (round(f1_score(yv, boost(pv, bb).argmax(1), average="macro"), 4), b))
+            bias[ci] = best[1]
+            print(f"{key}: {RARE[key]} boost {best[1]} (val macro-F1 {best[0]})")
+        pt_raw = pt
+        pv, pt = boost(pv, bias), boost(pt, bias)
         dv = (Pv.argmax(2) != Pv[0].argmax(1)).any(0) if len(Pv) > 1 else np.zeros(len(yv), bool)
         dt = (Pt.argmax(2) != Pt[0].argmax(1)).any(0) if len(Pt) > 1 else np.zeros(len(yt), bool)
 
@@ -138,14 +159,14 @@ def main(keys):
             "confusion_matrix": confusion_matrix(yt, yh, labels=range(len(classes))).tolist(),
             "report": classification_report(yt, yh, labels=range(len(classes)), target_names=classes, output_dict=True, zero_division=0),
             "calibration": {
-                "temperature": round(T, 4), "abstain_below": tau, "abstain_if_members_disagree": len(Pv) > 1,
+                "temperature": round(T, 4), "class_bias": [float(b) for b in bias], "abstain_below": tau, "abstain_if_members_disagree": len(Pv) > 1,
                 "val_error_full": round(float(err_full), 4),
-                "test_ece_before": round(ece(pt, yt), 4), "test_ece_after": round(ece(ct, yt), 4),
-                "test_brier_before": round(brier(pt, yt), 4), "test_brier_after": round(brier(ct, yt), 4),
-                "test_nll_before": round(nll(pt, yt), 4), "test_nll_after": round(nll(ct, yt), 4),
+                "test_ece_before": round(ece(pt_raw, yt), 4), "test_ece_after": round(ece(ct, yt), 4),
+                "test_brier_before": round(brier(pt_raw, yt), 4), "test_brier_after": round(brier(ct, yt), 4),
+                "test_nll_before": round(nll(pt_raw, yt), 4), "test_nll_after": round(nll(ct, yt), 4),
                 "test_coverage": round(float(a_t.mean()), 4),
                 "test_accuracy_when_answering": round(float((yh[a_t] == yt[a_t]).mean()), 4) if a_t.any() else None,
-                "reliability_after": reliability(ct, yt), "reliability_before": reliability(pt, yt),
+                "reliability_after": reliability(ct, yt), "reliability_before": reliability(pt_raw, yt),
                 "risk_coverage": curve,
             },
         })

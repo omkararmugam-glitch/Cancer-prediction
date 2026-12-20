@@ -55,7 +55,7 @@ def main():
         for sp in meta.get("members") or [{"file": f"{key}.pt", "arch": "efficientnet_b0", "img": 224}]:
             m = build_model(len(classes), arch=sp["arch"])
             m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))
-            members.append((m.eval(), make_eval_tf(sp["img"])))
+            members.append((m.eval(), make_eval_tf(sp["img"], sp.get("prep"))))
         thr = meta.get("threshold", 0.5)
         by_name = {c.lower().replace(" ", "_"): c for c in classes}
         per_class = defaultdict(lambda: [0, 0])

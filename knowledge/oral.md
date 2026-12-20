@@ -1,6 +1,7 @@
 ---
 module: oral
 title: Oral (mouth) cancer and pre-cancerous lesions
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - NHS – Causes of mouth cancer: https://www.nhs.uk/conditions/mouth-cancer/causes/
   - Mayo Clinic – Leukoplakia: https://www.mayoclinic.org/diseases-conditions/leukoplakia/symptoms-causes/syc-20354405

@@ -1,10 +1,12 @@
 ---
 module: breast
 title: Breast masses on ultrasound (benign, malignant, normal)
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - National Cancer Institute – Benign and precancerous breast lumps and conditions: https://www.cancer.gov/types/breast/causes-risk-factors/benign-breast-lumps
   - American Cancer Society – Non-cancerous breast conditions: https://www.cancer.org/cancer/types/breast-cancer/non-cancerous-breast-conditions.html
   - Mayo Clinic – Suspicious breast lumps: https://www.mayoclinic.org/diseases-conditions/suspicious-breast-lumps/symptoms-causes/syc-20352786
+  - US Preventive Services Task Force – Breast cancer screening (2024): https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening
   - American Cancer Society – Understanding your mammogram report: https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms/understanding-your-mammogram-report.html
 ---
 ## Malignant breast mass: what it means
@@ -21,7 +23,7 @@ Most breast lumps are not cancer. Common benign findings are fibroadenomas (smoo
 
 ## Normal breast ultrasound
 Tags: normal
-A "normal" result means no mass was detected in this image. Continue routine breast awareness and screening appropriate to your age and risk (for many women, regular mammograms from age 40–50 onward), and see a doctor about any new lump, skin dimpling, nipple change, discharge or persistent pain, even after a normal scan.
+A "normal" result means no mass was detected in this image. Continue routine breast awareness and screening appropriate to your age and risk (the US Preventive Services Task Force, 2024, advises a mammogram every 2 years from age 40 to 74 for women at average risk; national programmes differ, so ask your doctor), and see a doctor about any new lump, skin dimpling, nipple change, discharge or persistent pain, even after a normal scan.
 
 ## Breast mass: recommended next steps
 Tags: malignant benign recommendation next steps diagnosis treatment

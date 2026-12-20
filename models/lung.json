@@ -25,16 +25,16 @@
  "n_train": 1521,
  "n_val": 190,
  "n_test": 190,
- "test_accuracy": 0.9052631578947369,
- "test_macro_f1": 0.6513844203958272,
- "test_cancer_auc": 0.9908982983775227,
- "test_cancer_sensitivity": 0.9624060150375939,
+ "test_accuracy": 0.9157894736842105,
+ "test_macro_f1": 0.7967399346723694,
+ "test_cancer_auc": 0.9911621158158553,
+ "test_cancer_sensitivity": 0.9548872180451128,
  "test_cancer_specificity": 1.0,
  "confusion_matrix": [
   [
-   1,
+   7,
    0,
-   9
+   3
   ],
   [
    0,
@@ -42,41 +42,41 @@
    5
   ],
   [
-   2,
-   2,
-   43
+   7,
+   1,
+   39
   ]
  ],
  "report": {
   "Benign": {
-   "precision": 0.3333333333333333,
-   "recall": 0.1,
-   "f1-score": 0.15384615384615385,
+   "precision": 0.5,
+   "recall": 0.7,
+   "f1-score": 0.5833333333333334,
    "support": 10.0
   },
   "Malignant": {
-   "precision": 0.9846153846153847,
+   "precision": 0.9922480620155039,
    "recall": 0.9624060150375939,
-   "f1-score": 0.973384030418251,
+   "f1-score": 0.9770992366412213,
    "support": 133.0
   },
   "Normal": {
-   "precision": 0.7543859649122807,
-   "recall": 0.9148936170212766,
-   "f1-score": 0.8269230769230769,
+   "precision": 0.8297872340425532,
+   "recall": 0.8297872340425532,
+   "f1-score": 0.8297872340425532,
    "support": 47.0
   },
-  "accuracy": 0.9052631578947369,
+  "accuracy": 0.9157894736842105,
   "macro avg": {
-   "precision": 0.6907782276203328,
-   "recall": 0.6590998773529568,
-   "f1-score": 0.6513844203958272,
+   "precision": 0.7740117653526856,
+   "recall": 0.8307310830267157,
+   "f1-score": 0.7967399346723694,
    "support": 190.0
   },
   "weighted avg": {
-   "precision": 0.8933858938845091,
-   "recall": 0.9052631578947369,
-   "f1-score": 0.8940206431551239,
+   "precision": 0.9261525907792738,
+   "recall": 0.9157894736842105,
+   "f1-score": 0.9199343779295568,
    "support": 190.0
   }
  },
@@ -300,58 +300,84 @@
  },
  "test_ci": {
   "accuracy_95ci": [
-   0.8095,
-   0.973
+   0.8195,
+   0.9867
   ],
   "cancer_auc_95ci": [
-   0.9628,
+   0.9646,
    1.0
   ],
   "test_groups": 96
  },
+ "test_by_source": {
+  "Chest CT-Scan images": {
+   "images": 88,
+   "accuracy": 1.0,
+   "cancer_auc": 1.0,
+   "sensitivity": 0.9873,
+   "specificity": 1.0
+  },
+  "IQ-OTH/NCCD (Iraq)": {
+   "images": 102,
+   "accuracy": 0.8431,
+   "cancer_auc": 0.9765,
+   "sensitivity": 0.9074,
+   "specificity": 1.0
+  }
+ },
  "calibration": {
-  "temperature": 0.5761,
+  "temperature": 0.515,
+  "class_bias": [
+   0.3,
+   0.0,
+   0.0
+  ],
   "abstain_below": 0.5,
   "abstain_if_members_disagree": true,
   "val_error_full": 0.0474,
   "test_ece_before": 0.2036,
-  "test_ece_after": 0.0833,
+  "test_ece_after": 0.1036,
   "test_brier_before": 0.1922,
-  "test_brier_after": 0.1305,
+  "test_brier_after": 0.1402,
   "test_nll_before": 0.4093,
-  "test_nll_after": 0.2994,
+  "test_nll_after": 0.3302,
   "test_coverage": 0.8368,
   "test_accuracy_when_answering": 0.9748,
   "reliability_after": [
    {
-    "confidence": 0.4163,
-    "accuracy": 0.6,
-    "n": 5
+    "confidence": 0.3685,
+    "accuracy": 0.0,
+    "n": 3
    },
    {
-    "confidence": 0.5334,
-    "accuracy": 0.4167,
-    "n": 12
-   },
-   {
-    "confidence": 0.629,
+    "confidence": 0.4577,
     "accuracy": 0.4,
     "n": 5
    },
    {
-    "confidence": 0.7624,
-    "accuracy": 0.8889,
-    "n": 9
+    "confidence": 0.5429,
+    "accuracy": 0.625,
+    "n": 8
    },
    {
-    "confidence": 0.8737,
-    "accuracy": 0.9831,
-    "n": 59
+    "confidence": 0.6503,
+    "accuracy": 0.7692,
+    "n": 13
+   },
+   {
+    "confidence": 0.7603,
+    "accuracy": 1.0,
+    "n": 12
+   },
+   {
+    "confidence": 0.8679,
+    "accuracy": 0.9867,
+    "n": 75
    },
    {
     "confidence": 0.9355,
-    "accuracy": 0.9697,
-    "n": 99
+    "accuracy": 0.9595,
+    "n": 74
    }
   ],
   "reliability_before": [
@@ -524,157 +550,157 @@
    },
    {
     "cutoff": 0.66,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.67,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.68,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.69,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.7,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.71,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.72,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8316,
+    "accuracy": 0.9747
    },
    {
     "cutoff": 0.73,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8263,
+    "accuracy": 0.9745
    },
    {
     "cutoff": 0.74,
-    "coverage": 0.8368,
-    "accuracy": 0.9748
+    "coverage": 0.8211,
+    "accuracy": 0.9744
    },
    {
     "cutoff": 0.75,
-    "coverage": 0.8316,
-    "accuracy": 0.9747
+    "coverage": 0.8211,
+    "accuracy": 0.9744
    },
    {
     "cutoff": 0.76,
-    "coverage": 0.8316,
-    "accuracy": 0.9747
-   },
-   {
-    "cutoff": 0.77,
-    "coverage": 0.8316,
-    "accuracy": 0.9747
-   },
-   {
-    "cutoff": 0.78,
-    "coverage": 0.8211,
-    "accuracy": 0.9744
-   },
-   {
-    "cutoff": 0.79,
-    "coverage": 0.8211,
-    "accuracy": 0.9744
-   },
-   {
-    "cutoff": 0.8,
-    "coverage": 0.8211,
-    "accuracy": 0.9744
-   },
-   {
-    "cutoff": 0.81,
-    "coverage": 0.8158,
-    "accuracy": 0.9742
-   },
-   {
-    "cutoff": 0.82,
     "coverage": 0.8105,
     "accuracy": 0.974
    },
    {
-    "cutoff": 0.83,
+    "cutoff": 0.77,
+    "coverage": 0.8105,
+    "accuracy": 0.974
+   },
+   {
+    "cutoff": 0.78,
+    "coverage": 0.8053,
+    "accuracy": 0.9739
+   },
+   {
+    "cutoff": 0.79,
     "coverage": 0.8,
     "accuracy": 0.9737
    },
    {
-    "cutoff": 0.84,
-    "coverage": 0.7895,
-    "accuracy": 0.9733
+    "cutoff": 0.8,
+    "coverage": 0.7842,
+    "accuracy": 0.9732
    },
    {
-    "cutoff": 0.85,
+    "cutoff": 0.81,
     "coverage": 0.7789,
     "accuracy": 0.973
    },
    {
-    "cutoff": 0.86,
+    "cutoff": 0.82,
+    "coverage": 0.7632,
+    "accuracy": 0.9724
+   },
+   {
+    "cutoff": 0.83,
     "coverage": 0.7579,
     "accuracy": 0.9722
    },
    {
-    "cutoff": 0.87,
+    "cutoff": 0.84,
     "coverage": 0.7263,
     "accuracy": 0.9783
    },
    {
+    "cutoff": 0.85,
+    "coverage": 0.7105,
+    "accuracy": 0.9778
+   },
+   {
+    "cutoff": 0.86,
+    "coverage": 0.6632,
+    "accuracy": 0.9762
+   },
+   {
+    "cutoff": 0.87,
+    "coverage": 0.6053,
+    "accuracy": 0.9739
+   },
+   {
     "cutoff": 0.88,
-    "coverage": 0.6842,
-    "accuracy": 0.9769
+    "coverage": 0.5158,
+    "accuracy": 0.9694
    },
    {
     "cutoff": 0.89,
-    "coverage": 0.6263,
-    "accuracy": 0.9748
+    "coverage": 0.4579,
+    "accuracy": 0.9655
    },
    {
     "cutoff": 0.9,
-    "coverage": 0.5211,
-    "accuracy": 0.9697
+    "coverage": 0.3895,
+    "accuracy": 0.9595
    },
    {
     "cutoff": 0.91,
-    "coverage": 0.4211,
-    "accuracy": 0.9625
+    "coverage": 0.3,
+    "accuracy": 0.9649
    },
    {
     "cutoff": 0.92,
-    "coverage": 0.3579,
-    "accuracy": 0.9559
+    "coverage": 0.2316,
+    "accuracy": 0.9545
    },
    {
     "cutoff": 0.93,
-    "coverage": 0.2421,
-    "accuracy": 0.9565
-   },
-   {
-    "cutoff": 0.94,
     "coverage": 0.1526,
     "accuracy": 0.931
    },
    {
+    "cutoff": 0.94,
+    "coverage": 0.1263,
+    "accuracy": 0.9167
+   },
+   {
     "cutoff": 0.95,
-    "coverage": 0.1211,
-    "accuracy": 0.913
+    "coverage": 0.0842,
+    "accuracy": 1.0
    },
    {
     "cutoff": 0.96,
-    "coverage": 0.0842,
+    "coverage": 0.0789,
     "accuracy": 1.0
    },
    {
@@ -693,21 +719,5 @@
     "accuracy": 1.0
    }
   ]
- },
- "test_by_source": {
-  "Chest CT-Scan images": {
-   "images": 88,
-   "accuracy": 1.0,
-   "cancer_auc": 1.0,
-   "sensitivity": 1.0,
-   "specificity": 1.0
-  },
-  "IQ-OTH/NCCD (Iraq)": {
-   "images": 102,
-   "accuracy": 0.8235,
-   "cancer_auc": 0.9757,
-   "sensitivity": 0.9074,
-   "specificity": 1.0
-  }
  }
 }

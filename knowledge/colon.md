@@ -1,6 +1,7 @@
 ---
 module: colon_histo
 title: Colon cancer (colorectal adenocarcinoma) on tissue slides
+reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - American Cancer Society – Colorectal cancer risk factors: https://www.cancer.org/cancer/types/colon-rectal-cancer/causes-risks-prevention/risk-factors.html
   - National Cancer Institute – Screening tests to detect colorectal cancer and polyps: https://www.cancer.gov/types/colorectal/screening-fact-sheet

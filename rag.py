@@ -106,6 +106,7 @@ class Chunk:
     tags: list[str]
     text: str
     sources: list[tuple[str, str]] = field(default_factory=list)  # (name, url)
+    reviewed: str = ""  # "" until a clinician signs off the file: "Dr Name, YYYY-MM-DD"
 
     @property
     def search_text(self) -> str:
@@ -121,13 +122,15 @@ def _parse(path: Path) -> list[Chunk]:
     title = re.search(r"^title:\s*(.+)$", meta, re.M)
     title = title.group(1).strip() if title else path.stem
     sources = [(n.strip(), u.strip()) for n, u in re.findall(r"^\s*-\s*(.+?):\s*(https?://\S+)\s*$", meta, re.M)]
+    rev = re.search(r"^reviewed_by:\s*(.*?)\s*(#.*)?$", meta, re.M)
+    reviewed = rev.group(1).strip().strip('"') if rev else ""
     chunks = []
     for sec in re.split(r"^## ", body, flags=re.M)[1:]:
         heading, _, rest = sec.partition("\n")
         tags_m = re.match(r"\s*Tags:\s*(.+)\n", rest)
         tags = tags_m.group(1).lower().split() if tags_m else []
         text = rest[tags_m.end():].strip() if tags_m else rest.strip()
-        chunks.append(Chunk(modules, title, heading.strip(), tags, text, sources))
+        chunks.append(Chunk(modules, title, heading.strip(), tags, text, sources, reviewed))
     return chunks
 
 

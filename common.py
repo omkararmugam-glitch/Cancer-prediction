@@ -6,20 +6,33 @@ from config import IMG_SIZE
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 ARCH = "efficientnet_b0"
 
-def make_eval_tf(size=IMG_SIZE):
-    return T.Compose([T.Resize((size, size)), T.ToTensor(), T.Normalize(MEAN, STD)])
+class Equalize:
+    """Grey-level histogram equalisation. Used for lung CT, where the classes came from collections with
+    different brightness and windowing: equalising makes the model blind to those global intensity cues."""
+
+    def __call__(self, im):
+        from PIL import ImageOps
+        return ImageOps.equalize(im.convert("L")).convert("RGB")
+
+
+PREP = {None: [], "equalize": [Equalize()]}
+
+
+def make_eval_tf(size=IMG_SIZE, prep=None):
+    return T.Compose([*PREP[prep], T.Resize((size, size)), T.ToTensor(), T.Normalize(MEAN, STD)])
 
 
 eval_tf = make_eval_tf()
 
 
-def train_tf(key, size=IMG_SIZE):
+def train_tf(key, size=IMG_SIZE, prep=None):
     flips = [T.RandomHorizontalFlip()]
     if key in ("skin", "lung_histo", "colon_histo"):  # no canonical orientation
         flips += [T.RandomVerticalFlip(), T.RandomRotation(90)]
     else:
         flips += [T.RandomRotation(12)]
     return T.Compose([
+        *PREP[prep],
         T.RandomResizedCrop(size, scale=(0.75, 1.0), ratio=(0.9, 1.1)),
         *flips,
         T.ColorJitter(0.2, 0.2, 0.15 if key in ("skin", "oral", "lung_histo", "colon_histo") else 0.0, 0.03 if key.endswith("histo") else 0.0),

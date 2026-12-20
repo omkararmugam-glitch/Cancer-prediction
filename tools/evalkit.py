@@ -29,7 +29,7 @@ def members(key, m=None):
     for s in specs:
         net = build_model(len(m["classes"]), arch=s["arch"])
         net.load_state_dict(torch.load(MODELS / s["file"], map_location="cpu"))
-        out.append((net.eval().to(memory_format=torch.channels_last), make_eval_tf(s.get("img") or 224)))
+        out.append((net.eval().to(memory_format=torch.channels_last), make_eval_tf(s.get("img") or 224, s.get("prep"))))
     return out
 
 

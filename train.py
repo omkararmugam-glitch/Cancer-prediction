@@ -44,17 +44,25 @@ def main():
     ap.add_argument("--arch", default="efficientnet_b0")
     ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--tag", default="", help="suffix for output files, e.g. _b2 (keeps the existing model)")
+    ap.add_argument("--prep", default=None, choices=["equalize"], help="extra preprocessing, stored in the model json")
+    ap.add_argument("--balance", action="store_true",
+                    help="draw training batches class-balanced (WeightedRandomSampler) instead of weighting the loss")
     ap.add_argument("--splits", default=None, help="split files to use instead of splits/{module}_*.csv, e.g. cv/lung_f0")
     a = ap.parse_args()
     m = MODULES[a.module]; classes = list(m["dirs"])
     # workers stay alive only for the training loader: 3 persistent loaders x 3 workers ran out of memory with B2
     mk = lambda s, tf, sh: torch.utils.data.DataLoader(DS(a.splits or a.module, s, tf), a.bs, shuffle=sh,
                                                        num_workers=3 if sh else 2, persistent_workers=sh)
-    etf = make_eval_tf(a.img)
-    tr, va, te = mk("train", train_tf(a.module, a.img), True), mk("val", etf, False), mk("test", etf, False)
+    etf = make_eval_tf(a.img, a.prep)
+    tr, va, te = mk("train", train_tf(a.module, a.img, a.prep), True), mk("val", etf, False), mk("test", etf, False)
 
     counts = np.bincount([y for _, y in tr.dataset.rows], minlength=len(classes))
     w = torch.tensor(counts.sum() / (len(classes) * counts), dtype=torch.float32)  # balance rare classes
+    if a.balance:  # rare classes are seen more often, with fresh augmentations each time, instead of weighted
+        sw = [1.0 / counts[y] for _, y in tr.dataset.rows]
+        sampler = torch.utils.data.WeightedRandomSampler(sw, len(sw), replacement=True)
+        tr = torch.utils.data.DataLoader(tr.dataset, a.bs, sampler=sampler, num_workers=3, persistent_workers=True)
+        w = None
     model = build_model(len(classes), a.weights, a.arch).to(memory_format=torch.channels_last)  # ~1.4x faster on CPU
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(tr), pct_start=0.15)
@@ -79,7 +87,7 @@ def main():
     pos = [classes.index(c) for c in m["positive"]]
     ybin, pbin = np.isin(y, pos), p[:, pos].sum(1)
     metrics = {
-        "arch": a.arch, "img": a.img, "classes": classes, "positive": m["positive"],
+        "arch": a.arch, "img": a.img, "prep": a.prep, "classes": classes, "positive": m["positive"],
         "n_train": len(tr.dataset), "n_val": len(va.dataset), "n_test": len(te.dataset),
         "test_accuracy": accuracy_score(y, yh), "test_macro_f1": f1_score(y, yh, average="macro"),
         "test_cancer_auc": roc_auc_score(ybin, pbin),
