@@ -619,20 +619,20 @@
    "macro_f1": 0.9267,
    "cancer_auc": 0.9667
   },
-  "added_after_random_split": 1875,
-  "images": 2654,
-  "groups": 1679,
-  "largest_group": 7,
+  "added_after_random_split": 2554,
+  "images": 3333,
+  "groups": 1717,
+  "largest_group": 39,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": "BUS-BRA patient ids",
+  "published_groups": "BUS-BRA and BUS-UCLM patient ids",
   "old_test_with_near_copy_in_train": 0.2911,
   "old_test_sharing_group_with_train": 0.2911,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 2123,
-   "val": 265,
-   "test": 266
+   "train": 2667,
+   "val": 333,
+   "test": 333
   },
   "old_test_clean": [
    "breast_raw/data/clean/benign/benign (170).png",

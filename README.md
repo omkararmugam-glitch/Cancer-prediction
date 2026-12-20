@@ -47,7 +47,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
 | Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **87.8%** | 85.0%–90.5% | 0.954 | 97.7% | 70.4% | 0.25 | 539 (520) |
-| Breast cancer (ultrasound) | B2 + B0 | 91.1% | 91.1% (n=56) | **84.6%** | 78.9%–89.8% | 0.935 | 86.4% | 89.2% | 0.35 | 266 (164) |
+| Breast cancer (ultrasound) | B0 + B0 (standard + strong augmentation) | 91.1% | 91.1% (n=56) | **84.1%** | 77.7%–89.8% | 0.914 | 84.4% | 84.4% | 0.20 | 333 (175) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
@@ -60,7 +60,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
 | Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.028 → 0.025 | 75.0% | 95.5% |
-| Breast cancer (ultrasound) | 2654 | 1679 | 29.1% | 0.111 → 0.070 | 88.0% | 88.5% |
+| Breast cancer (ultrasound) | 3333 | 1717 | 29.1% | 0.057 → 0.051 | 73.3% | 91.8% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
@@ -72,7 +72,7 @@ So this project now evaluates the way a clinic would see it:
 | Module | 5-fold group CV accuracy | Macro F1 | Cancer AUC | Images |
 |---|---|---|---|---|
 | Lung cancer (CT) | 84.1% ± 7.6% | 63.5% ± 8.4% | 0.993 ± 0.006 | 1901 |
-| Breast cancer (ultrasound) | 83.2% ± 1.4% | 79.3% ± 2.4% | 0.906 ± 0.021 | 2654 |
+| Breast cancer (ultrasound) | 83.2% ± 1.4% | 79.3% ± 2.4% | 0.906 ± 0.021 | 2654 (before BUS-UCLM was added; not re-run) |
 | Oral cancer (mouth photo) | 78.7% ± 3.5% | 66.2% ± 5.4% | 0.970 ± 0.021 | 592 |
 
 **Scores per hospital / data source** (`tools/per_source.py`, same test split as above)
@@ -81,8 +81,9 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 84.3% | 0.977 | 90.7% | 100.0% |
 | Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
-| Breast cancer (ultrasound) | BUSI (Egypt) | 93 | 77.4% | 0.973 | 100.0% | 79.4% |
-| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 173 | 88.4% | 0.928 | 78.4% | 94.3% |
+| Breast cancer (ultrasound) | BUSI (Egypt) | 77 | 79.2% | 0.938 | 78.3% | 87.0% |
+| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 196 | 89.3% | 0.959 | 96.3% | 78.9% |
+| Breast cancer (ultrasound) | BUS-UCLM (Spain) | 60 | 73.3% | 0.804 | 46.2% | 97.9% |
 | Brain tumor (MRI) | Original brain MRI set (mostly T1 contrast) | 291 | 95.2% | 0.994 | 97.7% | 97.2% |
 | Brain tumor (MRI) | Bahawal Victoria Hospital, Pakistan (T2) | 140 | 90.7% | – | 100.0% | – |
 | Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 88.4% | 0.938 | 97.3% | 62.3% |
@@ -167,7 +168,7 @@ images removed first; nothing was tuned on these):
 | Brain MRI | [Brain Tumor MRI Dataset](https://zenodo.org/records/12735702) test folder (Nickparvar; mostly the figshare set from China) | 855 | **98.6%** | 0.990 | 93.7% |
 | Colon tissue | [CRC-VAL-HE-7K](https://zenodo.org/records/1214456) (Kather 2019, Germany), tumour vs normal mucosa | 1,974 | **96.0%** | 0.984 | 99.2% |
 | Skin | [MED-NODE](https://github.com/JungleHippo/melanoma-image-classification) clinical photos, melanoma vs naevus (UMCG, Netherlands) | 170 | **73.5%** | 0.850 | 87.8% |
-| Breast ultrasound | [Sichuan Cancer Hospital](https://zenodo.org/records/25126723) (China), benign vs malignant | 496 | **72.2%** | 0.794 | 84.6% |
+| Breast ultrasound | [Sichuan Cancer Hospital](https://zenodo.org/records/25126723) (China), benign vs malignant | 496 | **72.2%** (71.8% after round 3) | 0.794 (0.835 after round 3) | 84.6% (84.1%) |
 
 Brain and colon hold up on new data. 456 of the 1,311 brain images were near-copies of our own and were removed;
 on the 343 images least like any training image (64×64 correlation below 0.75) the brain model still scores
@@ -176,6 +177,22 @@ drop 12 to 15 points: on MED-NODE the model catches 96% of melanomas but calls m
 Sichuan scans it misreads about half of the benign masses. These two need data from more hospitals before
 they can be trusted outside the sets they learned from. No openly downloadable new set was found for kidney CT,
 lung CT, lung tissue or oral photos.
+
+### Round 3: chasing 95% on skin and breast (Dec 2026)
+
+Goal: 95% on a hospital never trained on. Breast added BUS-UCLM (Spain, 683 scans, grouped by patient id) and skin
+added Derm7pt (1,002 dermoscopy images, Italy). Each was trained twice, with the usual and with much stronger
+augmentation (wider crops, colour, blur, grey, erasing; `train.py --strong`), and `tools/pick_variant.py` chose
+standard, strong or their average on **validation only**. Sichuan (breast) and MED-NODE (skin) stayed untouched.
+
+| Module | Never-seen test | Before | After round 3 | Kept? |
+|---|---|---|---|---|
+| Breast | Sichuan Cancer Hospital, 496 scans | 72.2%, AUC 0.794 | 71.8%, AUC 0.835 (cancer found 91%, benign correct 54%) | Yes: better AUC, more hospitals |
+| Skin | MED-NODE, 170 clinical photos | 73.5%, AUC 0.850 | 72.9%, AUC 0.820; our own test fell 87.8% → 84.7% | **No**: previous skin model restored |
+
+Neither reached 95%, and more data from the same kinds of sources barely moved them. What would help most:
+many more hospitals per module (for example the restricted camp and hospital sets listed above), and per-hospital
+threshold calibration done on a small labelled sample from each new hospital before use.
 
 ## Trust features in the app
 
@@ -201,7 +218,7 @@ lung CT, lung tissue or oral photos.
 |---|---|---|---|---|
 | Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
 | Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 87% | 50% | -0.06 |
-| Breast cancer (ultrasound) | 43% (p75, p25, height) | 72% | 33% | 0.24 |
+| Breast cancer (ultrasound) | 53% (p75, b_mean, height) | 84% | 33% | -0.12 |
 | Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
 | Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
 | Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |

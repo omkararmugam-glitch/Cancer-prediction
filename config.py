@@ -44,13 +44,13 @@ MODULES = {
         "modality": "Breast ultrasound image",
         "dirs": {
             # second hospital: BUS-BRA (Brazil, 1,064 patients; benign and malignant only)
-            "Benign": ["breast_raw/data/clean/benign", "busbra_raw/benign"],
-            "Malignant": ["breast_raw/data/clean/malignant", "busbra_raw/malignant"],
-            "Normal": ["breast_raw/data/clean/normal"],
+            "Benign": ["breast_raw/data/clean/benign", "busbra_raw/benign", "busuclm_raw/benign"],
+            "Malignant": ["breast_raw/data/clean/malignant", "busbra_raw/malignant", "busuclm_raw/malignant"],
+            "Normal": ["breast_raw/data/clean/normal", "busuclm_raw/normal"],
         },
         "positive": ["Malignant"],
         "source": "BUSI – Breast Ultrasound Images Dataset (Al-Dhabyani et al., 2020, Egypt), via https://github.com/ristonestorovic1989/busi-breast-cancer-ai, "
-                  "plus BUS-BRA (Gómez-Flores et al., 2024, Brazil, MIT-style licence in licenses/BUSBRA_LICENSE.txt, cite doi:10.1002/mp.16812), via https://zenodo.org/records/8231412",
+                  "plus BUS-BRA (Gómez-Flores et al., 2024, Brazil, MIT-style licence in licenses/BUSBRA_LICENSE.txt, cite doi:10.1002/mp.16812), via https://zenodo.org/records/8231412, plus BUS-UCLM (Spain, CC BY 4.0, Vallez et al. 2025), via https://github.com/Knightrider16/ResNet50_BUS-UCLM",
         "about": "Classifies a breast ultrasound image as normal, benign mass or malignant mass.",
     },
     "lung": {

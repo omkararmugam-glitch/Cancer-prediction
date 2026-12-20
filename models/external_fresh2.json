@@ -37,25 +37,25 @@
   "url": "https://zenodo.org/records/25126723",
   "images": 496,
   "removed_as_near_copies_of_ours": 0,
-  "accuracy": 0.7218,
+  "accuracy": 0.7177,
   "per_class": {
    "Benign": {
     "images": 188,
-    "correct": 0.5319
+    "correct": 0.5745
    },
    "Malignant": {
     "images": 308,
-    "correct": 0.8377
+    "correct": 0.8052
    }
   },
-  "answered": 0.6895,
-  "accuracy_when_answered": 0.7953,
+  "answered": 0.6069,
+  "accuracy_when_answered": 0.8306,
   "gate_accepts": 0.9738,
-  "internal_test_accuracy": 0.8459,
-  "cancer_auc": 0.7936,
-  "sensitivity": 0.8701,
+  "internal_test_accuracy": 0.8408,
+  "cancer_auc": 0.8352,
+  "sensitivity": 0.9091,
   "specificity": 0.5426,
-  "internal_cancer_auc": 0.9347
+  "internal_cancer_auc": 0.9139
  },
  "skin": {
   "dataset": "MED-NODE clinical photos (UMCG, Netherlands)",

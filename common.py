@@ -25,7 +25,18 @@ def make_eval_tf(size=IMG_SIZE, prep=None):
 eval_tf = make_eval_tf()
 
 
-def train_tf(key, size=IMG_SIZE, prep=None):
+def train_tf(key, size=IMG_SIZE, prep=None, strong=False):
+    if strong:  # domain-generalisation augmentation: other scanners, cameras, stains and zoom levels
+        flips = [T.RandomHorizontalFlip()]
+        flips += [T.RandomVerticalFlip(), T.RandomRotation(90)] if key in ("skin", "lung_histo", "colon_histo") else [T.RandomRotation(15)]
+        return T.Compose([
+            *PREP[prep],
+            T.RandomResizedCrop(size, scale=(0.4, 1.0), ratio=(0.8, 1.25)), *flips,
+            T.RandomApply([T.ColorJitter(0.4, 0.4, 0.35 if key != "breast" else 0.0, 0.06 if key != "breast" else 0.0)], p=0.8),
+            T.RandomGrayscale(0.1 if key != "breast" else 0.0),
+            T.RandomApply([T.GaussianBlur(5, (0.1, 2.0))], p=0.3), T.RandomAdjustSharpness(2, p=0.3),
+            T.ToTensor(), T.Normalize(MEAN, STD), T.RandomErasing(p=0.25, scale=(0.02, 0.15)),
+        ])
     flips = [T.RandomHorizontalFlip()]
     if key in ("skin", "lung_histo", "colon_histo"):  # no canonical orientation
         flips += [T.RandomVerticalFlip(), T.RandomRotation(90)]

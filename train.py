@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--arch", default="efficientnet_b0")
     ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--tag", default="", help="suffix for output files, e.g. _b2 (keeps the existing model)")
+    ap.add_argument("--strong", action="store_true", help="stronger augmentation for unseen scanners/cameras")
     ap.add_argument("--prep", default=None, choices=["equalize"], help="extra preprocessing, stored in the model json")
     ap.add_argument("--balance", action="store_true",
                     help="draw training batches class-balanced (WeightedRandomSampler) instead of weighting the loss")
@@ -54,7 +55,7 @@ def main():
     mk = lambda s, tf, sh: torch.utils.data.DataLoader(DS(a.splits or a.module, s, tf), a.bs, shuffle=sh,
                                                        num_workers=3 if sh else 2, persistent_workers=sh)
     etf = make_eval_tf(a.img, a.prep)
-    tr, va, te = mk("train", train_tf(a.module, a.img, a.prep), True), mk("val", etf, False), mk("test", etf, False)
+    tr, va, te = mk("train", train_tf(a.module, a.img, a.prep, a.strong), True), mk("val", etf, False), mk("test", etf, False)
 
     counts = np.bincount([y for _, y in tr.dataset.rows], minlength=len(classes))
     w = torch.tensor(counts.sum() / (len(classes) * counts), dtype=torch.float32)  # balance rare classes
@@ -87,7 +88,7 @@ def main():
     pos = [classes.index(c) for c in m["positive"]]
     ybin, pbin = np.isin(y, pos), p[:, pos].sum(1)
     metrics = {
-        "arch": a.arch, "img": a.img, "prep": a.prep, "classes": classes, "positive": m["positive"],
+        "arch": a.arch, "img": a.img, "prep": a.prep, "strong_aug": a.strong, "classes": classes, "positive": m["positive"],
         "n_train": len(tr.dataset), "n_val": len(va.dataset), "n_test": len(te.dataset),
         "test_accuracy": accuracy_score(y, yh), "test_macro_f1": f1_score(y, yh, average="macro"),
         "test_cancer_auc": roc_auc_score(ybin, pbin),
