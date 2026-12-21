@@ -265,6 +265,9 @@ were not usable: they are hosted on Hugging Face or Google Drive, which this bui
 | Skin, B0 (before) | 0.872 | 87.8% | 73.5% (AUC 0.85) | 54.4% (AUC 0.74) | 54.6% (AUC 0.71) | |
 | Skin, **B2** | **0.890** | **90.2%** | **76.5%** (AUC 0.88) | **55.4%** (AUC 0.71) | **67.8%** (AUC 0.76) | **Yes** |
 
+| Breast, 3 × B0 (shipped) | 0.820 | 78.6% | | | | |
+| Breast, 3 × B0 + B2 averaged | 0.821 | 77.1% | Sichuan 76.2% (AUC 0.855, was 76.0% / 0.851) | Poland 65.5% (AUC 0.848, was 64.3% / 0.834) | | No: gain within noise, 36 MB more |
+
 The B2 skin model is better on validation, on our own test and on all three unseen sets by accuracy (AUC is a
 little lower on SD-198). SD-198 stays weak: its photos are wide clinical shots of mostly Asian skin, unlike any
 training source.
