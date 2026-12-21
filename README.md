@@ -46,7 +46,7 @@ So this project now evaluates the way a clinic would see it:
 | Module | Model | Old random split | Old model, leak-free part of old test | **New group split** | 95% CI (group bootstrap) | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images (groups) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
-| Skin cancer (dermoscopy) | B0 | 90.3% | 89.7% (n=311) | **87.8%** | 85.0%–90.5% | 0.954 | 97.7% | 70.4% | 0.25 | 539 (520) |
+| Skin cancer (dermoscopy) | B2 (288 px) | 90.3% | 89.7% (n=311) | **90.2%** | 87.5%–92.8% | 0.958 | 97.0% | 69.2% | 0.20 | 539 (520) |
 | Breast cancer (ultrasound) | 3 × B0 (standard, strong augmentation, EMA + MixUp) | 91.1% | 91.1% (n=56) | **78.6%** | 73.4%–83.3% | 0.900 | 81.4% | 80.5% | 0.20 | 420 (193) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
@@ -59,7 +59,7 @@ So this project now evaluates the way a clinic would see it:
 | Module | Images | Near-copy groups | Old test images with a near-copy in training | Calibration error before → after | Answers given | Accuracy when answering |
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
-| Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.028 → 0.025 | 75.0% | 95.5% |
+| Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.041 → 0.037 | 77.5% | 95.0% |
 | Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.052 → 0.055 | 76.2% | 86.9% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
@@ -87,8 +87,8 @@ So this project now evaluates the way a clinic would see it:
 | Breast cancer (ultrasound) | BCMID (Alexandria, Egypt) | 77 | 55.8% | 0.825 | 94.7% | 53.4% |
 | Brain tumor (MRI) | Original brain MRI set (mostly T1 contrast) | 291 | 95.2% | 0.994 | 97.7% | 97.2% |
 | Brain tumor (MRI) | Bahawal Victoria Hospital, Pakistan (T2) | 140 | 90.7% | – | 100.0% | – |
-| Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 88.4% | 0.938 | 97.3% | 62.3% |
-| Skin cancer (dermoscopy) | ISIC dermoscopy | 332 | 87.4% | 0.962 | 98.0% | 73.2% |
+| Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 90.8% | 0.954 | 98.0% | 65.6% |
+| Skin cancer (dermoscopy) | ISIC dermoscopy | 332 | 89.8% | 0.955 | 96.1% | 70.4% |
 | Colon cancer (histopathology) | IRCCS Istituto Tumori Bari (Italy) | 198 | 98.5% | 1.000 | 100.0% | 96.9% |
 | Colon cancer (histopathology) | LC25000 (USA) | 200 | 100.0% | 1.000 | 100.0% | 100.0% |
 | Oral cancer (mouth photo) | Original oral photo set | 53 | 73.6% | 1.000 | 100.0% | 100.0% |
@@ -254,6 +254,21 @@ so the shipped skin model was kept. Shipping it anyway would have meant trusting
 evidence we have about new hospitals; choosing between the two after seeing unseen scores is disclosed here, and
 it means those three sets are no longer fully unseen for skin.
 
+### Round 7: a bigger network (Dec 2026)
+
+Skin and breast were retrained as EfficientNet-B2 at 288 px (9M parameters, 36 MB; skin with weight averaging,
+breast with weight averaging and MixUp). Medical-pretrained backbones (dermatology or radiology foundation models)
+were not usable: they are hosted on Hugging Face or Google Drive, which this build environment blocks.
+
+| Module | Validation macro F1 | Our test | MED-NODE | SD-198 | Derm7pt | Shipped? |
+|---|---|---|---|---|---|---|
+| Skin, B0 (before) | 0.872 | 87.8% | 73.5% (AUC 0.85) | 54.4% (AUC 0.74) | 54.6% (AUC 0.71) | |
+| Skin, **B2** | **0.890** | **90.2%** | **76.5%** (AUC 0.88) | **55.4%** (AUC 0.71) | **67.8%** (AUC 0.76) | **Yes** |
+
+The B2 skin model is better on validation, on our own test and on all three unseen sets by accuracy (AUC is a
+little lower on SD-198). SD-198 stays weak: its photos are wide clinical shots of mostly Asian skin, unlike any
+training source.
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
@@ -277,7 +292,7 @@ it means those three sets are no longer fully unseen for skin.
 | Module | Shortcut probe (20 image statistics), balanced accuracy | CNN balanced accuracy | Chance | Grad-CAM rank correlation after randomising last layers |
 |---|---|---|---|---|
 | Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
-| Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 87% | 50% | -0.06 |
+| Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 90% | 50% | 0.24 |
 | Breast cancer (ultrasound) | 52% (height, p75, b_std) | 80% | 33% | -0.10 |
 | Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
 | Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |

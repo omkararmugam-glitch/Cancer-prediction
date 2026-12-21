@@ -62,25 +62,25 @@
   "url": "https://github.com/JungleHippo/melanoma-image-classification",
   "images": 170,
   "removed_as_near_copies_of_ours": 0,
-  "accuracy": 0.7353,
+  "accuracy": 0.7647,
   "per_class": {
    "Benign": {
     "images": 100,
-    "correct": 0.65
+    "correct": 0.68
    },
    "Malignant": {
     "images": 70,
-    "correct": 0.8571
+    "correct": 0.8857
    }
   },
-  "answered": 0.4765,
-  "accuracy_when_answered": 0.8395,
+  "answered": 0.6059,
+  "accuracy_when_answered": 0.8738,
   "gate_accepts": 0.9471,
-  "internal_test_accuracy": 0.8776,
-  "cancer_auc": 0.8497,
-  "sensitivity": 0.9571,
-  "specificity": 0.37,
-  "internal_cancer_auc": 0.9543
+  "internal_test_accuracy": 0.9017,
+  "cancer_auc": 0.8799,
+  "sensitivity": 0.9714,
+  "specificity": 0.44,
+  "internal_cancer_auc": 0.9576
  },
  "colon_histo": {
   "dataset": "CRC-VAL-HE-7K colorectal tiles (Kather 2019, Germany)",

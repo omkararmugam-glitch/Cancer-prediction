@@ -18,7 +18,7 @@
  "skin": {
   "shortcut": {
    "probe_balanced_accuracy": 0.7176,
-   "model_balanced_accuracy": 0.8724,
+   "model_balanced_accuracy": 0.9003,
    "chance": 0.5,
    "top_features": [
     "g_mean",
@@ -27,7 +27,7 @@
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.0608,
+   "randomisation_rank_correlation": 0.2441,
    "images": 20
   }
  },
