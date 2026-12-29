@@ -167,7 +167,7 @@ def performance_extras():
                                     "Cancer AUC": "–" if v["cancer_auc"] is None else f"{v['cancer_auc']:.3f}",
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
-    for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key)):
+    for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key), report("external_fresh3.json").get(key)):
         if not fresh:
             continue
         st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")

@@ -116,17 +116,17 @@
  },
  "oral": {
   "shortcut": {
-   "probe_balanced_accuracy": 0.6667,
-   "model_balanced_accuracy": 0.5714,
+   "probe_balanced_accuracy": 0.7034,
+   "model_balanced_accuracy": 0.8184,
    "chance": 0.3333,
    "top_features": [
-    "file_kb",
-    "is_png",
-    "edges"
+    "aspect",
+    "edges",
+    "height"
    ]
   },
   "gradcam": {
-   "randomisation_rank_correlation": -0.2041,
+   "randomisation_rank_correlation": 0.0426,
    "images": 20
   }
  }

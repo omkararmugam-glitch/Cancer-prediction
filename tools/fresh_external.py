@@ -59,6 +59,18 @@ SETS2 = {
              "classes": {"Malignant": ["mn/complete_mednode_dataset/melanoma"], "Benign": ["mn/complete_mednode_dataset/naevus"]}},
 }
 
+# Round 8 (Dec 29 2026). BUSI-WHU stays unseen (models/external_fresh3.json). The oral photos joined training afterwards, so
+# their score with the older model is kept in models/external_fresh3_before.json; don't score the current oral model on them.
+SETS3 = {
+    "breast": {"name": "BUSI-WHU breast ultrasound (Wuhan, China)", "url": "https://zenodo.org/records/23558392",
+               "classes": {"Benign": ["whu_sorted/benign"], "Malignant": ["whu_sorted/malignant"]}},
+    "oral": {"name": "Oral mucosal disease photos (Yu et al., China; 1,348 expert-labelled images)",
+             "url": "https://huggingface.co/datasets/HRruiH/Dataset-of-oral-mucosal-diseases",
+             "classes": {"Normal": ["oralmd_small/Normal"], "Oral cancer": ["oralmd_small/OCA"],
+                         # leukoplakia, lichen planus and submucous fibrosis are WHO oral potentially malignant disorders
+                         "Pre-cancer": ["oralmd_small/OLK", "oralmd_small/OLP", "oralmd_small/OSF"]}},
+}
+
 
 def files(root, d):
     p = root / d
@@ -119,5 +131,7 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] == "--round2":  # python tools/fresh_external.py --round2 ROOT [module ...]
         main(args[1], args[2:] or None, SETS2, "external_fresh2.json")
+    elif args and args[0] == "--round3":
+        main(args[1], args[2:] or None, SETS3, "external_fresh3.json")
     else:
         main(args[0] if args else "/home/user/ext_data/new", args[1:] or None)

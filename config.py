@@ -118,12 +118,14 @@ MODULES = {
         "modality": "Clinical photo of the oral cavity",
         "dirs": {
             # second source: oral cancer lips/tongue photos (zenodo 11371663, CC BY 4.0; cancer vs healthy only)
-            "Normal": ["oral_raw/Content_3class_new/normal", "oralz_raw/healthy"],
-            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer", "oralz_raw/cancer"],
-            "Pre-cancer": ["oral_raw/Content_3class_new/pre_cancer"],
+            "Normal": ["oral_raw/Content_3class_new/normal", "oralz_raw/healthy", "oralmd_raw/Normal"],
+            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer", "oralz_raw/cancer", "oralmd_raw/OCA"],
+            # third source: oral mucosal disease photos (Yu et al., China); leukoplakia, lichen planus and
+            # submucous fibrosis are oral potentially malignant disorders, so they count as pre-cancer
+            "Pre-cancer": ["oral_raw/Content_3class_new/pre_cancer", "oralmd_raw/OLK", "oralmd_raw/OLP", "oralmd_raw/OSF"],
         },
         "positive": ["Oral cancer", "Pre-cancer"],
-        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification, plus lips/tongue photos (CC BY 4.0), via https://zenodo.org/records/11371663",
+        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification, plus lips/tongue photos (CC BY 4.0), via https://zenodo.org/records/11371663, plus oral mucosal disease photos (Yu et al.) via https://huggingface.co/datasets/HRruiH/Dataset-of-oral-mucosal-diseases",
         "about": "Classifies a mouth photo as normal, pre-cancerous lesion or oral cancer. Pre-cancer counts towards the alert.",
     },
 }

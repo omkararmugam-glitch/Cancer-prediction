@@ -1,0 +1,31 @@
+{
+ "oral": {
+  "dataset": "Oral mucosal disease photos (Yu et al., China; 1,348 expert-labelled images)",
+  "url": "https://huggingface.co/datasets/HRruiH/Dataset-of-oral-mucosal-diseases",
+  "images": 1319,
+  "removed_as_near_copies_of_ours": 29,
+  "accuracy": 0.4155,
+  "per_class": {
+   "Normal": {
+    "images": 286,
+    "correct": 0.486
+   },
+   "Oral cancer": {
+    "images": 248,
+    "correct": 0.8105
+   },
+   "Pre-cancer": {
+    "images": 785,
+    "correct": 0.265
+   }
+  },
+  "answered": 0.2684,
+  "accuracy_when_answered": 0.4463,
+  "gate_accepts": 0.7983,
+  "internal_test_accuracy": 0.75,
+  "cancer_auc": 0.7935,
+  "sensitivity": 0.9022,
+  "specificity": 0.4231,
+  "internal_cancer_auc": 1.0
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "breast": {
+  "dataset": "BUSI-WHU breast ultrasound (Wuhan, China)",
+  "url": "https://zenodo.org/records/23558392",
+  "images": 927,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.63,
+  "per_class": {
+   "Benign": {
+    "images": 560,
+    "correct": 0.5964
+   },
+   "Malignant": {
+    "images": 367,
+    "correct": 0.6812
+   }
+  },
+  "answered": 0.6106,
+  "accuracy_when_answered": 0.735,
+  "gate_accepts": 0.9957,
+  "internal_test_accuracy": 0.7857,
+  "cancer_auc": 0.7815,
+  "sensitivity": 0.8338,
+  "specificity": 0.5232,
+  "internal_cancer_auc": 0.9002
+ }
+}

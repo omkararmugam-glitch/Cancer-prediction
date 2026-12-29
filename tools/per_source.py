@@ -17,7 +17,8 @@ NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images"
          "bvh_raw": "Bahawal Victoria Hospital, Pakistan (T2)", "skin_raw": "ISIC dermoscopy",
          "fitz_raw": "Fitzpatrick17k clinical photos", "lc25000_raw": "LC25000 (USA)",
          "bari_raw": "IRCCS Istituto Tumori Bari (Italy)", "oral_raw": "Original oral photo set",
-         "oralz_raw": "Oral lips/tongue photos (Zenodo)"}
+         "oralz_raw": "Oral lips/tongue photos (Zenodo)",
+         "whu_raw": "BUSI-WHU (Wuhan, China)", "oralmd_raw": "Oral mucosal disease photos (China, Hugging Face)"}
 
 for key in sys.argv[1:]:
     m = meta(key); pos = positives(key, m)

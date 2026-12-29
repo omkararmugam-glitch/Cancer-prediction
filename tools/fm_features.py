@@ -14,13 +14,24 @@ import csv
 
 W = Path(__file__).resolve().parents[2] / "fm"
 import os
-FM = os.environ.get("FM", "b16")  # b16 (86M params), s16 (22M) or ti16 (5.7M)
-ARCH = {"b16": "vit_base_patch16_224", "s16": "vit_small_patch16_224", "ti16": "vit_tiny_patch16_224"}[FM]
+FM = os.environ.get("FM", "b16")  # b16 (86M params), s16 (22M), ti16 (5.7M), dinov2s (22M) or bmc (BiomedCLIP image tower, 86M)
+ARCH = {"b16": "vit_base_patch16_224", "s16": "vit_small_patch16_224", "ti16": "vit_tiny_patch16_224",
+        "dinov2s": "vit_small_patch14_dinov2", "bmc": "vit_base_patch16_224"}[FM]
 OUT = Path(__file__).resolve().parents[2] / "work" / ("fm" if FM == "b16" else f"fm_{FM}")
-TF = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize([0.5] * 3, [0.5] * 3)])
+TF = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize(*{"dinov2s": ([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+                                 "bmc": ([0.48145466, 0.4578275, 0.40821073], [0.26862954, 0.26130258, 0.27577711])}.get(FM, ([0.5] * 3, [0.5] * 3)))])
 
 
 def model():
+    if FM == "dinov2s":  # huggingface.co/timm/vit_small_patch14_dinov2.lvd142m (Apache-2.0)
+        from safetensors.torch import load_file
+        from timm.models.vision_transformer import checkpoint_filter_fn  # resizes the position grid from 518 to 224 px
+        m = timm.create_model(ARCH, pretrained=False, num_classes=0, img_size=224)
+        m.load_state_dict(checkpoint_filter_fn(load_file(W / "dinov2_s.safetensors"), m)); return m.eval()
+    if FM == "bmc":  # huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224 (MIT), image tower only
+        sd = torch.load(W / "biomedclip.bin", map_location="cpu", weights_only=True); k = "visual.trunk."
+        m = timm.create_model(ARCH, pretrained=False, num_classes=0)
+        m.load_state_dict({n[len(k):]: v for n, v in sd.items() if n.startswith(k)}); return m.eval()
     m = timm.create_model(ARCH, pretrained=False, num_classes=0)
     m.load_state_dict(torch.load(W / f"vit_{FM}_i21k.pt", map_location="cpu")); return m.eval()
 

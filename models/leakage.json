@@ -873,20 +873,20 @@
    "macro_f1": 0.6121,
    "cancer_auc": 1.0
   },
-  "added_after_random_split": 126,
-  "images": 592,
-  "groups": 554,
-  "largest_group": 3,
+  "added_after_random_split": 1445,
+  "images": 1911,
+  "groups": 653,
+  "largest_group": 33,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": null,
+  "published_groups": "runs of 10 neighbouring file numbers (oral mucosal disease photos)",
   "old_test_with_near_copy_in_train": 0.1042,
   "old_test_sharing_group_with_train": 0.1042,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 473,
-   "val": 59,
-   "test": 60
+   "train": 1529,
+   "val": 191,
+   "test": 191
   },
   "old_test_clean": [
    "oral_raw/Content_3class_new/normal/normal.234.jpeg",

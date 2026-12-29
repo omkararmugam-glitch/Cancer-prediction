@@ -56,7 +56,19 @@ def external_links(key, paths):
         # BUS-UCLM file names start with a patient code (ALWI_000.png): one group per patient
         tag.update({i: ("busuclm", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "busuclm_raw" in p})
         tag.update({i: ("bcmid", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "bcmid_raw" in p})
-        ext_name = "BUS-BRA, BUS-UCLM and BCMID patient ids"
+        # BUSI-WHU: 10076-1 ... 10076-5 are one patient; plain numbers (00349) carry no id, but neighbours are often
+        # the same lesion, so runs of 10 numbers stay together
+        for i, p in enumerate(paths):
+            if "whu_raw" in p:
+                s = Path(p).stem
+                tag[i] = ("whu", s.split("-")[0]) if "-" in s else ("whu-run", int(s) // 10)
+        ext_name = "BUS-BRA, BUS-UCLM, BCMID and BUSI-WHU patient ids (or runs of neighbouring file numbers)"
+    elif key == "oral":  # no patient ids; neighbouring numbers (2-101, 2-102) are often one patient: runs of 10 stay together
+        for i, p in enumerate(paths):
+            if "oralmd_raw" in p:
+                c, n = Path(p).stem.split("-")[:2]
+                tag[i] = ("oralmd", c, int(n) // 10)
+        ext_name = "runs of 10 neighbouring file numbers (oral mucosal disease photos)"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():
