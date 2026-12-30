@@ -6,7 +6,7 @@ Eight computer-vision models, one Streamlit app:
 |---|---|---|---|
 | 🧠 Brain tumor | MRI slice | Glioma, Meningioma, Pituitary, No tumor | Brain Tumor Classification (MRI), S. Bhuvaji et al. |
 | 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset ("Skin Cancer: Malignant vs Benign") |
-| 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | BUSI (Al-Dhabyani et al., 2020, Egypt) + BUS-BRA (Gómez-Flores et al., 2024, Brazil) |
+| 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | Whole scan: BUSI (Al-Dhabyani et al., 2020, Egypt), BUS-BRA (Gómez-Flores et al., 2024, Brazil), BUS-UCLM (Spain), BCMID (Egypt). Zoomed-in lump: the same plus BUS-CoT (ultrasoundcases.info and case-report scans) and US3M (Harbin, China) |
 | 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD (Iraq) + Chest CT-Scan images (cancer vs normal) |
 | 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022), 1,000/class |
 | 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class |
@@ -47,7 +47,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
 | Skin cancer (dermoscopy) | B2 (288 px) | 90.3% | 89.7% (n=311) | **90.2%** | 87.5%–92.8% | 0.958 | 97.0% | 69.2% | 0.20 | 539 (520) |
-| Breast cancer (ultrasound) | 3 × B0 (standard, strong augmentation, EMA + MixUp) | 91.1% | 91.1% (n=56) | **78.6%** | 73.4%–83.3% | 0.900 | 81.4% | 80.5% | 0.20 | 420 (193) |
+| Breast cancer (ultrasound) | 3 × B0 on the whole scan + lump finder + 2 × B0 zoomed in | 91.1% | 91.1% (n=56) | **79.0%** | 73.4%–83.7% | 0.907 | 85.6% | 80.1% | 0.20 | 420 (193) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
@@ -60,7 +60,7 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
 | Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.041 → 0.037 | 77.5% | 95.0% |
-| Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.052 → 0.055 | 76.2% | 86.9% |
+| Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.040 → 0.049 | 81.9% | 86.1% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
@@ -81,10 +81,10 @@ So this project now evaluates the way a clinic would see it:
 |---|---|---|---|---|---|---|
 | Lung cancer (CT) | IQ-OTH/NCCD (Iraq) | 102 | 84.3% | 0.977 | 90.7% | 100.0% |
 | Lung cancer (CT) | Chest CT-Scan images | 88 | 100.0% | 1.000 | 100.0% | 100.0% |
-| Breast cancer (ultrasound) | BUSI (Egypt) | 61 | 91.8% | 0.989 | 95.0% | 87.8% |
-| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 186 | 85.0% | 0.898 | 78.3% | 82.5% |
-| Breast cancer (ultrasound) | BUS-UCLM (Spain) | 96 | 76.0% | 0.917 | 63.2% | 93.5% |
-| Breast cancer (ultrasound) | BCMID (Alexandria, Egypt) | 77 | 55.8% | 0.825 | 94.7% | 53.4% |
+| Breast cancer (ultrasound) | BUSI (Egypt) | 61 | 85.2% | 0.982 | 95.0% | 90.2% |
+| Breast cancer (ultrasound) | BUS-BRA (Brazil) | 186 | 86.0% | 0.919 | 86.7% | 82.5% |
+| Breast cancer (ultrasound) | BUS-UCLM (Spain) | 96 | 76.0% | 0.884 | 63.2% | 93.5% |
+| Breast cancer (ultrasound) | BCMID (Alexandria, Egypt) | 77 | 61.0% | 0.858 | 94.7% | 50.0% |
 | Brain tumor (MRI) | Original brain MRI set (mostly T1 contrast) | 291 | 95.2% | 0.994 | 97.7% | 97.2% |
 | Brain tumor (MRI) | Bahawal Victoria Hospital, Pakistan (T2) | 140 | 90.7% | – | 100.0% | – |
 | Skin cancer (dermoscopy) | Fitzpatrick17k clinical photos | 207 | 90.8% | 0.954 | 98.0% | 65.6% |
@@ -329,6 +329,30 @@ University Hospital (all via [BUS-CoT](https://www.kaggle.com/datasets/sabast/bu
 
 It learned its new sources but gave no overall gain on hospitals neither model knows, and it clears fewer harmless lumps in Wuhan (30% vs 52%).
 Skipped: request-only sets re-uploaded to Kaggle (Sri Lanka oral photos, UDIAT), and HiSBreast (Vietnam), whose labels describe the patient, not the scan.
+
+### Round 10: find the lump, then zoom in (Dec 30, 2026)
+
+New hospitals were the weak spot, and adding data or bigger networks had not helped. The breast module now works in two steps (`lump.py`,
+training code in `tools/lump_training/`): a **lump finder** marks the lump, then two EfficientNet-B0 networks judge benign vs malignant on the
+zoomed-in square. That opinion is averaged with the existing whole-scan networks, which still decide whether there is a lump at all.
+
+- Lump finder: trained on outlined scans from BUS-BRA and BUS-UCLM; on validation scans it finds 97% of outlined lumps (Dice 0.88).
+- Zoom networks: 7,286 scans from seven sources. BUET (Dhaka) and Thammasat (Thailand), 549 scans, were kept out of training and used
+  with the validation split to choose the mix: 76.7% → 80.3% there.
+
+| Never-seen hospital | Scans | Whole scan only | **With zoom (shipped)** |
+|---|---|---|---|
+| Sichuan, China | 496 | 76.0% (AUC 0.851) | **77.4%** (0.876) |
+| BrEaST, Poland | 252 | 64.3% (0.834) | **66.3%** (0.859) |
+| BUSI-WHU, Wuhan, China | 927 | 63.0% (0.782) | **66.5%** (0.807) |
+| Average of the three | 1,675 | 67.8% (0.822) | **70.1%** (0.846) |
+
+The average gain is +2.3 points (95% interval 1.1 to 3.5, resampling scans, not patients). These three sets have been scored in earlier rounds, so they are
+unseen in training but not a one-time test. Our own test moved 78.6% → 79.0%, which is within noise, and the 30 demo scans went from 23 to 22 right.
+When the model answers instead of saying "not sure", it is right on 85% (Sichuan), 77% (Poland) and 77% (Wuhan). **The 90% goal is not met for breast.**
+Tried and left out: using the finder to correct "Normal" answers (no gain on held-out scans). A pixel check at a coarser size also found
+94 training scans that resemble validation or test scans; the ones viewed were mostly the same machine's screen layout, but at least one BUSI pair looks like the same lump.
+All 94 were kept out of the zoom training; the whole-scan networks were trained with them.
 
 ## Trust features in the app
 

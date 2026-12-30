@@ -52,6 +52,10 @@ def main():
         meta = json.loads((MODELS / f"{key}.json").read_text())
         classes, positive = meta["classes"], meta["positive"]
         members = []
+        zoom = None
+        if meta.get("zoom"):
+            from lump import Zoom
+            zoom = Zoom(meta["zoom"])
         for sp in meta.get("members") or [{"file": f"{key}.pt", "arch": "efficientnet_b0", "img": 224}]:
             m = build_model(len(classes), arch=sp["arch"])
             m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))
@@ -63,7 +67,10 @@ def main():
         for cdir in sorted(p for p in folder.iterdir() if p.is_dir()):
             true = by_name[cdir.name]
             for f in sorted(cdir.iterdir()):
-                probs = trust.decide(APP["predict"](members, APP["read_upload"](Upload(f)), not a.no_tta), meta)[0]
+                img = APP["read_upload"](Upload(f)); mp = APP["predict"](members, img, not a.no_tta)
+                if zoom is not None:  # breast: same lump-finder step as the app
+                    mp = zoom.blend(mp, float(zoom.read([img])[0][0]))
+                probs = trust.decide(mp, meta)[0]
                 pred = classes[int(probs.argmax())]
                 risk = float(sum(probs[classes.index(c)] for c in positive))
                 per_class[true][0] += pred == true; per_class[true][1] += 1

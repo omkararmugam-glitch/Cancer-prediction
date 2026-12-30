@@ -4,24 +4,24 @@
   "url": "https://zenodo.org/records/23558392",
   "images": 927,
   "removed_as_near_copies_of_ours": 0,
-  "accuracy": 0.63,
+  "accuracy": 0.6645,
   "per_class": {
    "Benign": {
     "images": 560,
-    "correct": 0.5964
+    "correct": 0.6446
    },
    "Malignant": {
     "images": 367,
-    "correct": 0.6812
+    "correct": 0.6948
    }
   },
-  "answered": 0.6106,
-  "accuracy_when_answered": 0.735,
-  "gate_accepts": 0.9957,
-  "internal_test_accuracy": 0.7857,
-  "cancer_auc": 0.7815,
-  "sensitivity": 0.8338,
-  "specificity": 0.5232,
-  "internal_cancer_auc": 0.9002
+  "answered": 0.6494,
+  "accuracy_when_answered": 0.7674,
+  "gate_accepts": 0.9989,
+  "internal_test_accuracy": 0.7905,
+  "cancer_auc": 0.8066,
+  "sensitivity": 0.8556,
+  "specificity": 0.5179,
+  "internal_cancer_auc": 0.9065
  }
 }

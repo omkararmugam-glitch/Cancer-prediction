@@ -49,7 +49,7 @@ MODULES = {
             "Normal": ["breast_raw/data/clean/normal", "busuclm_raw/normal", "bcmid_raw/normal"],
         },
         "positive": ["Malignant"],
-        "source": "BUSI – Breast Ultrasound Images Dataset (Al-Dhabyani et al., 2020, Egypt), via https://github.com/ristonestorovic1989/busi-breast-cancer-ai, "
+        "source": "BUSI – Breast Ultrasound Images Dataset (Al-Dhabyani et al., 2020, Egypt), via https://github.com/ristonestorovic1989/busi-breast-cancer-ai, ; zoomed-in lump networks also trained on BUS-CoT (ultrasoundcases.info and case-report scans) and US3M (Harbin, China)"
                   "plus BUS-BRA (Gómez-Flores et al., 2024, Brazil, MIT-style licence in licenses/BUSBRA_LICENSE.txt, cite doi:10.1002/mp.16812), via https://zenodo.org/records/8231412, plus BUS-UCLM (Spain, CC BY 4.0, Vallez et al. 2025), via https://github.com/Knightrider16/ResNet50_BUS-UCLM, plus BCMID ultrasound (Ayady Almostakbal Hospital, Alexandria, Egypt; CC BY 4.0; patient-level pathology labels), via https://zenodo.org/records/19402690",
         "about": "Classifies a breast ultrasound image as normal, benign mass or malignant mass.",
     },

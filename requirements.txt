@@ -6,6 +6,7 @@ timm>=1.0
 streamlit>=1.46
 altair>=5
 scikit-learn>=1.4
+scipy>=1.11
 opencv-python-headless>=4.9
 pandas
 numpy

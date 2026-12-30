@@ -63,6 +63,16 @@ def report(name):
     return trust.json_or_empty(name)
 
 
+@st.cache_resource(show_spinner="Loading lump finder…")
+def zoom_reader(key):
+    """Breast only: finds the lump and judges it zoomed in (lump.py)."""
+    spec = json.loads((MODELS / f"{key}.json").read_text()).get("zoom")
+    if not spec:
+        return None
+    from lump import Zoom
+    return Zoom(spec)
+
+
 def available():
     return [k for k in MODULES if (MODELS / f"{k}.pt").exists() and (MODELS / f"{k}.json").exists()]
 
@@ -438,6 +448,10 @@ with tab_an:
                                 "Cancer probability": None, "Flag": "🚫 Not analysed"})
                 continue
         member_probs = predict(members, img, tta)
+        zoom = zoom_reader(key); lump_view = None
+        if zoom is not None:
+            mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, float(mal[0]))
+            lump_view = boxes[0]
         probs, unsure, why = trust.decide(member_probs, meta)
         i = int(probs.argmax()); pred = classes[i]
         risk = float(sum(probs[classes.index(c)] for c in positive))
@@ -454,6 +468,10 @@ with tab_an:
             cam = gradcam(cam_model, cam_tf(img).unsqueeze(0), i)
             cam_img = overlay(np.array(img), cam)
             b.image(cam_img, caption=f"Grad-CAM for “{pred}”", width="stretch")
+        if lump_view is not None and pred != "Normal" and lump_view[3] >= 0.5:
+            cx, cy, s, _ = lump_view; r = 0.7 * s
+            b.image(img.crop((max(0, round(cx - r)), max(0, round(cy - r)), min(img.width, round(cx + r)), min(img.height, round(cy + r)))),
+                    caption="Lump the model found and zoomed in on. If this is the wrong spot, don't trust the answer.", width="stretch")
         with c:
             if flagged:
                 st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
