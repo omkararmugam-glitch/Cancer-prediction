@@ -4,6 +4,7 @@ title: Oral (mouth) cancer and pre-cancerous lesions
 reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
   - NHS – Causes of mouth cancer: https://www.nhs.uk/conditions/mouth-cancer/causes/
+  - NHS – Mouth ulcers: https://www.nhs.uk/conditions/mouth-ulcers/
   - Mayo Clinic – Leukoplakia: https://www.mayoclinic.org/diseases-conditions/leukoplakia/symptoms-causes/syc-20354405
   - National Cancer Institute – Oral cavity cancer prevention: https://www.cancer.gov/types/head-and-neck/patient/oral-prevention-pdq
   - American Cancer Society – Oral cavity and oropharyngeal cancer: https://www.cancer.org/cancer/types/oral-cavity-and-oropharyngeal-cancer.html
@@ -35,6 +36,14 @@ Stop all tobacco and areca nut / paan / gutka use (ask about cessation support a
 ## Oral: which specialist to consult
 Tags: oral cancer pre-cancer normal specialist doctor consult
 Start with a dentist or an oral medicine specialist; an ENT (ear, nose and throat) doctor is also suitable. Confirmed oral cancer is treated by a head and neck cancer team: an oral and maxillofacial or head and neck surgeon, a radiation oncologist and a medical oncologist.
+
+## Benign mouth ulcer: what it means
+Tags: benign ulcer aphthous canker sore
+A benign ulcer is a sore in the mouth that is not cancer. Common causes are biting the cheek, badly fitting dentures or braces, a sharp tooth, burns from hot food, stress or tiredness, hormonal changes, low iron or vitamins, some medicines and stopping smoking. Most clear up on their own within one to two weeks.
+
+## Benign mouth ulcer: recommended next steps
+Tags: benign ulcer aphthous recommendation next steps
+Use a soft toothbrush, eat softer foods and avoid very spicy, salty, acidic or hot food; a pharmacist can suggest a mouthwash or pain relief. See a dentist or doctor if the ulcer lasts longer than 3 weeks, is bigger than usual or near the back of the throat, bleeds, or becomes more painful and red. A long-lasting ulcer is sometimes a sign of mouth cancer, so a photo result of "benign ulcer" does not replace that check.
 
 ## Normal mouth photo
 Tags: normal

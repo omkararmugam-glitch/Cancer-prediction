@@ -1,0 +1,37 @@
+{
+ "note": "Alert only: cancer or pre-cancer vs harmless. Karnataka was never trained on; PhotoMOCI and OralTriD joined training after the \"before\" score.",
+ "karnataka_after": {
+  "images": 313,
+  "suspicious": 148,
+  "auc": 0.8531,
+  "sens": 0.9459,
+  "spec": 0.4788,
+  "alert_acc": 0.6997
+ },
+ "before_round9_model": {
+  "PhotoMOCI Italy": {
+   "images": 669,
+   "suspicious": 219,
+   "auc": 0.7331,
+   "sens": 0.9909,
+   "spec": 0.0467,
+   "alert_acc": 0.3558
+  },
+  "OralTriD": {
+   "images": 806,
+   "suspicious": 579,
+   "auc": 0.7141,
+   "sens": 0.9896,
+   "spec": 0.1101,
+   "alert_acc": 0.7419
+  },
+  "Karnataka India": {
+   "images": 313,
+   "suspicious": 148,
+   "auc": 0.7811,
+   "sens": 0.9459,
+   "spec": 0.3515,
+   "alert_acc": 0.6326
+  }
+ }
+}

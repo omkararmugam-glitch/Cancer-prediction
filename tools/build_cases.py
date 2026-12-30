@@ -16,6 +16,7 @@ import numpy as np
 import torch
 
 from evalkit import MODELS, MODULES, load_image, members, split_rows
+from config import NO_REDISTRIBUTE  # noqa: E402  (evalkit puts the repo on the path)
 
 PER_MODULE, THUMB = 500, 112
 
@@ -34,7 +35,7 @@ def main(keys):
     rng = np.random.default_rng(0)
     for key in keys:
         net, tf = members(key)[0]
-        rows = split_rows(key, "train")
+        rows = [r for r in split_rows(key, "train") if not str(r[0]).startswith(NO_REDISTRIBUTE)]
         y = np.array([l for _, l in rows])
         share = PER_MODULE / len(rows)
         pick = np.concatenate([rng.choice(np.flatnonzero(y == c), min((y == c).sum(), max(1, round((y == c).sum() * share))), replace=False)

@@ -11,7 +11,7 @@ Eight computer-vision models, one Streamlit app:
 | 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022), 1,000/class |
 | 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class |
 | 🧫 Colon cancer | H&E histopathology | Adenocarcinoma, Benign | LC25000, 1,000/class |
-| 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Normal | Hospital oral-cavity photos (Shaz-5/oral-cancer-classification) + lips/tongue photos (Zenodo) + oral mucosal disease photos (Yu et al., China) |
+| 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Benign ulcer, Normal | Shaz-5/oral-cancer-classification + lips/tongue photos (Zenodo) + oral mucosal disease photos (Yu et al., China) + PhotoMOCI (Italy, CC BY-ND) + OralTriD (CC BY) |
 
 Each model is an **EfficientNet** (B0, or B2/B0+B2 ensembles for brain, breast and lung CT) pretrained on ImageNet and fine-tuned on its dataset
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
@@ -52,7 +52,7 @@ So this project now evaluates the way a clinic would see it:
 | Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
 | Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
 | Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **99.2%** | 98.2%–100.0% | 1.000 | 100.0% | 98.5% | 0.50 | 398 (248) |
-| Oral cancer (mouth photo) | B0 | 75.0% | 74.4% (n=43) | **84.3%** | 76.1%–90.5% | 0.963 | 95.4% | 93.3% | 0.50 | 191 (63) |
+| Oral cancer (mouth photo) | B0 + B0 | 75.0% | 74.4% (n=43) | **83.9%** | 75.9%–89.7% | 0.983 | 91.5% | 95.1% | 0.50 | 304 (101) |
 
 **Leakage, calibration and "not sure" answers (test split)**
 
@@ -65,7 +65,7 @@ So this project now evaluates the way a clinic would see it:
 | Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
 | Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
 | Colon cancer (histopathology) | 3980 | 2488 | 94.5% | 0.029 → 0.006 | 99.5% | 99.5% |
-| Oral cancer (mouth photo) | 1911 | 653 | 10.4% | 0.079 → 0.069 | 97.4% | 84.4% |
+| Oral cancer (mouth photo) | 3331 | 991 | 10.4% | 0.076 → 0.060 | 75.0% | 93.9% |
 
 **5-fold group cross-validation for the small datasets** (`tools/group_cv.py`, EfficientNet-B0, every image tested once; lung CT and breast 8 epochs on both sources, oral 12 on both oral sources)
 
@@ -91,9 +91,11 @@ So this project now evaluates the way a clinic would see it:
 | Skin cancer (dermoscopy) | ISIC dermoscopy | 332 | 89.8% | 0.955 | 96.1% | 70.4% |
 | Colon cancer (histopathology) | IRCCS Istituto Tumori Bari (Italy) | 198 | 98.5% | 1.000 | 100.0% | 96.9% |
 | Colon cancer (histopathology) | LC25000 (USA) | 200 | 100.0% | 1.000 | 100.0% | 100.0% |
-| Oral cancer (mouth photo) | Original oral photo set | 49 | 77.5% | 0.936 | 88.2% | 90.6% |
-| Oral cancer (mouth photo) | Oral mucosal disease photos (China, Hugging Face) | 135 | 86.7% | 0.991 | 96.3% | 96.3% |
-| Oral cancer (mouth photo) | Oral lips/tongue photos (Zenodo) | 7 | 85.7% | 1.000 | 100.0% | 100.0% |
+| Oral cancer (mouth photo) | Original oral photo set | 45 | 73.3% | 1.000 | 100.0% | 100.0% |
+| Oral cancer (mouth photo) | Oral mucosal disease photos (China, Hugging Face) | 104 | 74.0% | 0.975 | 85.1% | 96.7% |
+| Oral cancer (mouth photo) | OralTriD lesion photos | 98 | 94.9% | 0.985 | 95.5% | 90.0% |
+| Oral cancer (mouth photo) | Oral lips/tongue photos (Zenodo) | 12 | 75.0% | 0.861 | 66.7% | 83.3% |
+| Oral cancer (mouth photo) | PhotoMOCI (Palermo, Italy) | 45 | 95.6% | 0.982 | 100.0% | 93.9% |
 
 **Outside-hospital tests** (`tools/external_test.py`). Lung CT and breast are *leave-one-hospital-out*: the old single-source model (IQ-OTH only, BUSI only) scored on the second source before it was merged into training.
 
@@ -120,7 +122,7 @@ lung CT number is the IQ-OTH part alone: **84.3%** (was 75.5% before the second 
 almost never predicted it (1 of 10 test cases). A log-prior boost for that class, chosen on validation
 (`RARE` in `tools/calibrate.py`), now catches 7 of 10 and lifts macro F1 from 0.60 to 0.80. Retraining with
 class-balanced sampling and equalised images scored worse on validation, so it was not kept.
-Oral photos rose from 75.0% (60 test images) to 84.3% (191 test images) after 1,348 clinic and phone photos from China were added (round 8); the two test sets differ, so the gain is approximate. With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
+Oral photos score 83.9% over four classes (304 test images, five sources; round 9). Told as suspicious (cancer or pre-cancer) vs harmless, the class agrees on 92.8% of them. The test set changed each round, so compare rounds on the never-seen Indian photos instead. With both sources, 5-fold group CV gives lung CT 84.1% ± 7.6% (was 78.8%) and breast 83.2% ± 1.4%.
 
 `python tests/evaluate_test_images.py` re-scores the `test_images/` folder with the app's exact pipeline; that
 folder and `samples/` are now drawn from the new leak-free test split.
@@ -301,6 +303,33 @@ File-number runs are a stand-in for patient ids, so a few same-patient photos ma
 Frozen features from DINOv2-small (oral) and BiomedCLIP (oral and breast), alone or blended, gave no gain beyond noise (tried on the
 first split). The 95% goal is not met for oral or breast.
 
+### Round 9: open datasets from Kaggle and Zenodo (Dec 30, 2026)
+
+**Oral: retrained, shipped.** Added [PhotoMOCI](https://www.kaggle.com/datasets/marcoparola7/poci-photographic-oral-cancer-imaging-dataset)
+(669 photos, Palermo, Italy) and [OralTriD](https://zenodo.org/records/15702341) (808 photos: leukoplakia, lichen planus, benign ulcers),
+split by clinic day or runs of neighbouring files. On those photos the round 8 model cleared only 5% and 11% of harmless ulcers, because it had
+no such class, so **Benign ulcer** is now a fourth answer. The
+[Karnataka, India photos](https://www.kaggle.com/datasets/mohamedgobara/oral-lesions-malignancy-detection-dataset) were never trained on:
+
+| Suspicious vs harmless, 313 never-seen Indian photos | AUC | Suspicious flagged | Harmless cleared | Correct overall |
+|---|---|---|---|---|
+| Round 8 model | 0.781 | 94.6% | 35.2% | 63.3% |
+| **Round 9 model** | **0.853** | 94.6% | **47.9%** | **70.0%** |
+
+At least 10 of that set's "malignant" photos are labelled lichen planus or leukoplakia elsewhere, so only the alert is scored, not the class.
+
+**Breast: retrained, not shipped.** Five patient-grouped sources were added (4,798 scans): ultrasoundcases.info, published case reports and Thammasat
+University Hospital (all via [BUS-CoT](https://www.kaggle.com/datasets/sabast/bus-cot)), [US3M](https://www.kaggle.com/datasets/timesxy/multimodal-breast-ultrasound-dataset-us3m)
+(Harbin) and [BUET](https://www.kaggle.com/datasets/jarintasnim090/buet-breast-ultrasound-data) (Dhaka).
+
+| Accuracy (AUC) | Sichuan, never seen | Poland, never seen | Wuhan, never seen | Test images of the five new sources |
+|---|---|---|---|---|
+| Shipped 3 × B0 | 76.0% (0.851) | 64.3% (0.834) | 63.0% (0.782) | 66.9% (0.741), never seen by it |
+| Retrained | 79.0% (0.870) | 64.7% (0.802) | 62.5% (0.758) | 74.2% (0.825), trained on these sources |
+
+It learned its new sources but gave no overall gain on hospitals neither model knows, and it clears fewer harmless lumps in Wuhan (30% vs 52%).
+Skipped: request-only sets re-uploaded to Kaggle (Sri Lanka oral photos, UDIAT), and HiSBreast (Vietnam), whose labels describe the patient, not the scan.
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
@@ -331,10 +360,10 @@ first split). The 95% goal is not met for oral or breast.
 | Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
 | Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |
 | Colon cancer (histopathology) | 85% (p1, entropy, p75) | 99% | 50% | 0.04 |
-| Oral cancer (mouth photo) | 70% (aspect, edges, height) | 82% | 33% | 0.04 |
+| Oral cancer (mouth photo) | 62% (file_kb, is_png, aspect) | 85% | 25% | -0.11 |
 
 A high shortcut probe means the classes differ in how the images were made (size, compression, brightness), not
-only in anatomy. Lung CT is the clearest case: the probe beats the CNN. Oral photos show it in part (70% vs 82%): shape and size of the photo alone say a lot about the class, because healthy mouths are often photographed from further away. The brain probe's top feature, PNG files, marks the Pakistani T2 scans (converted from BMP). On the tissue slides the probe is also
+only in anatomy. Lung CT is the clearest case: the probe beats the CNN. Oral photos show it in part (62% vs 85%): shape and size of the photo alone say a lot about the class, because healthy mouths are often photographed from further away. The brain probe's top feature, PNG files, marks the Pakistani T2 scans (converted from BMP). On the tissue slides the probe is also
 high because stain colour and texture genuinely differ between tissue types. All Grad-CAM maps change a lot
 when the last layers are randomised (rank correlation 0.36 or lower), so they do reflect what the network learned
 ([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). On lung CT, 16% of the heat falls inside
@@ -455,7 +484,7 @@ then run `prepare_data.py` and `train.py <key>`. The app picks it up automatical
 - Kidney CT misses about a third of tumours in unseen scans at the default threshold, although its AUC stays
   0.98: lower the alert threshold in the sidebar for higher sensitivity.
 - The oral "normal" photos look like stock images, unlike the clinical cancer photos, so the model separates
-  them easily. Its real challenge, pre-cancer vs cancer, is still hard: 16 of 47 cancers in the test split are called
+  them easily. Its real challenge, pre-cancer vs cancer, is still hard: 17 of 61 cancers in the test split are called
   pre-cancer (both raise the alert).
 - LC25000 tissue tiles remain easy even without leakage (99–100%); the dataset is too clean to tell strong
   models apart.

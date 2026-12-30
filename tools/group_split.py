@@ -62,13 +62,21 @@ def external_links(key, paths):
             if "whu_raw" in p:
                 s = Path(p).stem
                 tag[i] = ("whu", s.split("-")[0]) if "-" in s else ("whu-run", int(s) // 10)
-        ext_name = "BUS-BRA, BUS-UCLM, BCMID and BUSI-WHU patient ids (or runs of neighbouring file numbers)"
+            for src in ("uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw"):  # names start with p{patient id}_
+                if src in p:
+                    tag[i] = (src, Path(p).stem.split("_")[0])
+        ext_name = "BUS-BRA, BUS-UCLM, BCMID, BUS-CoT, US3M and BUSI-WHU patient ids (or runs of neighbouring file numbers)"
     elif key == "oral":  # no patient ids; neighbouring numbers (2-101, 2-102) are often one patient: runs of 10 stay together
         for i, p in enumerate(paths):
             if "oralmd_raw" in p:
                 c, n = Path(p).stem.split("-")[:2]
                 tag[i] = ("oralmd", c, int(n) // 10)
-        ext_name = "runs of 10 neighbouring file numbers (oral mucosal disease photos)"
+            elif "oraltrid_raw" in p:  # OLK-n99
+                c, n = Path(p).stem.split("-n")
+                tag[i] = ("oraltrid", c, int(n) // 10)
+            elif "photomoci_raw" in p:  # d{photo date}_...: one clinic day stays together, undated photos form one group
+                tag[i] = ("photomoci", Path(p).stem.split("_")[0])
+        ext_name = "clinic day (PhotoMOCI) or runs of 10 neighbouring file numbers"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():
@@ -136,7 +144,11 @@ def main(keys):
         old_group_leak = float(np.mean([g[i] in tr_groups for i, s in enumerate(old_split) if s == "test"]))
 
         sgkf = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42)
-        folds = [te for _, te in sgkf.split(np.zeros(len(y)), y, g)]
+        # a source with no usable patient or date info is one big group (PhotoMOCI's undated photos): keep it in training,
+        # otherwise it would fill the whole test split
+        big = np.isin(g, [k for k, c in zip(*np.unique(g, return_counts=True)) if key == "oral" and c > 100])
+        free = np.flatnonzero(~big)
+        folds = [free[te] for _, te in sgkf.split(np.zeros(len(free)), y[free], g[free])]
         new_split = np.array(["train"] * len(y), dtype=object)
         new_split[folds[0]] = "test"; new_split[folds[1]] = "val"
         for s in SPLIT_NAMES:

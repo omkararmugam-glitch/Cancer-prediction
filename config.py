@@ -119,13 +119,20 @@ MODULES = {
         "dirs": {
             # second source: oral cancer lips/tongue photos (zenodo 11371663, CC BY 4.0; cancer vs healthy only)
             "Normal": ["oral_raw/Content_3class_new/normal", "oralz_raw/healthy", "oralmd_raw/Normal"],
-            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer", "oralz_raw/cancer", "oralmd_raw/OCA"],
+            "Oral cancer": ["oral_raw/Content_3class_new/oral_cancer", "oralz_raw/cancer", "oralmd_raw/OCA", "photomoci_raw/neoplastic"],
             # third source: oral mucosal disease photos (Yu et al., China); leukoplakia, lichen planus and
             # submucous fibrosis are oral potentially malignant disorders, so they count as pre-cancer
-            "Pre-cancer": ["oral_raw/Content_3class_new/pre_cancer", "oralmd_raw/OLK", "oralmd_raw/OLP", "oralmd_raw/OSF"],
+            "Pre-cancer": ["oral_raw/Content_3class_new/pre_cancer", "oralmd_raw/OLK", "oralmd_raw/OLP", "oralmd_raw/OSF",
+                           "oraltrid_raw/OLK", "oraltrid_raw/OLP"],
+            # harmless sores (aphthous or from a bite/denture): without them the model called 9 in 10 ulcers suspicious
+            "Benign ulcer": ["photomoci_raw/aphthous", "photomoci_raw/traumatic", "oraltrid_raw/OBU"],
         },
         "positive": ["Oral cancer", "Pre-cancer"],
-        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification, plus lips/tongue photos (CC BY 4.0), via https://zenodo.org/records/11371663, plus oral mucosal disease photos (Yu et al.) via https://huggingface.co/datasets/HRruiH/Dataset-of-oral-mucosal-diseases",
-        "about": "Classifies a mouth photo as normal, pre-cancerous lesion or oral cancer. Pre-cancer counts towards the alert.",
+        "source": "Hospital oral-cavity photo set (original, non-augmented images) via https://github.com/Shaz-5/oral-cancer-classification, plus lips/tongue photos (CC BY 4.0), via https://zenodo.org/records/11371663, plus oral mucosal disease photos (Yu et al.) via https://huggingface.co/datasets/HRruiH/Dataset-of-oral-mucosal-diseases, plus PhotoMOCI (Universities of Pisa and Palermo, Italy; CC BY-ND 4.0), doi:10.34740/KAGGLE/DS/6080111, plus OralTriD (CC BY 4.0), via https://zenodo.org/records/15702341",
+        "about": "Classifies a mouth photo as normal, benign ulcer, pre-cancerous lesion or oral cancer. Cancer and pre-cancer count towards the alert.",
     },
 }
+
+# Training-only sources: their images are never copied into the app (demo images, similar-case thumbnails), because the
+# licence is unstated or forbids changed copies, or hospital numbers are printed on the scan.
+NO_REDISTRIBUTE = ("photomoci_raw", "uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw", "buet_raw")

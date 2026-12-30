@@ -80,6 +80,7 @@ CLASS_TAGS = {
     ("colon_histo", "Benign tissue"): ["benign"],
     ("oral", "Oral cancer"): ["oral cancer", "malignant"],
     ("oral", "Pre-cancer"): ["pre-cancer"],
+    ("oral", "Benign ulcer"): ["benign ulcer"],
     ("oral", "Normal"): ["normal"],
 }
 
