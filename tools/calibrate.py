@@ -143,6 +143,9 @@ def main(keys):
         if tau is None:  # cannot halve the error: abstain only when the confidence is below 0.5
             tau = 0.5
 
+        if m.get("abstain_below_fixed"):  # breast: cut-off that gave 90% right on validation and on two held-out hospitals
+            tau = m["abstain_below_fixed"]
+
         yh = ct.argmax(1); risk_t, canc_t = ct[:, pos].sum(1), np.isin(yt, pos)
         a_t = answers(ct, dt, tau)
         curve = []

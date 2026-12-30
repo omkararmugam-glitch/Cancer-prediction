@@ -213,7 +213,7 @@ def performance_extras():
             st.markdown("**Answer fewer, answer better**")
             if len(rc):
                 st.altair_chart(line_chart(rc, "coverage", "accuracy", "Model", "Share of images answered", "Accuracy on answered images"), width="stretch")
-        st.caption("Temperature, cut-off and alert threshold were chosen on validation images only; the test set was scored once.")
+        st.caption("Temperature, cut-off and alert threshold were chosen on validation or held-out images, never on this test set.")
     if ext:
         st.divider(); st.subheader("🏥 Outside-hospital test")
         if ext.get("leave_one_out"):
@@ -479,8 +479,8 @@ with tab_an:
                 st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
             if unsure:
                 st.metric("Predicted class", "Not sure", f"leaning {pred}, {probs[i]:.1%}", delta_color="off")
-                st.warning(f"**The model is not sure** because {why}. On validation images, answering only above "
-                           "this cut-off halved the error rate. Treat this image as needing expert review.", icon="🤔")
+                st.warning(f"**The model is not sure** because {why}. Answering only above this cut-off "
+                           "makes far fewer mistakes on held-out images. Treat this image as needing expert review.", icon="🤔")
             else:
                 st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence (calibrated)", delta_color="off")
             if min(img.size) < 64:
@@ -614,7 +614,7 @@ with tab_about:
 - Images were grouped into near-copies (same scan, patient or tissue tile) and split 80/10/10 **by group**, so no
   patient or tile is in both training and test. Most published papers on these datasets split image by image,
   which lets near-copies leak into the test set and inflates scores; the *Model performance* tab shows both numbers.
-- Every choice (model, temperature, thresholds, cut-offs) was made on validation images; the test set was scored once.
+- Every choice (model, temperature, thresholds, cut-offs) was made on validation images (for breast, also on two hospitals held out of training), never on the test set.
 - Where a free outside dataset exists (brain MRI, lung CT), the model was also scored on it.
 
 **Limitations**

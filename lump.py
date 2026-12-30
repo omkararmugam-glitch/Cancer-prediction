@@ -58,7 +58,7 @@ class Zoom:
         self.finder = Finder(); self.finder.load_state_dict(torch.load(MODELS / spec["finder"], map_location="cpu"))
         self.finder.eval().to(memory_format=torch.channels_last); self.nets = []
         for m in spec["members"]:
-            net = timm.create_model("efficientnet_b0", num_classes=2); net.load_state_dict(torch.load(MODELS / m["file"], map_location="cpu"))
+            net = timm.create_model(m.get("arch", "efficientnet_b0"), num_classes=2); net.load_state_dict(torch.load(MODELS / m["file"], map_location="cpu"))
             self.nets.append((net.eval().to(memory_format=torch.channels_last), m["view"]))
 
     @torch.no_grad()
