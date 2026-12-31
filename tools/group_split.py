@@ -53,6 +53,7 @@ def external_links(key, paths):
             tag = {i: g.get(Path(p).name) for i, p in enumerate(paths)}
         tag.update({i: ("lunghist", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "lunghist_raw" in p})  # patient ids
         tag.update({i: ("wsss", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "wsss_raw" in p})  # slide ids
+        tag.update({i: ("tcga", Path(p).stem[:7]) for i, p in enumerate(paths) if "tcga_raw" in p})  # hospital code: one hospital, one split
     elif key == "breast":  # BUS-BRA ships real patient ids: bus_0001-l and bus_0001-r are one patient
         tag = {i: ("busbra", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "busbra_raw" in p}
         # BUS-UCLM file names start with a patient code (ALWI_000.png): one group per patient
@@ -91,16 +92,21 @@ def external_links(key, paths):
             for num, i in sorted(items):
                 run += last is not None and num - last > 2; last = num
                 tag[i] = ("birlung", *s, run)
-        ext_name = "runs of consecutive file numbers (Chennai)"
+        # patient ids: A0014_..., LUNG1-278_..., LNDb-0114_..., m018_...
+        tag.update({i: (p.split("/")[0], Path(p).stem.split("_")[0]) for i, p in enumerate(paths)
+                    if p.split("/")[0] in ("dx_raw", "nsclc_raw", "lndb_raw", "msd_raw")})
+        ext_name = "patient ids (China, Netherlands, Portugal, MSD)"
     elif key == "skin":  # names start with the ISIC lesion id: all photos of one lesion stay together
         tag = {i: (p.split("/")[0], Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "bcn_raw" in p or "milk_raw" in p}
-        ext_name = "lesion ids (BCN20000, MILK10k)"
+        tag.update({i: ("pad", *Path(p).stem.split("_")[:2]) for i, p in enumerate(paths) if "pad_raw" in p})  # PAT_241_...: patient 241
+        ext_name = "lesion ids (BCN20000, MILK10k), patient ids (PAD-UFES)"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():
             g = {r["image_id"]: r["pseudo_scan_group"] for r in read(f)}
             tag = {i: g.get("/".join(Path(p).parts[-2:])) for i, p in enumerate(paths)}
         tag.update({i: ("kits", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "kits_raw" in p})  # patient ids
+        tag.update({i: ("kits23", Path(p).stem.split("_")[1]) for i, p in enumerate(paths) if "kits23_raw" in p})
     first, links = {}, []
     for i, t in tag.items():
         if t is None:

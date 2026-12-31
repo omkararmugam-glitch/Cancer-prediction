@@ -10,7 +10,7 @@ import streamlit as st
 import torch
 from PIL import Image, ImageOps
 
-from common import build_model, make_eval_tf
+from common import BodyCrop, build_model, make_eval_tf
 from config import MODELS, MODULES, ROOT
 from gradcam import gradcam, overlay
 import rag
@@ -451,7 +451,7 @@ with tab_an:
         member_probs = predict(members, img, tta)
         zoom = zoom_reader(key); lump_view = None
         if zoom is not None:
-            mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, float(mal[0]))
+            mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, mal[0])
             lump_view = boxes[0] if boxes else None
         probs, unsure, why = trust.decide(member_probs, meta)
         i = int(probs.argmax()); pred = classes[i]
@@ -466,9 +466,15 @@ with tab_an:
         cam_model, cam_tf = members[0]
         cam_img = None
         if show_cam:
-            cam = gradcam(cam_model, cam_tf(img).unsqueeze(0), i)
-            cam_img = overlay(np.array(img), cam)
-            b.image(cam_img, caption=f"Grad-CAM for “{pred}”", width="stretch")
+            x = cam_tf(img).unsqueeze(0)
+            shown = cam_tf.transforms[0](img) if isinstance(cam_tf.transforms[0], BodyCrop) else img  # the view the model saw
+            if hasattr(cam_model, "outline"):  # lung and kidney CT: where the network sees tumour
+                spot = cam_model.outline(x)[0]; found = float(spot.max())
+                cam_img = overlay(np.array(shown), spot)
+                b.image(cam_img, caption=f"Where the model sees tumour (strongest spot {found:.0%})", width="stretch")
+            else:
+                cam_img = overlay(np.array(shown), gradcam(cam_model, x, i))
+                b.image(cam_img, caption=f"Grad-CAM for “{pred}”", width="stretch")
         if lump_view is not None and pred != "Normal" and lump_view[3] >= 0.5:
             cx, cy, s, _ = lump_view; r = 0.7 * s
             b.image(img.crop((max(0, round(cx - r)), max(0, round(cy - r)), min(img.width, round(cx + r)), min(img.height, round(cy + r)))),

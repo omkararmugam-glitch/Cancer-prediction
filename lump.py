@@ -87,33 +87,68 @@ class Zoom:
         return np.stack([lump * (1 - q), lump * q, full[..., 2]], -1)
 
 
-class KidneyFinder:
-    """Kidney CT: a finder that outlines kidney and tumour, trained on US patients with expert outlines (KiTS).
-    Its tumour evidence is mixed (in log-odds) into the whole-slice network's tumour probability."""
+class KidneyZoom:
+    """Kidney CT: find each kidney, zoom in, and judge it at full detail.
+
+    1. Finder (round 12): outlines kidney and tumour on the whole slice at 320 px.
+    2. Zoom network (outline.OutlineNet with three maps): normal / tumour / cyst for a square 1.7 times each kidney.
+    3. A small network, fitted on validation patients, weighs the whole-slice opinion and the zoomed one (models/kidney.json)."""
 
     def __init__(self, spec):
-        self.weight, self.bias, self.size = spec["weight"], spec["bias"], spec["img"]
+        from outline import OutlineNet
+        self.size = spec["img"]; self.nets = spec["combine"]
         self.net = Finder(maps=2); self.net.load_state_dict(torch.load(MODELS / spec["finder"], map_location="cpu"))
-        self.net.eval().to(memory_format=torch.channels_last)
+        self.zoom = OutlineNet(3, maps=3); self.zoom.load_state_dict(torch.load(MODELS / spec["zoom"], map_location="cpu"))
+        self.net.eval().to(memory_format=torch.channels_last); self.zoom.eval().to(memory_format=torch.channels_last)
+
+    @staticmethod
+    def _boxes(k):
+        """Centre and size (as fractions of the side) of the three largest kidney blobs."""
+        lab, n = ndimage.label(ndimage.binary_closing(k, iterations=2)); area = np.bincount(lab.ravel())[1:]; out = []
+        for i in np.argsort(-area)[:3]:
+            if area[i] >= 0.0012 * k.size:
+                y, x = np.where(lab == i + 1)
+                out.append(((x.min() + x.max() + 1) / 2 / k.shape[1], (y.min() + y.max() + 1) / 2 / k.shape[0], max(np.ptp(x), np.ptp(y)) / k.shape[0]))
+        return out
+
+    def _judge(self, crops):
+        """Per kidney: normal, tumour, cyst probability and the strength of the tumour and cyst outlines."""
+        x = torch.from_numpy(np.stack(crops))[:, None].float() / 255
+        th = torch.tensor([[0.85, 0, 0], [0, 0.85, 0]], dtype=torch.float32).expand(len(x), -1, -1)
+        x = F.grid_sample(x, F.affine_grid(th, (len(x), 1, 224, 224), align_corners=False), align_corners=False); out = 0
+        for v in (x, x.flip(3)):
+            o, c = self.zoom.raw(_norm(v))
+            out = out + torch.cat([c.softmax(1), o.sigmoid()[:, 1:].flatten(2).topk(40, 2).values.mean(2)], 1) / 2
+        return out.numpy()
 
     @torch.no_grad()
     def read(self, imgs):
-        """Tumour evidence (mean of the 40 strongest pixels) for each slice; no boxes."""
+        """Nine numbers for each slice, used by blend; no boxes."""
         from common import BodyCrop
-        z = self.size
-        x = np.stack([np.asarray(BodyCrop()(im.convert("RGB")).convert("L").resize((z, z), Image.BILINEAR)) for im in imgs])
-        x = torch.from_numpy(x)[:, None].float() / 255
-        p = (self.net(_norm(x)).sigmoid() + self.net(_norm(x.flip(3))).sigmoid().flip(3)) / 2
-        return p[:, 1].flatten(1).topk(40, 1).values.mean(1).numpy(), None
+        z = self.size; full = [np.asarray(BodyCrop()(im.convert("RGB")).convert("L")) for im in imgs]
+        x = torch.from_numpy(np.stack([np.asarray(Image.fromarray(g).resize((z, z), Image.BILINEAR)) for g in full]))[:, None].float() / 255
+        p = self.net(_norm(x)).sigmoid(); tumour = p[:, 1].flatten(1).topk(40, 1).values.mean(1).numpy(); out = []
+        for g, k, t in zip(full, (p[:, 0] > 0.5).numpy(), tumour):
+            s = g.shape[0]; crops = []
+            for cx, cy, d in self._boxes(k):
+                r = max(d * 1.7, 0.16) * s / 2
+                crops.append(np.asarray(Image.fromarray(g).crop((round(cx * s - r), round(cy * s - r), round(cx * s + r), round(cy * s + r)))
+                                        .resize((256, 256), Image.BICUBIC)))
+            top = self._judge(crops)[:, 1:].max(0) if crops else np.zeros(4)
+            out.append(np.r_[top, len(crops), t])
+        return np.stack(out), None
 
-    def blend(self, full, evidence):
-        """full: (..., n_images, 4) probabilities in the order Cyst, Normal, Stone, Tumor."""
-        logit = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / np.clip(1 - p, 1e-4, 1 - 1e-4))  # noqa: E731
-        t = full[..., 3]; q = 1 / (1 + np.exp(-((1 - self.weight) * logit(t) + self.weight * logit(evidence) + self.bias)))
-        rest = full[..., :3] * ((1 - q) / np.clip(1 - t, 1e-6, 1))[..., None]
-        return np.concatenate([rest, q[..., None]], -1)
+    def blend(self, full, seen):
+        """full: (..., 4) whole-slice probabilities in the order Cyst, Normal, Stone, Tumor; seen: the numbers from read."""
+        logit = lambda p: np.log(np.clip(p, 1e-3, 1 - 1e-3) / (1 - np.clip(p, 1e-3, 1 - 1e-3)))  # noqa: E731
+        seen = np.broadcast_to(seen, (*full.shape[:-1], 6))
+        v = np.concatenate([logit(full), logit(seen[..., :4]), seen[..., 4:5], logit(seen[..., 5:])], -1); out = 0
+        for n in self.nets:
+            h = np.maximum(((v - n["mean"]) / n["scale"]) @ np.array(n["w"][0]) + n["b"][0], 0) @ np.array(n["w"][1]) + n["b"][1]
+            e = np.exp(h - h.max(-1, keepdims=True)); out = out + e / e.sum(-1, keepdims=True) / len(self.nets)
+        return out
 
 
 def second_look(spec):
     """The second step named in a module's json under "zoom"."""
-    return (KidneyFinder if spec.get("kind") == "kidney" else Zoom)(spec)
+    return (KidneyZoom if spec.get("kind") == "kidney" else Zoom)(spec)
