@@ -1,540 +1,2444 @@
 path,label
-skin_raw/Project Code/data/train/benign/924.jpg,0
+skin_raw/Project Code/data/test/benign/725.jpg,0
+skin_raw/Project Code/data/train/benign/288.jpg,0
+skin_raw/Project Code/data/test/benign/561.jpg,0
+skin_raw/Project Code/data/train/benign/280.jpg,0
+skin_raw/Project Code/data/test/benign/724.jpg,0
 skin_raw/Project Code/data/train/benign/650.jpg,0
-skin_raw/Project Code/data/train/benign/56.jpg,0
-skin_raw/Project Code/data/train/benign/605.jpg,0
-skin_raw/Project Code/data/train/benign/1574.jpg,0
-skin_raw/Project Code/data/train/benign/1774.jpg,0
+skin_raw/Project Code/data/train/benign/383.jpg,0
+skin_raw/Project Code/data/train/benign/743.jpg,0
+skin_raw/Project Code/data/train/benign/1442.jpg,0
+skin_raw/Project Code/data/test/benign/245.jpg,0
+skin_raw/Project Code/data/test/benign/428.jpg,0
+skin_raw/Project Code/data/test/benign/484.jpg,0
+skin_raw/Project Code/data/train/benign/1142.jpg,0
+skin_raw/Project Code/data/train/benign/886.jpg,0
 skin_raw/Project Code/data/train/benign/290.jpg,0
-skin_raw/Project Code/data/train/benign/468.jpg,0
-skin_raw/Project Code/data/train/benign/1095.jpg,0
+skin_raw/Project Code/data/train/benign/1026.jpg,0
+skin_raw/Project Code/data/train/benign/1678.jpg,0
+skin_raw/Project Code/data/test/benign/97.jpg,0
+skin_raw/Project Code/data/train/benign/923.jpg,0
 skin_raw/Project Code/data/test/benign/144.jpg,0
-skin_raw/Project Code/data/train/benign/283.jpg,0
-skin_raw/Project Code/data/train/benign/1660.jpg,0
-skin_raw/Project Code/data/train/benign/1615.jpg,0
-skin_raw/Project Code/data/test/benign/1373.jpg,0
-skin_raw/Project Code/data/train/benign/1255.jpg,0
-skin_raw/Project Code/data/train/benign/1730.jpg,0
+skin_raw/Project Code/data/train/benign/1432.jpg,0
+skin_raw/Project Code/data/train/benign/1017.jpg,0
+skin_raw/Project Code/data/train/benign/150.jpg,0
+skin_raw/Project Code/data/train/benign/843.jpg,0
+skin_raw/Project Code/data/train/benign/225.jpg,0
 skin_raw/Project Code/data/train/benign/107.jpg,0
-skin_raw/Project Code/data/test/benign/311.jpg,0
+skin_raw/Project Code/data/train/benign/1444.jpg,0
 skin_raw/Project Code/data/train/benign/737.jpg,0
-skin_raw/Project Code/data/train/benign/1186.jpg,0
-skin_raw/Project Code/data/train/benign/1336.jpg,0
-skin_raw/Project Code/data/test/benign/1080.jpg,0
-skin_raw/Project Code/data/train/benign/1188.jpg,0
-skin_raw/Project Code/data/train/benign/1028.jpg,0
+skin_raw/Project Code/data/train/benign/223.jpg,0
+skin_raw/Project Code/data/train/benign/1011.jpg,0
+skin_raw/Project Code/data/train/benign/1463.jpg,0
+skin_raw/Project Code/data/train/benign/948.jpg,0
+skin_raw/Project Code/data/train/benign/488.jpg,0
+skin_raw/Project Code/data/train/benign/187.jpg,0
+skin_raw/Project Code/data/train/benign/537.jpg,0
+skin_raw/Project Code/data/train/benign/248.jpg,0
+skin_raw/Project Code/data/train/benign/1489.jpg,0
+skin_raw/Project Code/data/test/benign/15.jpg,0
 skin_raw/Project Code/data/train/benign/443.jpg,0
-skin_raw/Project Code/data/train/benign/567.jpg,0
-skin_raw/Project Code/data/train/benign/124.jpg,0
-skin_raw/Project Code/data/train/benign/142.jpg,0
-skin_raw/Project Code/data/train/benign/411.jpg,0
-skin_raw/Project Code/data/train/benign/978.jpg,0
+skin_raw/Project Code/data/train/benign/862.jpg,0
+skin_raw/Project Code/data/train/benign/1399.jpg,0
 skin_raw/Project Code/data/train/benign/153.jpg,0
 skin_raw/Project Code/data/train/benign/523.jpg,0
-skin_raw/Project Code/data/train/benign/639.jpg,0
 skin_raw/Project Code/data/train/benign/542.jpg,0
-skin_raw/Project Code/data/train/benign/839.jpg,0
-skin_raw/Project Code/data/train/benign/1503.jpg,0
-skin_raw/Project Code/data/train/benign/855.jpg,0
-skin_raw/Project Code/data/test/benign/1253.jpg,0
+skin_raw/Project Code/data/train/benign/1437.jpg,0
+skin_raw/Project Code/data/train/benign/146.jpg,0
+skin_raw/Project Code/data/train/benign/1722.jpg,0
+skin_raw/Project Code/data/train/benign/1694.jpg,0
+skin_raw/Project Code/data/train/benign/466.jpg,0
+skin_raw/Project Code/data/train/benign/134.jpg,0
+skin_raw/Project Code/data/train/benign/1580.jpg,0
 skin_raw/Project Code/data/train/benign/959.jpg,0
-skin_raw/Project Code/data/test/benign/1415.jpg,0
-skin_raw/Project Code/data/train/benign/531.jpg,0
-skin_raw/Project Code/data/train/benign/1345.jpg,0
-skin_raw/Project Code/data/train/benign/421.jpg,0
-skin_raw/Project Code/data/test/benign/378.jpg,0
+skin_raw/Project Code/data/test/benign/1578.jpg,0
+skin_raw/Project Code/data/train/benign/183.jpg,0
+skin_raw/Project Code/data/train/benign/719.jpg,0
+skin_raw/Project Code/data/train/benign/1049.jpg,0
+skin_raw/Project Code/data/train/benign/1690.jpg,0
+skin_raw/Project Code/data/train/benign/1765.jpg,0
+skin_raw/Project Code/data/train/benign/1513.jpg,0
+skin_raw/Project Code/data/train/benign/890.jpg,0
+skin_raw/Project Code/data/train/benign/1782.jpg,0
 skin_raw/Project Code/data/train/benign/577.jpg,0
+skin_raw/Project Code/data/test/benign/1290.jpg,0
 skin_raw/Project Code/data/train/benign/937.jpg,0
-skin_raw/Project Code/data/train/benign/792.jpg,0
-skin_raw/Project Code/data/train/benign/364.jpg,0
-skin_raw/Project Code/data/train/benign/465.jpg,0
-skin_raw/Project Code/data/test/benign/925.jpg,0
-skin_raw/Project Code/data/train/benign/302.jpg,0
+skin_raw/Project Code/data/train/benign/467.jpg,0
+skin_raw/Project Code/data/train/benign/859.jpg,0
+skin_raw/Project Code/data/train/benign/114.jpg,0
+skin_raw/Project Code/data/train/benign/408.jpg,0
+skin_raw/Project Code/data/train/benign/695.jpg,0
+skin_raw/Project Code/data/train/benign/1796.jpg,0
+skin_raw/Project Code/data/train/benign/1512.jpg,0
 skin_raw/Project Code/data/train/benign/1695.jpg,0
-skin_raw/Project Code/data/train/benign/557.jpg,0
-skin_raw/Project Code/data/train/benign/1501.jpg,0
-skin_raw/Project Code/data/train/benign/263.jpg,0
-skin_raw/Project Code/data/train/benign/180.jpg,0
-skin_raw/Project Code/data/train/benign/613.jpg,0
-skin_raw/Project Code/data/train/benign/1396.jpg,0
-skin_raw/Project Code/data/train/benign/1633.jpg,0
-skin_raw/Project Code/data/train/benign/988.jpg,0
-skin_raw/Project Code/data/train/benign/968.jpg,0
-skin_raw/Project Code/data/train/benign/1732.jpg,0
-skin_raw/Project Code/data/test/benign/903.jpg,0
-skin_raw/Project Code/data/train/benign/1524.jpg,0
-skin_raw/Project Code/data/test/benign/88.jpg,0
-skin_raw/Project Code/data/train/benign/171.jpg,0
-skin_raw/Project Code/data/train/benign/1705.jpg,0
+skin_raw/Project Code/data/train/benign/1419.jpg,0
+skin_raw/Project Code/data/train/benign/1335.jpg,0
+skin_raw/Project Code/data/train/benign/1739.jpg,0
+skin_raw/Project Code/data/train/benign/1654.jpg,0
+skin_raw/Project Code/data/train/benign/1742.jpg,0
+skin_raw/Project Code/data/train/benign/1225.jpg,0
+skin_raw/Project Code/data/test/benign/840.jpg,0
+skin_raw/Project Code/data/train/benign/1619.jpg,0
+skin_raw/Project Code/data/train/benign/766.jpg,0
+skin_raw/Project Code/data/train/benign/1217.jpg,0
+skin_raw/Project Code/data/train/benign/590.jpg,0
+skin_raw/Project Code/data/train/benign/1140.jpg,0
 skin_raw/Project Code/data/train/benign/169.jpg,0
-skin_raw/Project Code/data/train/benign/1127.jpg,0
+skin_raw/Project Code/data/train/benign/609.jpg,0
 skin_raw/Project Code/data/train/benign/1777.jpg,0
-skin_raw/Project Code/data/train/benign/918.jpg,0
-skin_raw/Project Code/data/train/benign/236.jpg,0
-skin_raw/Project Code/data/train/benign/1352.jpg,0
-skin_raw/Project Code/data/train/benign/376.jpg,0
-skin_raw/Project Code/data/train/benign/706.jpg,0
-skin_raw/Project Code/data/train/benign/1069.jpg,0
-skin_raw/Project Code/data/train/benign/1328.jpg,0
-skin_raw/Project Code/data/train/benign/1195.jpg,0
-skin_raw/Project Code/data/train/benign/1793.jpg,0
-skin_raw/Project Code/data/train/benign/915.jpg,0
-skin_raw/Project Code/data/test/benign/1112.jpg,0
-skin_raw/Project Code/data/train/benign/1599.jpg,0
-skin_raw/Project Code/data/train/benign/539.jpg,0
-skin_raw/Project Code/data/train/benign/1232.jpg,0
-skin_raw/Project Code/data/test/benign/1445.jpg,0
-skin_raw/Project Code/data/train/benign/1104.jpg,0
-skin_raw/Project Code/data/train/benign/1715.jpg,0
-skin_raw/Project Code/data/test/benign/1710.jpg,0
-skin_raw/Project Code/data/train/benign/1790.jpg,0
-skin_raw/Project Code/data/train/benign/1460.jpg,0
-skin_raw/Project Code/data/train/benign/1330.jpg,0
-skin_raw/Project Code/data/train/benign/517.jpg,0
+skin_raw/Project Code/data/train/benign/432.jpg,0
+skin_raw/Project Code/data/train/benign/307.jpg,0
+skin_raw/Project Code/data/train/benign/747.jpg,0
+skin_raw/Project Code/data/train/benign/160.jpg,0
+skin_raw/Project Code/data/test/benign/1473.jpg,0
+skin_raw/Project Code/data/test/benign/909.jpg,0
+skin_raw/Project Code/data/train/benign/286.jpg,0
+skin_raw/Project Code/data/train/benign/1172.jpg,0
+skin_raw/Project Code/data/train/benign/182.jpg,0
+skin_raw/Project Code/data/train/benign/36.jpg,0
+skin_raw/Project Code/data/test/benign/634.jpg,0
+skin_raw/Project Code/data/train/benign/494.jpg,0
+skin_raw/Project Code/data/test/benign/479.jpg,0
+skin_raw/Project Code/data/test/benign/1135.jpg,0
+skin_raw/Project Code/data/train/benign/1296.jpg,0
+skin_raw/Project Code/data/train/benign/266.jpg,0
+skin_raw/Project Code/data/train/benign/974.jpg,0
+skin_raw/Project Code/data/train/benign/657.jpg,0
+skin_raw/Project Code/data/train/benign/662.jpg,0
+skin_raw/Project Code/data/train/benign/748.jpg,0
 skin_raw/Project Code/data/train/benign/838.jpg,0
 skin_raw/Project Code/data/train/benign/697.jpg,0
-skin_raw/Project Code/data/train/benign/1279.jpg,0
-skin_raw/Project Code/data/test/benign/303.jpg,0
-skin_raw/Project Code/data/train/benign/736.jpg,0
-skin_raw/Project Code/data/train/benign/994.jpg,0
-skin_raw/Project Code/data/train/benign/685.jpg,0
-skin_raw/Project Code/data/test/benign/603.jpg,0
-skin_raw/Project Code/data/train/benign/772.jpg,0
-skin_raw/Project Code/data/train/benign/82.jpg,0
-skin_raw/Project Code/data/train/benign/513.jpg,0
-skin_raw/Project Code/data/test/benign/552.jpg,0
-skin_raw/Project Code/data/test/benign/215.jpg,0
-skin_raw/Project Code/data/train/benign/1161.jpg,0
-skin_raw/Project Code/data/train/benign/295.jpg,0
-skin_raw/Project Code/data/test/benign/1110.jpg,0
-skin_raw/Project Code/data/train/benign/79.jpg,0
+skin_raw/Project Code/data/test/benign/250.jpg,0
+skin_raw/Project Code/data/train/benign/666.jpg,0
+skin_raw/Project Code/data/train/benign/199.jpg,0
+skin_raw/Project Code/data/train/benign/905.jpg,0
+skin_raw/Project Code/data/train/benign/857.jpg,0
+skin_raw/Project Code/data/test/benign/304.jpg,0
+skin_raw/Project Code/data/train/benign/1427.jpg,0
+skin_raw/Project Code/data/test/benign/433.jpg,0
+skin_raw/Project Code/data/train/benign/1741.jpg,0
+skin_raw/Project Code/data/train/benign/190.jpg,0
+skin_raw/Project Code/data/train/benign/41.jpg,0
+skin_raw/Project Code/data/train/benign/1778.jpg,0
+skin_raw/Project Code/data/train/benign/163.jpg,0
+skin_raw/Project Code/data/train/benign/764.jpg,0
 skin_raw/Project Code/data/train/benign/522.jpg,0
-skin_raw/Project Code/data/train/benign/1459.jpg,0
-skin_raw/Project Code/data/train/benign/716.jpg,0
-skin_raw/Project Code/data/train/benign/247.jpg,0
-skin_raw/Project Code/data/test/benign/647.jpg,0
-skin_raw/Project Code/data/train/benign/1224.jpg,0
-skin_raw/Project Code/data/train/benign/698.jpg,0
-skin_raw/Project Code/data/train/benign/372.jpg,0
-skin_raw/Project Code/data/test/benign/1042.jpg,0
-skin_raw/Project Code/data/train/benign/1478.jpg,0
-skin_raw/Project Code/data/test/benign/1737.jpg,0
-skin_raw/Project Code/data/train/benign/1604.jpg,0
-skin_raw/Project Code/data/train/benign/1643.jpg,0
-skin_raw/Project Code/data/train/benign/586.jpg,0
-skin_raw/Project Code/data/train/benign/1045.jpg,0
-skin_raw/Project Code/data/train/benign/1551.jpg,0
-skin_raw/Project Code/data/train/benign/137.jpg,0
-skin_raw/Project Code/data/train/benign/1337.jpg,0
-skin_raw/Project Code/data/train/benign/847.jpg,0
+skin_raw/Project Code/data/train/benign/1313.jpg,0
+skin_raw/Project Code/data/train/benign/694.jpg,0
+skin_raw/Project Code/data/train/benign/516.jpg,0
+skin_raw/Project Code/data/train/benign/904.jpg,0
+skin_raw/Project Code/data/test/benign/1800.jpg,0
+skin_raw/Project Code/data/train/benign/731.jpg,0
+skin_raw/Project Code/data/train/benign/1596.jpg,0
+skin_raw/Project Code/data/test/benign/1764.jpg,0
+skin_raw/Project Code/data/train/benign/1331.jpg,0
+skin_raw/Project Code/data/train/benign/1254.jpg,0
+skin_raw/Project Code/data/train/benign/1750.jpg,0
+skin_raw/Project Code/data/train/benign/1327.jpg,0
+skin_raw/Project Code/data/train/benign/293.jpg,0
+skin_raw/Project Code/data/test/benign/635.jpg,0
+skin_raw/Project Code/data/train/benign/117.jpg,0
+skin_raw/Project Code/data/train/benign/1572.jpg,0
+skin_raw/Project Code/data/test/benign/762.jpg,0
 skin_raw/Project Code/data/train/benign/1256.jpg,0
-skin_raw/Project Code/data/train/benign/1292.jpg,0
-skin_raw/Project Code/data/train/benign/655.jpg,0
-skin_raw/Project Code/data/test/benign/1648.jpg,0
-skin_raw/Project Code/data/train/benign/1784.jpg,0
-skin_raw/Project Code/data/train/benign/1767.jpg,0
+skin_raw/Project Code/data/train/benign/203.jpg,0
+skin_raw/Project Code/data/train/benign/674.jpg,0
+skin_raw/Project Code/data/train/benign/361.jpg,0
+skin_raw/Project Code/data/train/benign/589.jpg,0
+skin_raw/Project Code/data/train/benign/87.jpg,0
+skin_raw/Project Code/data/train/benign/86.jpg,0
+skin_raw/Project Code/data/train/benign/1407.jpg,0
+skin_raw/Project Code/data/train/benign/1674.jpg,0
 skin_raw/Project Code/data/train/benign/615.jpg,0
-skin_raw/Project Code/data/test/benign/580.jpg,0
-skin_raw/Project Code/data/train/benign/1609.jpg,0
-skin_raw/Project Code/data/train/benign/1366.jpg,0
-skin_raw/Project Code/data/test/benign/1023.jpg,0
-skin_raw/Project Code/data/test/benign/1381.jpg,0
-skin_raw/Project Code/data/train/benign/425.jpg,0
-skin_raw/Project Code/data/train/benign/1752.jpg,0
-skin_raw/Project Code/data/train/benign/1064.jpg,0
-skin_raw/Project Code/data/train/benign/359.jpg,0
-skin_raw/Project Code/data/test/benign/1687.jpg,0
-skin_raw/Project Code/data/train/malignant/225.jpg,1
-skin_raw/Project Code/data/train/malignant/477.jpg,1
+skin_raw/Project Code/data/train/benign/1413.jpg,0
+skin_raw/Project Code/data/train/benign/235.jpg,0
+skin_raw/Project Code/data/test/benign/1319.jpg,0
+skin_raw/Project Code/data/train/benign/950.jpg,0
+skin_raw/Project Code/data/train/benign/374.jpg,0
+skin_raw/Project Code/data/test/benign/1077.jpg,0
+skin_raw/Project Code/data/train/benign/1645.jpg,0
+skin_raw/Project Code/data/train/benign/265.jpg,0
+skin_raw/Project Code/data/train/benign/393.jpg,0
+skin_raw/Project Code/data/train/benign/515.jpg,0
+skin_raw/Project Code/data/test/benign/1758.jpg,0
+skin_raw/Project Code/data/train/malignant/700.jpg,1
+skin_raw/Project Code/data/train/malignant/297.jpg,1
+skin_raw/Project Code/data/train/malignant/1041.jpg,1
+skin_raw/Project Code/data/train/malignant/1348.jpg,1
+skin_raw/Project Code/data/train/malignant/298.jpg,1
+skin_raw/Project Code/data/train/malignant/613.jpg,1
+skin_raw/Project Code/data/train/malignant/604.jpg,1
+skin_raw/Project Code/data/test/malignant/641.jpg,1
+skin_raw/Project Code/data/train/malignant/259.jpg,1
+skin_raw/Project Code/data/train/malignant/1070.jpg,1
+skin_raw/Project Code/data/train/malignant/551.jpg,1
 skin_raw/Project Code/data/test/malignant/562.jpg,1
-skin_raw/Project Code/data/train/malignant/473.jpg,1
-skin_raw/Project Code/data/train/malignant/634.jpg,1
-skin_raw/Project Code/data/test/malignant/1046.jpg,1
-skin_raw/Project Code/data/train/malignant/1072.jpg,1
-skin_raw/Project Code/data/train/malignant/1263.jpg,1
-skin_raw/Project Code/data/train/malignant/122.jpg,1
-skin_raw/Project Code/data/train/malignant/971.jpg,1
-skin_raw/Project Code/data/train/malignant/625.jpg,1
-skin_raw/Project Code/data/train/malignant/636.jpg,1
-skin_raw/Project Code/data/train/malignant/601.jpg,1
-skin_raw/Project Code/data/train/malignant/991.jpg,1
-skin_raw/Project Code/data/test/malignant/994.jpg,1
-skin_raw/Project Code/data/train/malignant/333.jpg,1
-skin_raw/Project Code/data/train/malignant/1498.jpg,1
-skin_raw/Project Code/data/test/malignant/1336.jpg,1
-skin_raw/Project Code/data/train/malignant/1309.jpg,1
-skin_raw/Project Code/data/train/malignant/420.jpg,1
-skin_raw/Project Code/data/train/malignant/1231.jpg,1
-skin_raw/Project Code/data/train/malignant/1163.jpg,1
-skin_raw/Project Code/data/train/malignant/689.jpg,1
-skin_raw/Project Code/data/train/malignant/648.jpg,1
-skin_raw/Project Code/data/train/malignant/148.jpg,1
-skin_raw/Project Code/data/train/malignant/422.jpg,1
-skin_raw/Project Code/data/train/malignant/226.jpg,1
-skin_raw/Project Code/data/train/malignant/675.jpg,1
-skin_raw/Project Code/data/train/malignant/691.jpg,1
-skin_raw/Project Code/data/train/malignant/1442.jpg,1
+skin_raw/Project Code/data/train/malignant/692.jpg,1
+skin_raw/Project Code/data/test/malignant/389.jpg,1
+skin_raw/Project Code/data/train/malignant/295.jpg,1
+skin_raw/Project Code/data/train/malignant/1201.jpg,1
+skin_raw/Project Code/data/train/malignant/103.jpg,1
+skin_raw/Project Code/data/train/malignant/296.jpg,1
+skin_raw/Project Code/data/train/malignant/1493.jpg,1
+skin_raw/Project Code/data/train/malignant/810.jpg,1
+skin_raw/Project Code/data/train/malignant/1052.jpg,1
+skin_raw/Project Code/data/train/malignant/1082.jpg,1
+skin_raw/Project Code/data/train/malignant/884.jpg,1
+skin_raw/Project Code/data/train/malignant/918.jpg,1
+skin_raw/Project Code/data/test/malignant/866.jpg,1
+skin_raw/Project Code/data/train/malignant/745.jpg,1
+skin_raw/Project Code/data/train/malignant/369.jpg,1
+skin_raw/Project Code/data/test/malignant/92.jpg,1
+skin_raw/Project Code/data/train/malignant/71.jpg,1
+skin_raw/Project Code/data/train/malignant/12.jpg,1
+skin_raw/Project Code/data/train/malignant/557.jpg,1
+skin_raw/Project Code/data/train/malignant/1159.jpg,1
+skin_raw/Project Code/data/train/malignant/1054.jpg,1
+skin_raw/Project Code/data/test/malignant/619.jpg,1
+skin_raw/Project Code/data/train/malignant/216.jpg,1
 skin_raw/Project Code/data/train/malignant/109.jpg,1
-skin_raw/Project Code/data/test/malignant/1297.jpg,1
-skin_raw/Project Code/data/train/malignant/547.jpg,1
-skin_raw/Project Code/data/test/malignant/1091.jpg,1
-skin_raw/Project Code/data/train/malignant/97.jpg,1
-skin_raw/Project Code/data/train/malignant/1343.jpg,1
+skin_raw/Project Code/data/train/malignant/1446.jpg,1
+skin_raw/Project Code/data/train/malignant/936.jpg,1
+skin_raw/Project Code/data/train/malignant/1482.jpg,1
+skin_raw/Project Code/data/test/malignant/1186.jpg,1
+skin_raw/Project Code/data/test/malignant/1358.jpg,1
+skin_raw/Project Code/data/train/malignant/514.jpg,1
+skin_raw/Project Code/data/train/malignant/293.jpg,1
 skin_raw/Project Code/data/train/malignant/1259.jpg,1
-skin_raw/Project Code/data/test/malignant/139.jpg,1
+skin_raw/Project Code/data/train/malignant/607.jpg,1
+skin_raw/Project Code/data/test/malignant/1310.jpg,1
+skin_raw/Project Code/data/train/malignant/1329.jpg,1
+skin_raw/Project Code/data/train/malignant/895.jpg,1
 skin_raw/Project Code/data/test/malignant/744.jpg,1
-skin_raw/Project Code/data/test/malignant/1009.jpg,1
-skin_raw/Project Code/data/train/malignant/981.jpg,1
-skin_raw/Project Code/data/train/malignant/1048.jpg,1
+skin_raw/Project Code/data/train/malignant/1018.jpg,1
+skin_raw/Project Code/data/train/malignant/877.jpg,1
+skin_raw/Project Code/data/train/malignant/978.jpg,1
 skin_raw/Project Code/data/train/malignant/1168.jpg,1
-skin_raw/Project Code/data/train/malignant/685.jpg,1
-skin_raw/Project Code/data/test/malignant/405.jpg,1
-skin_raw/Project Code/data/train/malignant/136.jpg,1
-skin_raw/Project Code/data/train/malignant/1497.jpg,1
-skin_raw/Project Code/data/train/malignant/464.jpg,1
-skin_raw/Project Code/data/test/malignant/590.jpg,1
-skin_raw/Project Code/data/test/malignant/501.jpg,1
+skin_raw/Project Code/data/train/malignant/218.jpg,1
+skin_raw/Project Code/data/train/malignant/724.jpg,1
+skin_raw/Project Code/data/train/malignant/1474.jpg,1
+skin_raw/Project Code/data/test/malignant/44.jpg,1
+skin_raw/Project Code/data/train/malignant/25.jpg,1
+skin_raw/Project Code/data/test/malignant/276.jpg,1
+skin_raw/Project Code/data/test/malignant/596.jpg,1
+skin_raw/Project Code/data/train/malignant/495.jpg,1
 skin_raw/Project Code/data/train/malignant/393.jpg,1
-skin_raw/Project Code/data/train/malignant/425.jpg,1
-skin_raw/Project Code/data/train/malignant/1448.jpg,1
-skin_raw/Project Code/data/train/malignant/646.jpg,1
-skin_raw/Project Code/data/train/malignant/1272.jpg,1
-skin_raw/Project Code/data/train/malignant/1463.jpg,1
-skin_raw/Project Code/data/train/malignant/644.jpg,1
-skin_raw/Project Code/data/test/malignant/1215.jpg,1
-skin_raw/Project Code/data/test/malignant/8.jpg,1
-skin_raw/Project Code/data/train/malignant/392.jpg,1
-skin_raw/Project Code/data/test/malignant/1484.jpg,1
-skin_raw/Project Code/data/train/malignant/455.jpg,1
-skin_raw/Project Code/data/train/malignant/1085.jpg,1
-skin_raw/Project Code/data/train/malignant/491.jpg,1
-skin_raw/Project Code/data/train/malignant/1010.jpg,1
-skin_raw/Project Code/data/train/malignant/1102.jpg,1
-skin_raw/Project Code/data/train/malignant/1122.jpg,1
-skin_raw/Project Code/data/train/malignant/1127.jpg,1
-skin_raw/Project Code/data/train/malignant/165.jpg,1
-skin_raw/Project Code/data/train/malignant/472.jpg,1
-skin_raw/Project Code/data/train/malignant/1410.jpg,1
-skin_raw/Project Code/data/train/malignant/205.jpg,1
-skin_raw/Project Code/data/train/malignant/1415.jpg,1
+skin_raw/Project Code/data/train/malignant/88.jpg,1
+skin_raw/Project Code/data/train/malignant/699.jpg,1
+skin_raw/Project Code/data/train/malignant/1246.jpg,1
+skin_raw/Project Code/data/test/malignant/696.jpg,1
+skin_raw/Project Code/data/test/malignant/1286.jpg,1
+skin_raw/Project Code/data/train/malignant/1142.jpg,1
+skin_raw/Project Code/data/train/malignant/1193.jpg,1
+skin_raw/Project Code/data/train/malignant/42.jpg,1
+skin_raw/Project Code/data/train/malignant/5.jpg,1
+skin_raw/Project Code/data/train/malignant/351.jpg,1
+skin_raw/Project Code/data/train/malignant/910.jpg,1
+skin_raw/Project Code/data/train/malignant/741.jpg,1
+skin_raw/Project Code/data/train/malignant/545.jpg,1
+skin_raw/Project Code/data/train/malignant/931.jpg,1
+skin_raw/Project Code/data/train/malignant/1247.jpg,1
+skin_raw/Project Code/data/test/malignant/1027.jpg,1
+skin_raw/Project Code/data/test/malignant/985.jpg,1
+skin_raw/Project Code/data/train/malignant/1423.jpg,1
 skin_raw/Project Code/data/test/malignant/871.jpg,1
-skin_raw/Project Code/data/test/malignant/568.jpg,1
-skin_raw/Project Code/data/train/malignant/629.jpg,1
+skin_raw/Project Code/data/train/malignant/909.jpg,1
+skin_raw/Project Code/data/train/malignant/550.jpg,1
 skin_raw/Project Code/data/test/malignant/881.jpg,1
-skin_raw/Project Code/data/train/malignant/1064.jpg,1
-skin_raw/Project Code/data/test/malignant/66.jpg,1
-skin_raw/Project Code/data/test/malignant/511.jpg,1
-skin_raw/Project Code/data/test/malignant/424.jpg,1
-skin_raw/Project Code/data/train/malignant/974.jpg,1
-skin_raw/Project Code/data/train/malignant/548.jpg,1
-skin_raw/Project Code/data/train/malignant/891.jpg,1
-skin_raw/Project Code/data/train/malignant/1334.jpg,1
-skin_raw/Project Code/data/train/malignant/821.jpg,1
-skin_raw/Project Code/data/train/malignant/737.jpg,1
-skin_raw/Project Code/data/train/malignant/1154.jpg,1
-skin_raw/Project Code/data/train/malignant/816.jpg,1
-skin_raw/Project Code/data/test/malignant/445.jpg,1
-skin_raw/Project Code/data/train/malignant/72.jpg,1
-skin_raw/Project Code/data/test/malignant/757.jpg,1
-skin_raw/Project Code/data/test/malignant/602.jpg,1
-skin_raw/Project Code/data/train/malignant/234.jpg,1
-skin_raw/Project Code/data/train/malignant/433.jpg,1
+skin_raw/Project Code/data/train/malignant/907.jpg,1
+skin_raw/Project Code/data/train/malignant/1435.jpg,1
+skin_raw/Project Code/data/train/malignant/290.jpg,1
+skin_raw/Project Code/data/train/malignant/1169.jpg,1
+skin_raw/Project Code/data/test/malignant/1151.jpg,1
+skin_raw/Project Code/data/train/malignant/63.jpg,1
+skin_raw/Project Code/data/train/malignant/1214.jpg,1
+skin_raw/Project Code/data/test/malignant/670.jpg,1
+skin_raw/Project Code/data/train/malignant/1399.jpg,1
+skin_raw/Project Code/data/train/malignant/1340.jpg,1
+skin_raw/Project Code/data/train/malignant/59.jpg,1
+skin_raw/Project Code/data/test/malignant/1173.jpg,1
+skin_raw/Project Code/data/test/malignant/953.jpg,1
+skin_raw/Project Code/data/train/malignant/223.jpg,1
+skin_raw/Project Code/data/test/malignant/73.jpg,1
+skin_raw/Project Code/data/train/malignant/48.jpg,1
+skin_raw/Project Code/data/train/malignant/245.jpg,1
+skin_raw/Project Code/data/train/malignant/1099.jpg,1
+skin_raw/Project Code/data/train/malignant/1237.jpg,1
+skin_raw/Project Code/data/train/malignant/1394.jpg,1
+skin_raw/Project Code/data/train/malignant/1028.jpg,1
+skin_raw/Project Code/data/train/malignant/357.jpg,1
+skin_raw/Project Code/data/train/malignant/431.jpg,1
+skin_raw/Project Code/data/train/malignant/1335.jpg,1
+skin_raw/Project Code/data/train/malignant/611.jpg,1
 skin_raw/Project Code/data/test/malignant/483.jpg,1
-skin_raw/Project Code/data/train/malignant/543.jpg,1
-skin_raw/Project Code/data/train/malignant/1469.jpg,1
-skin_raw/Project Code/data/train/malignant/1371.jpg,1
-skin_raw/Project Code/data/train/malignant/1015.jpg,1
-skin_raw/Project Code/data/test/malignant/778.jpg,1
-skin_raw/Project Code/data/train/malignant/805.jpg,1
-skin_raw/Project Code/data/test/malignant/421.jpg,1
-skin_raw/Project Code/data/train/malignant/1123.jpg,1
-skin_raw/Project Code/data/train/malignant/903.jpg,1
-skin_raw/Project Code/data/train/malignant/563.jpg,1
-skin_raw/Project Code/data/train/benign/1097.jpg,0
-skin_raw/Project Code/data/train/benign/1207.jpg,0
-skin_raw/Project Code/data/train/benign/930.jpg,0
-skin_raw/Project Code/data/train/benign/1169.jpg,0
-skin_raw/Project Code/data/train/benign/418.jpg,0
+skin_raw/Project Code/data/train/malignant/626.jpg,1
+skin_raw/Project Code/data/test/malignant/808.jpg,1
+skin_raw/Project Code/data/train/malignant/671.jpg,1
+skin_raw/Project Code/data/train/malignant/261.jpg,1
+skin_raw/Project Code/data/train/malignant/1337.jpg,1
+skin_raw/Project Code/data/test/benign/1514.jpg,0
+skin_raw/Project Code/data/train/benign/1708.jpg,0
+skin_raw/Project Code/data/train/benign/1089.jpg,0
+skin_raw/Project Code/data/test/benign/313.jpg,0
+skin_raw/Project Code/data/test/benign/1714.jpg,0
+skin_raw/Project Code/data/train/benign/669.jpg,0
+skin_raw/Project Code/data/train/benign/1667.jpg,0
+skin_raw/Project Code/data/train/benign/940.jpg,0
+skin_raw/Project Code/data/test/benign/1273.jpg,0
+skin_raw/Project Code/data/test/benign/1180.jpg,0
 skin_raw/Project Code/data/train/benign/1379.jpg,0
-skin_raw/Project Code/data/train/benign/759.jpg,0
-skin_raw/Project Code/data/train/benign/1684.jpg,0
+skin_raw/Project Code/data/train/benign/1111.jpg,0
+skin_raw/Project Code/data/train/benign/1455.jpg,0
+skin_raw/Project Code/data/train/benign/509.jpg,0
+skin_raw/Project Code/data/train/benign/1569.jpg,0
 skin_raw/Project Code/data/train/benign/192.jpg,0
-skin_raw/Project Code/data/train/benign/1431.jpg,0
-skin_raw/Project Code/data/train/benign/1713.jpg,0
-skin_raw/Project Code/data/train/benign/189.jpg,0
-skin_raw/Project Code/data/train/benign/883.jpg,0
-skin_raw/Project Code/data/train/benign/1005.jpg,0
-skin_raw/Project Code/data/train/benign/952.jpg,0
-skin_raw/Project Code/data/train/benign/740.jpg,0
-skin_raw/Project Code/data/train/malignant/1409.jpg,1
-skin_raw/Project Code/data/train/malignant/45.jpg,1
-skin_raw/Project Code/data/train/malignant/172.jpg,1
-skin_raw/Project Code/data/test/malignant/947.jpg,1
-skin_raw/Project Code/data/train/malignant/1302.jpg,1
-skin_raw/Project Code/data/train/malignant/704.jpg,1
-skin_raw/Project Code/data/train/malignant/955.jpg,1
-skin_raw/Project Code/data/train/malignant/82.jpg,1
-skin_raw/Project Code/data/train/malignant/565.jpg,1
-skin_raw/Project Code/data/train/malignant/1389.jpg,1
-skin_raw/Project Code/data/test/malignant/195.jpg,1
-skin_raw/Project Code/data/train/malignant/775.jpg,1
-skin_raw/Project Code/data/train/malignant/657.jpg,1
+skin_raw/Project Code/data/train/benign/1152.jpg,0
+skin_raw/Project Code/data/test/benign/10.jpg,0
+skin_raw/Project Code/data/test/benign/880.jpg,0
+skin_raw/Project Code/data/train/malignant/352.jpg,1
+skin_raw/Project Code/data/test/malignant/709.jpg,1
+skin_raw/Project Code/data/train/malignant/1090.jpg,1
+skin_raw/Project Code/data/train/malignant/534.jpg,1
+skin_raw/Project Code/data/train/malignant/980.jpg,1
+skin_raw/Project Code/data/train/malignant/294.jpg,1
+skin_raw/Project Code/data/train/malignant/987.jpg,1
+skin_raw/Project Code/data/train/malignant/140.jpg,1
+skin_raw/Project Code/data/train/malignant/941.jpg,1
+skin_raw/Project Code/data/train/malignant/576.jpg,1
 skin_raw/Project Code/data/train/malignant/765.jpg,1
-skin_raw/Project Code/data/train/benign/1175.jpg,0
-skin_raw/Project Code/data/train/benign/793.jpg,0
-skin_raw/Project Code/data/train/benign/1725.jpg,0
-skin_raw/Project Code/data/train/benign/308.jpg,0
-skin_raw/Project Code/data/train/benign/1581.jpg,0
-skin_raw/Project Code/data/train/benign/310.jpg,0
-skin_raw/Project Code/data/train/benign/447.jpg,0
-skin_raw/Project Code/data/train/benign/981.jpg,0
-skin_raw/Project Code/data/train/benign/440.jpg,0
-skin_raw/Project Code/data/test/benign/893.jpg,0
-skin_raw/Project Code/data/train/benign/460.jpg,0
-skin_raw/Project Code/data/train/benign/1636.jpg,0
-skin_raw/Project Code/data/train/benign/941.jpg,0
-skin_raw/Project Code/data/train/benign/749.jpg,0
-skin_raw/Project Code/data/train/benign/357.jpg,0
-skin_raw/Project Code/data/test/benign/31.jpg,0
-skin_raw/Project Code/data/train/benign/1625.jpg,0
-skin_raw/Project Code/data/train/benign/1751.jpg,0
-skin_raw/Project Code/data/train/benign/123.jpg,0
-skin_raw/Project Code/data/test/benign/437.jpg,0
-skin_raw/Project Code/data/test/malignant/419.jpg,1
-skin_raw/Project Code/data/train/malignant/47.jpg,1
-skin_raw/Project Code/data/train/malignant/878.jpg,1
-skin_raw/Project Code/data/train/malignant/366.jpg,1
-skin_raw/Project Code/data/test/malignant/1170.jpg,1
-skin_raw/Project Code/data/train/malignant/99.jpg,1
-skin_raw/Project Code/data/train/malignant/1032.jpg,1
-skin_raw/Project Code/data/train/malignant/423.jpg,1
-skin_raw/Project Code/data/train/malignant/112.jpg,1
-skin_raw/Project Code/data/train/malignant/1212.jpg,1
-skin_raw/Project Code/data/test/malignant/1320.jpg,1
-skin_raw/Project Code/data/train/malignant/102.jpg,1
-skin_raw/Project Code/data/train/malignant/1077.jpg,1
-fitz_raw/nv/co-ne_f1_47_5ba8b780.jpg,0
-fitz_raw/nv/co-ne_f1_55_029ab44d.jpg,0
-fitz_raw/nv/co-ne_f2_57_70f0fd4d.jpg,0
-fitz_raw/nv/co-ne_f3_63_c2ad4097.jpg,0
-fitz_raw/nv/co-ne_f4_2_a8583006.jpg,0
+skin_raw/Project Code/data/train/malignant/1467.jpg,1
+skin_raw/Project Code/data/train/benign/89.jpg,0
+skin_raw/Project Code/data/train/benign/7.jpg,0
+skin_raw/Project Code/data/train/benign/184.jpg,0
+skin_raw/Project Code/data/test/benign/1592.jpg,0
+skin_raw/Project Code/data/test/benign/1412.jpg,0
+skin_raw/Project Code/data/train/benign/709.jpg,0
+skin_raw/Project Code/data/test/benign/668.jpg,0
+skin_raw/Project Code/data/train/benign/1201.jpg,0
+skin_raw/Project Code/data/train/benign/204.jpg,0
+skin_raw/Project Code/data/train/benign/687.jpg,0
+skin_raw/Project Code/data/train/benign/1164.jpg,0
+skin_raw/Project Code/data/train/benign/1324.jpg,0
+skin_raw/Project Code/data/train/benign/244.jpg,0
+skin_raw/Project Code/data/train/benign/584.jpg,0
+skin_raw/Project Code/data/train/benign/145.jpg,0
+skin_raw/Project Code/data/train/benign/1435.jpg,0
+skin_raw/Project Code/data/train/benign/489.jpg,0
+skin_raw/Project Code/data/train/benign/1039.jpg,0
+skin_raw/Project Code/data/train/benign/412.jpg,0
+skin_raw/Project Code/data/train/benign/1470.jpg,0
+skin_raw/Project Code/data/train/benign/1383.jpg,0
+skin_raw/Project Code/data/train/benign/1236.jpg,0
+skin_raw/Project Code/data/train/benign/1160.jpg,0
+skin_raw/Project Code/data/train/benign/68.jpg,0
+skin_raw/Project Code/data/train/benign/439.jpg,0
+skin_raw/Project Code/data/train/malignant/15.jpg,1
+skin_raw/Project Code/data/train/malignant/277.jpg,1
+skin_raw/Project Code/data/train/malignant/1217.jpg,1
+skin_raw/Project Code/data/train/malignant/1222.jpg,1
+skin_raw/Project Code/data/train/malignant/640.jpg,1
+skin_raw/Project Code/data/train/malignant/791.jpg,1
+skin_raw/Project Code/data/test/malignant/749.jpg,1
+skin_raw/Project Code/data/train/malignant/289.jpg,1
+skin_raw/Project Code/data/test/malignant/390.jpg,1
+skin_raw/Project Code/data/train/malignant/209.jpg,1
+skin_raw/Project Code/data/train/malignant/228.jpg,1
+skin_raw/Project Code/data/test/malignant/1430.jpg,1
+skin_raw/Project Code/data/train/malignant/476.jpg,1
+skin_raw/Project Code/data/train/malignant/886.jpg,1
+skin_raw/Project Code/data/test/malignant/356.jpg,1
+skin_raw/Project Code/data/test/malignant/887.jpg,1
+fitz_raw/nv/co-ne_f1_54_2b407981.jpg,0
+fitz_raw/nv/co-ne_f3_42_b506b138.jpg,0
+fitz_raw/nv/co-ne_f4_17_c273d2ad.jpg,0
 fitz_raw/nv/ep-ne_f0_10_127c095d.jpg,0
-fitz_raw/nv/ep-ne_f1_0_d98b961e.jpg,0
+fitz_raw/nv/ep-ne_f0_75_4cbd191d.jpg,0
 fitz_raw/nv/ep-ne_f1_20_16e46cf9.jpg,0
-fitz_raw/nv/ep-ne_f1_37_883073ce.jpg,0
-fitz_raw/nv/ep-ne_f1_40_aa15d4ec.jpg,0
-fitz_raw/nv/ep-ne_f1_7_88e1b036.jpg,0
-fitz_raw/nv/ep-ne_f1_88_c440c425.jpg,0
-fitz_raw/nv/ep-ne_f2_1_6f93aa75.jpg,0
-fitz_raw/nv/ep-ne_f4_46_4b1f5f36.jpg,0
-fitz_raw/nv/ep-ne_f4_69_d10b1536.jpg,0
-fitz_raw/nv/ha-ne_f1_77_ff4e3f0f.jpg,0
-fitz_raw/nv/ha-ne_f2_52_5df724c6.jpg,0
+fitz_raw/nv/ep-ne_f1_35_e2230d55.jpg,0
+fitz_raw/nv/ep-ne_f1_43_0aa94879.jpg,0
+fitz_raw/nv/ep-ne_f1_51_ed522f36.jpg,0
+fitz_raw/nv/ep-ne_f1_74_0a973eee.jpg,0
+fitz_raw/nv/ep-ne_f1_9_33d93df0.jpg,0
+fitz_raw/nv/ep-ne_f2_34_83026368.jpg,0
+fitz_raw/nv/ep-ne_f2_55_20fa1e49.jpg,0
+fitz_raw/nv/ep-ne_f5_61_e506b647.jpg,0
+fitz_raw/nv/ha-ne_f2_0_67af6e29.jpg,0
+fitz_raw/nv/ha-ne_f2_47_e122dc6b.jpg,0
+fitz_raw/nv/ha-ne_f2_63_0e040061.jpg,0
 fitz_raw/nv/ha-ne_f2_65_8647998b.jpg,0
-fitz_raw/nv/ha-ne_f3_22_1bafc443.jpg,0
-fitz_raw/nv/ha-ne_f3_27_bf099025.jpg,0
+fitz_raw/nv/ha-ne_f3_55_dafa8331.jpg,0
 fitz_raw/nv/ha-ne_f3_75_510413b3.jpg,0
-fitz_raw/nv/ha-ne_f4_20_f27cd92c.jpg,0
-fitz_raw/nv/ha-ne_f4_21_a72a10a9.jpg,0
-fitz_raw/nv/ha-ne_f4_7_b1098b20.jpg,0
-fitz_raw/nv/ha-ne_f5_5_f2eda43c.jpg,0
-fitz_raw/nv/ha-ne_f6_44_94238b7b.jpg,0
-fitz_raw/nv/ne-ne_f0_78_b6cf008d.jpg,0
+fitz_raw/nv/ha-ne_f4_37_c8a80bba.jpg,0
+fitz_raw/nv/ha-ne_f5_38_a11c754f.jpg,0
 fitz_raw/nv/ne-ne_f1_20_bf2efda0.jpg,0
-fitz_raw/nv/ne-ne_f1_39_ca1b4cfe.jpg,0
 fitz_raw/nv/ne-ne_f1_79_d6b5dd9e.jpg,0
-fitz_raw/nv/ne-ne_f2_24_13563b4c.jpg,0
-fitz_raw/nv/ne-ne_f2_27_9c468f88.jpg,0
-fitz_raw/nv/ne-ne_f2_55_ffb2a785.jpg,0
-fitz_raw/nv/ne-ne_f4_33_b71c0b85.jpg,0
-fitz_raw/nv/ne-ne_f5_71_9f982f2c.jpg,0
-fitz_raw/bkl/se-de_f2_120_61356a7e.jpg,0
-fitz_raw/bkl/se-de_f2_12_647cc89c.jpg,0
-fitz_raw/bkl/se-de_f2_22_8c9c8d84.jpg,0
+fitz_raw/nv/ne-ne_f2_14_41c04ddd.jpg,0
+fitz_raw/nv/ne-ne_f2_31_377119a9.jpg,0
+fitz_raw/nv/ne-ne_f2_49_c6a9be15.jpg,0
+fitz_raw/nv/ne-ne_f2_65_25baea35.jpg,0
+fitz_raw/bkl/se-de_f1_40_c9611ae0.jpg,0
+fitz_raw/bkl/se-de_f1_53_bfedcccb.jpg,0
+fitz_raw/bkl/se-de_f2_101_32f9096c.jpg,0
+fitz_raw/bkl/se-de_f2_13_a5547487.jpg,0
+fitz_raw/bkl/se-de_f2_41_b081ebda.jpg,0
 fitz_raw/bkl/se-de_f2_58_74fd7144.jpg,0
-fitz_raw/bkl/se-de_f3_76_d2848269.jpg,0
-fitz_raw/bkl/se-de_f3_87_ef800fcf.jpg,0
-fitz_raw/bkl/se-de_f4_52_6fbff7cb.jpg,0
-fitz_raw/bkl/se-ke_f1_1_a2abd32b.jpg,0
-fitz_raw/bkl/se-ke_f1_20_fc81b32a.jpg,0
-fitz_raw/bkl/se-ke_f1_23_63b6094e.jpg,0
+fitz_raw/bkl/se-de_f2_97_9f69f108.jpg,0
+fitz_raw/bkl/se-de_f3_93_e12cbe99.jpg,0
+fitz_raw/bkl/se-de_f6_62_efeac4e9.jpg,0
+fitz_raw/bkl/se-ke_f2_22_8adbab80.jpg,0
 fitz_raw/bkl/se-ke_f2_39_123f1416.jpg,0
-fitz_raw/bkl/se-ke_f2_40_12056f48.jpg,0
-fitz_raw/bkl/se-ke_f2_58_ae597315.jpg,0
-fitz_raw/bkl/se-ke_f2_63_57885e3f.jpg,0
-fitz_raw/bkl/se-ke_f6_0_3c421aa1.jpg,0
-fitz_raw/df/defi_f1_47_21a85638.jpg,0
-fitz_raw/df/defi_f2_1_99247c9f.jpg,0
+fitz_raw/bkl/se-ke_f4_13_dbaaaf43.jpg,0
+fitz_raw/df/defi_f1_25_db7e857d.jpg,0
+fitz_raw/df/defi_f2_22_bc3c9dd4.jpg,0
 fitz_raw/df/defi_f2_58_ccbdf86f.jpg,0
-fitz_raw/df/defi_f2_9_5ec9109b.jpg,0
-fitz_raw/df/defi_f3_28_e29dbcf1.jpg,0
-fitz_raw/df/defi_f3_35_7781a3d6.jpg,0
-fitz_raw/df/defi_f3_74_5a84d9c3.jpg,0
-fitz_raw/df/defi_f3_77_78f71a3a.jpg,0
-fitz_raw/df/defi_f3_78_32e46d3d.jpg,0
-fitz_raw/mel/ma-me_f0_51_b6a30b0b.jpg,1
-fitz_raw/mel/ma-me_f0_71_9506d68f.jpg,1
-fitz_raw/mel/ma-me_f1_59_c8a69623.jpg,1
-fitz_raw/mel/ma-me_f1_90_4644f52d.jpg,1
-fitz_raw/mel/ma-me_f2_110_ba250d0f.jpg,1
+fitz_raw/df/defi_f2_73_61c220d1.jpg,0
+bcn_raw/benign/IL0043308_ISIC_0055612.jpg,0
+bcn_raw/benign/IL0043308_ISIC_0069780.jpg,0
+bcn_raw/benign/IL0059975_ISIC_0054263.jpg,0
+bcn_raw/benign/IL0303748_ISIC_0054996.jpg,0
+bcn_raw/benign/IL0303748_ISIC_0056533.jpg,0
+bcn_raw/benign/IL0327320_ISIC_0058604.jpg,0
+bcn_raw/benign/IL0327320_ISIC_0071664.jpg,0
+bcn_raw/benign/IL0328978_ISIC_0055973.jpg,0
+bcn_raw/benign/IL0328978_ISIC_0058785.jpg,0
+bcn_raw/benign/IL0337638_ISIC_0069793.jpg,0
+bcn_raw/benign/IL0337638_ISIC_0072579.jpg,0
+bcn_raw/benign/IL0354402_ISIC_0067068.jpg,0
+bcn_raw/benign/IL0354402_ISIC_0071292.jpg,0
+bcn_raw/benign/IL0384937_ISIC_0063136.jpg,0
+bcn_raw/benign/IL0405704_ISIC_0058158.jpg,0
+bcn_raw/benign/IL0405704_ISIC_0072094.jpg,0
+bcn_raw/benign/IL0451357_ISIC_0062334.jpg,0
+bcn_raw/benign/IL0458120_ISIC_0061147.jpg,0
+bcn_raw/benign/IL0458120_ISIC_0061562.jpg,0
+bcn_raw/benign/IL0460940_ISIC_0053921.jpg,0
+bcn_raw/benign/IL0520655_ISIC_0067882.jpg,0
+bcn_raw/benign/IL0548789_ISIC_0053883.jpg,0
+bcn_raw/benign/IL0548789_ISIC_0072167.jpg,0
+bcn_raw/benign/IL0582415_ISIC_0054864.jpg,0
+bcn_raw/benign/IL0582415_ISIC_0063835.jpg,0
+bcn_raw/benign/IL0619048_ISIC_0055316.jpg,0
+bcn_raw/benign/IL0619048_ISIC_0055446.jpg,0
+bcn_raw/benign/IL0756381_ISIC_0056789.jpg,0
+bcn_raw/benign/IL0756381_ISIC_0062603.jpg,0
+bcn_raw/benign/IL0772398_ISIC_0068902.jpg,0
+bcn_raw/benign/IL0803187_ISIC_0069431.jpg,0
+bcn_raw/benign/IL0803187_ISIC_0072849.jpg,0
+bcn_raw/benign/IL0873937_ISIC_0057489.jpg,0
+bcn_raw/benign/IL0873937_ISIC_0064418.jpg,0
+bcn_raw/benign/IL0877350_ISIC_0057871.jpg,0
+bcn_raw/benign/IL0877350_ISIC_0070898.jpg,0
+bcn_raw/benign/IL0892078_ISIC_0054033.jpg,0
+bcn_raw/benign/IL0892078_ISIC_0062307.jpg,0
+bcn_raw/benign/IL0892743_ISIC_0057423.jpg,0
+bcn_raw/benign/IL0908390_ISIC_0056460.jpg,0
+bcn_raw/benign/IL0908390_ISIC_0065936.jpg,0
+bcn_raw/benign/IL0925572_ISIC_0058534.jpg,0
+bcn_raw/benign/IL0925572_ISIC_0068668.jpg,0
+bcn_raw/benign/IL0957509_ISIC_0062555.jpg,0
+bcn_raw/benign/IL0957509_ISIC_0064826.jpg,0
+bcn_raw/benign/IL0962480_ISIC_0070934.jpg,0
+bcn_raw/benign/IL0962480_ISIC_0072521.jpg,0
+bcn_raw/benign/IL1111877_ISIC_0055199.jpg,0
+bcn_raw/benign/IL1111877_ISIC_0069494.jpg,0
+bcn_raw/benign/IL1167595_ISIC_0054888.jpg,0
+bcn_raw/benign/IL1167595_ISIC_0063490.jpg,0
+bcn_raw/benign/IL1177697_ISIC_0062516.jpg,0
+bcn_raw/benign/IL1177697_ISIC_0067250.jpg,0
+bcn_raw/benign/IL1206615_ISIC_0063239.jpg,0
+bcn_raw/benign/IL1206615_ISIC_0064193.jpg,0
+bcn_raw/benign/IL1207134_ISIC_0057201.jpg,0
+bcn_raw/benign/IL1207134_ISIC_0059781.jpg,0
+bcn_raw/benign/IL1228637_ISIC_0065233.jpg,0
+bcn_raw/benign/IL1228637_ISIC_0070928.jpg,0
+bcn_raw/benign/IL1252206_ISIC_0055332.jpg,0
+bcn_raw/benign/IL1252206_ISIC_0061650.jpg,0
+bcn_raw/benign/IL1270450_ISIC_0057062.jpg,0
+bcn_raw/benign/IL1270450_ISIC_0071166.jpg,0
+bcn_raw/benign/IL1293880_ISIC_0063789.jpg,0
+bcn_raw/benign/IL1293880_ISIC_0069412.jpg,0
+bcn_raw/benign/IL1408872_ISIC_0056270.jpg,0
+bcn_raw/benign/IL1408872_ISIC_0069326.jpg,0
+bcn_raw/benign/IL1470609_ISIC_0063642.jpg,0
+bcn_raw/benign/IL1470609_ISIC_0070210.jpg,0
+bcn_raw/benign/IL1511513_ISIC_0065071.jpg,0
+bcn_raw/benign/IL1511513_ISIC_0068809.jpg,0
+bcn_raw/benign/IL1604930_ISIC_0061842.jpg,0
+bcn_raw/benign/IL1604930_ISIC_0069805.jpg,0
+bcn_raw/benign/IL1704353_ISIC_0066299.jpg,0
+bcn_raw/benign/IL1704353_ISIC_0072244.jpg,0
+bcn_raw/benign/IL1733355_ISIC_0057651.jpg,0
+bcn_raw/benign/IL1733355_ISIC_0070862.jpg,0
+bcn_raw/benign/IL1733482_ISIC_0054882.jpg,0
+bcn_raw/benign/IL1733482_ISIC_0065291.jpg,0
+bcn_raw/benign/IL1926770_ISIC_0061646.jpg,0
+bcn_raw/benign/IL1926770_ISIC_0062561.jpg,0
+bcn_raw/benign/IL1954900_ISIC_0068612.jpg,0
+bcn_raw/benign/IL1964850_ISIC_0055061.jpg,0
+bcn_raw/benign/IL1964850_ISIC_0056565.jpg,0
+bcn_raw/benign/IL2069610_ISIC_0058844.jpg,0
+bcn_raw/benign/IL2069610_ISIC_0060554.jpg,0
+bcn_raw/benign/IL2112912_ISIC_0055121.jpg,0
+bcn_raw/benign/IL2112912_ISIC_0067362.jpg,0
+bcn_raw/benign/IL2130012_ISIC_0065184.jpg,0
+bcn_raw/benign/IL2130012_ISIC_0065592.jpg,0
+bcn_raw/benign/IL2151123_ISIC_0057713.jpg,0
+bcn_raw/benign/IL2151123_ISIC_0059419.jpg,0
+bcn_raw/benign/IL2220015_ISIC_0054815.jpg,0
+bcn_raw/benign/IL2220015_ISIC_0065251.jpg,0
+bcn_raw/benign/IL2318978_ISIC_0056405.jpg,0
+bcn_raw/benign/IL2318978_ISIC_0059876.jpg,0
+bcn_raw/benign/IL2380736_ISIC_0058311.jpg,0
+bcn_raw/benign/IL2380736_ISIC_0063678.jpg,0
+bcn_raw/benign/IL2393619_ISIC_0063570.jpg,0
+bcn_raw/benign/IL2393619_ISIC_0063857.jpg,0
+bcn_raw/benign/IL2461044_ISIC_0056828.jpg,0
+bcn_raw/benign/IL2461044_ISIC_0068134.jpg,0
+bcn_raw/benign/IL2509791_ISIC_0061212.jpg,0
+bcn_raw/benign/IL2509791_ISIC_0061273.jpg,0
+bcn_raw/benign/IL2553009_ISIC_0054195.jpg,0
+bcn_raw/benign/IL2553009_ISIC_0061635.jpg,0
+bcn_raw/benign/IL2574826_ISIC_0057207.jpg,0
+bcn_raw/benign/IL2574826_ISIC_0060088.jpg,0
+bcn_raw/benign/IL2582465_ISIC_0059039.jpg,0
+bcn_raw/benign/IL2582465_ISIC_0063932.jpg,0
+bcn_raw/benign/IL2590967_ISIC_0065812.jpg,0
+bcn_raw/benign/IL2590967_ISIC_0071474.jpg,0
+bcn_raw/benign/IL2625237_ISIC_0061317.jpg,0
+bcn_raw/benign/IL2625237_ISIC_0071488.jpg,0
+bcn_raw/benign/IL2630414_ISIC_0062502.jpg,0
+bcn_raw/benign/IL2630414_ISIC_0070212.jpg,0
+bcn_raw/benign/IL2656669_ISIC_0068986.jpg,0
+bcn_raw/benign/IL2656669_ISIC_0069968.jpg,0
+bcn_raw/benign/IL2730276_ISIC_0064384.jpg,0
+bcn_raw/benign/IL2730276_ISIC_0069590.jpg,0
+bcn_raw/benign/IL2739494_ISIC_0054470.jpg,0
+bcn_raw/benign/IL2739494_ISIC_0067884.jpg,0
+bcn_raw/benign/IL2763447_ISIC_0054428.jpg,0
+bcn_raw/benign/IL2763447_ISIC_0055435.jpg,0
+bcn_raw/benign/IL2826880_ISIC_0060667.jpg,0
+bcn_raw/benign/IL2826880_ISIC_0064637.jpg,0
+bcn_raw/benign/IL2874048_ISIC_0062607.jpg,0
+bcn_raw/benign/IL2874048_ISIC_0070559.jpg,0
+bcn_raw/benign/IL2948601_ISIC_0056135.jpg,0
+bcn_raw/benign/IL2948601_ISIC_0064138.jpg,0
+bcn_raw/benign/IL2965493_ISIC_0069376.jpg,0
+bcn_raw/benign/IL2970611_ISIC_0065528.jpg,0
+bcn_raw/benign/IL2970611_ISIC_0068314.jpg,0
+bcn_raw/benign/IL2972151_ISIC_0065053.jpg,0
+bcn_raw/benign/IL2972151_ISIC_0069739.jpg,0
+bcn_raw/benign/IL3127792_ISIC_0060881.jpg,0
+bcn_raw/benign/IL3127792_ISIC_0072972.jpg,0
+bcn_raw/benign/IL3177316_ISIC_0063003.jpg,0
+bcn_raw/benign/IL3177316_ISIC_0071194.jpg,0
+bcn_raw/benign/IL3265194_ISIC_0064227.jpg,0
+bcn_raw/benign/IL3265194_ISIC_0068456.jpg,0
+bcn_raw/benign/IL3289786_ISIC_0057746.jpg,0
+bcn_raw/benign/IL3289786_ISIC_0062047.jpg,0
+bcn_raw/benign/IL3303345_ISIC_0061545.jpg,0
+bcn_raw/benign/IL3303345_ISIC_0072097.jpg,0
+bcn_raw/benign/IL3312883_ISIC_0065393.jpg,0
+bcn_raw/benign/IL3312883_ISIC_0072742.jpg,0
+bcn_raw/benign/IL3369690_ISIC_0068841.jpg,0
+bcn_raw/benign/IL3405061_ISIC_0057649.jpg,0
+bcn_raw/benign/IL3405061_ISIC_0064482.jpg,0
+bcn_raw/benign/IL3472048_ISIC_0067880.jpg,0
+bcn_raw/benign/IL3472048_ISIC_0068608.jpg,0
+bcn_raw/benign/IL3502382_ISIC_0053577.jpg,0
+bcn_raw/benign/IL3502382_ISIC_0065603.jpg,0
+bcn_raw/benign/IL3521133_ISIC_0056253.jpg,0
+bcn_raw/benign/IL3521133_ISIC_0058374.jpg,0
+bcn_raw/benign/IL3579825_ISIC_0065238.jpg,0
+bcn_raw/benign/IL3579825_ISIC_0067244.jpg,0
+bcn_raw/benign/IL3592009_ISIC_0059959.jpg,0
+bcn_raw/benign/IL3592009_ISIC_0069398.jpg,0
+bcn_raw/benign/IL3617754_ISIC_0056288.jpg,0
+bcn_raw/benign/IL3617754_ISIC_0062677.jpg,0
+bcn_raw/benign/IL3670264_ISIC_0058283.jpg,0
+bcn_raw/benign/IL3722169_ISIC_0057036.jpg,0
+bcn_raw/benign/IL3722169_ISIC_0073114.jpg,0
+bcn_raw/benign/IL3807065_ISIC_0059192.jpg,0
+bcn_raw/benign/IL3807065_ISIC_0060271.jpg,0
+bcn_raw/benign/IL3832546_ISIC_0064374.jpg,0
+bcn_raw/benign/IL3832546_ISIC_0064527.jpg,0
+bcn_raw/benign/IL3839520_ISIC_0059479.jpg,0
+bcn_raw/benign/IL3839520_ISIC_0059498.jpg,0
+bcn_raw/benign/IL3848359_ISIC_0059407.jpg,0
+bcn_raw/benign/IL3848359_ISIC_0067976.jpg,0
+bcn_raw/benign/IL3861541_ISIC_0057749.jpg,0
+bcn_raw/benign/IL3915904_ISIC_0055263.jpg,0
+bcn_raw/benign/IL3915904_ISIC_0059552.jpg,0
+bcn_raw/benign/IL3927833_ISIC_0055472.jpg,0
+bcn_raw/benign/IL3927833_ISIC_0065966.jpg,0
+bcn_raw/benign/IL3940505_ISIC_0055470.jpg,0
+bcn_raw/benign/IL3940505_ISIC_0061872.jpg,0
+bcn_raw/benign/IL4015565_ISIC_0056693.jpg,0
+bcn_raw/benign/IL4015565_ISIC_0072153.jpg,0
+bcn_raw/benign/IL4021096_ISIC_0065558.jpg,0
+bcn_raw/benign/IL4021096_ISIC_0069830.jpg,0
+bcn_raw/benign/IL4026210_ISIC_0060714.jpg,0
+bcn_raw/benign/IL4026210_ISIC_0070030.jpg,0
+bcn_raw/benign/IL4030534_ISIC_0059122.jpg,0
+bcn_raw/benign/IL4049128_ISIC_0057066.jpg,0
+bcn_raw/benign/IL4049128_ISIC_0071022.jpg,0
+bcn_raw/benign/IL4091114_ISIC_0059792.jpg,0
+bcn_raw/benign/IL4091114_ISIC_0062012.jpg,0
+bcn_raw/benign/IL4187172_ISIC_0056274.jpg,0
+bcn_raw/benign/IL4187172_ISIC_0062779.jpg,0
+bcn_raw/benign/IL4194005_ISIC_0057497.jpg,0
+bcn_raw/benign/IL4198414_ISIC_0065124.jpg,0
+bcn_raw/benign/IL4269172_ISIC_0062337.jpg,0
+bcn_raw/benign/IL4269172_ISIC_0063115.jpg,0
+bcn_raw/benign/IL4284368_ISIC_0064932.jpg,0
+bcn_raw/benign/IL4284368_ISIC_0070173.jpg,0
+bcn_raw/benign/IL4307437_ISIC_0061117.jpg,0
+bcn_raw/benign/IL4307437_ISIC_0062997.jpg,0
+bcn_raw/benign/IL4369389_ISIC_0060050.jpg,0
+bcn_raw/benign/IL4390903_ISIC_0070388.jpg,0
+bcn_raw/benign/IL4390903_ISIC_0072801.jpg,0
+bcn_raw/benign/IL4539070_ISIC_0055365.jpg,0
+bcn_raw/benign/IL4539070_ISIC_0062888.jpg,0
+bcn_raw/benign/IL4578013_ISIC_0053540.jpg,0
+bcn_raw/benign/IL4578013_ISIC_0061525.jpg,0
+bcn_raw/benign/IL4658555_ISIC_0054308.jpg,0
+bcn_raw/benign/IL4658555_ISIC_0059245.jpg,0
+bcn_raw/benign/IL4670450_ISIC_0057924.jpg,0
+bcn_raw/benign/IL4670450_ISIC_0065630.jpg,0
+bcn_raw/benign/IL4677410_ISIC_0059951.jpg,0
+bcn_raw/benign/IL4677410_ISIC_0066986.jpg,0
+bcn_raw/benign/IL4710113_ISIC_0069616.jpg,0
+bcn_raw/benign/IL4710113_ISIC_0072671.jpg,0
+bcn_raw/benign/IL4758786_ISIC_0055888.jpg,0
+bcn_raw/benign/IL4758786_ISIC_0070818.jpg,0
+bcn_raw/benign/IL4824337_ISIC_0064908.jpg,0
+bcn_raw/benign/IL4824337_ISIC_0071493.jpg,0
+bcn_raw/benign/IL4831942_ISIC_0072076.jpg,0
+bcn_raw/benign/IL4858794_ISIC_0056779.jpg,0
+bcn_raw/benign/IL4858794_ISIC_0061409.jpg,0
+bcn_raw/benign/IL4871535_ISIC_0068870.jpg,0
+bcn_raw/benign/IL4871535_ISIC_0073110.jpg,0
+bcn_raw/benign/IL4886316_ISIC_0063903.jpg,0
+bcn_raw/benign/IL4886316_ISIC_0067551.jpg,0
+bcn_raw/benign/IL4897072_ISIC_0060813.jpg,0
+bcn_raw/benign/IL4897072_ISIC_0070954.jpg,0
+bcn_raw/benign/IL4972730_ISIC_0064189.jpg,0
+bcn_raw/benign/IL4972730_ISIC_0071898.jpg,0
+bcn_raw/benign/IL4977475_ISIC_0058340.jpg,0
+bcn_raw/benign/IL4977475_ISIC_0063096.jpg,0
+bcn_raw/benign/IL5061491_ISIC_0071645.jpg,0
+bcn_raw/benign/IL5061491_ISIC_0071998.jpg,0
+bcn_raw/benign/IL5099901_ISIC_0062537.jpg,0
+bcn_raw/benign/IL5099901_ISIC_0069392.jpg,0
+bcn_raw/benign/IL5119742_ISIC_0066668.jpg,0
+bcn_raw/benign/IL5119742_ISIC_0071038.jpg,0
+bcn_raw/benign/IL5121595_ISIC_0059944.jpg,0
+bcn_raw/benign/IL5121595_ISIC_0069363.jpg,0
+bcn_raw/benign/IL5125041_ISIC_0062811.jpg,0
+bcn_raw/benign/IL5125041_ISIC_0065763.jpg,0
+bcn_raw/benign/IL5200307_ISIC_0057925.jpg,0
+bcn_raw/benign/IL5200307_ISIC_0059067.jpg,0
+bcn_raw/benign/IL5206099_ISIC_0063910.jpg,0
+bcn_raw/benign/IL5206099_ISIC_0068734.jpg,0
+bcn_raw/benign/IL5234430_ISIC_0057493.jpg,0
+bcn_raw/benign/IL5234430_ISIC_0059463.jpg,0
+bcn_raw/benign/IL5273728_ISIC_0058111.jpg,0
+bcn_raw/benign/IL5273728_ISIC_0060470.jpg,0
+bcn_raw/benign/IL5457016_ISIC_0058031.jpg,0
+bcn_raw/benign/IL5457016_ISIC_0061028.jpg,0
+bcn_raw/benign/IL5528886_ISIC_0070098.jpg,0
+bcn_raw/benign/IL5528886_ISIC_0070203.jpg,0
+bcn_raw/benign/IL5540939_ISIC_0053464.jpg,0
+bcn_raw/benign/IL5540939_ISIC_0060948.jpg,0
+bcn_raw/benign/IL5549522_ISIC_0056286.jpg,0
+bcn_raw/benign/IL5565688_ISIC_0054850.jpg,0
+bcn_raw/benign/IL5565688_ISIC_0059465.jpg,0
+bcn_raw/benign/IL5592813_ISIC_0066222.jpg,0
+bcn_raw/benign/IL5592813_ISIC_0066713.jpg,0
+bcn_raw/benign/IL5606633_ISIC_0071704.jpg,0
+bcn_raw/benign/IL5606633_ISIC_0072703.jpg,0
+bcn_raw/benign/IL5617563_ISIC_0069955.jpg,0
+bcn_raw/benign/IL5617563_ISIC_0071333.jpg,0
+bcn_raw/benign/IL5685213_ISIC_0071233.jpg,0
+bcn_raw/benign/IL5704735_ISIC_0057646.jpg,0
+bcn_raw/benign/IL5704735_ISIC_0067035.jpg,0
+bcn_raw/benign/IL5710777_ISIC_0057293.jpg,0
+bcn_raw/benign/IL5710777_ISIC_0065554.jpg,0
+bcn_raw/benign/IL5754243_ISIC_0060317.jpg,0
+bcn_raw/benign/IL5754243_ISIC_0070897.jpg,0
+bcn_raw/benign/IL5788803_ISIC_0057541.jpg,0
+bcn_raw/benign/IL5788803_ISIC_0058411.jpg,0
+bcn_raw/benign/IL5804304_ISIC_0054508.jpg,0
+bcn_raw/benign/IL5804304_ISIC_0059235.jpg,0
+bcn_raw/benign/IL5867566_ISIC_0056418.jpg,0
+bcn_raw/benign/IL5867566_ISIC_0064316.jpg,0
+bcn_raw/benign/IL5890321_ISIC_0054499.jpg,0
+bcn_raw/benign/IL5890321_ISIC_0069618.jpg,0
+bcn_raw/benign/IL5933696_ISIC_0056480.jpg,0
+bcn_raw/benign/IL5933696_ISIC_0066755.jpg,0
+bcn_raw/benign/IL6053341_ISIC_0058546.jpg,0
+bcn_raw/benign/IL6053341_ISIC_0069570.jpg,0
+bcn_raw/benign/IL6110090_ISIC_0060697.jpg,0
+bcn_raw/benign/IL6110090_ISIC_0068550.jpg,0
+bcn_raw/benign/IL6183280_ISIC_0054547.jpg,0
+bcn_raw/benign/IL6183280_ISIC_0064377.jpg,0
+bcn_raw/benign/IL6184073_ISIC_0056778.jpg,0
+bcn_raw/benign/IL6184073_ISIC_0063123.jpg,0
+bcn_raw/benign/IL6197441_ISIC_0059110.jpg,0
+bcn_raw/benign/IL6197441_ISIC_0072484.jpg,0
+bcn_raw/benign/IL6407545_ISIC_0055426.jpg,0
+bcn_raw/benign/IL6415553_ISIC_0060024.jpg,0
+bcn_raw/benign/IL6415553_ISIC_0069303.jpg,0
+bcn_raw/benign/IL6513703_ISIC_0069288.jpg,0
+bcn_raw/benign/IL6513703_ISIC_0070276.jpg,0
+bcn_raw/benign/IL6535585_ISIC_0067065.jpg,0
+bcn_raw/benign/IL6535585_ISIC_0071317.jpg,0
+bcn_raw/benign/IL6593868_ISIC_0064215.jpg,0
+bcn_raw/benign/IL6593868_ISIC_0068518.jpg,0
+bcn_raw/benign/IL6641923_ISIC_0061706.jpg,0
+bcn_raw/benign/IL6641923_ISIC_0068475.jpg,0
+bcn_raw/benign/IL6743020_ISIC_0057223.jpg,0
+bcn_raw/benign/IL6743020_ISIC_0062412.jpg,0
+bcn_raw/benign/IL6871678_ISIC_0070698.jpg,0
+bcn_raw/benign/IL6881599_ISIC_0061871.jpg,0
+bcn_raw/benign/IL6881599_ISIC_0061892.jpg,0
+bcn_raw/benign/IL6967680_ISIC_0067980.jpg,0
+bcn_raw/benign/IL6967680_ISIC_0069013.jpg,0
+bcn_raw/benign/IL6997731_ISIC_0057098.jpg,0
+bcn_raw/benign/IL6997731_ISIC_0068365.jpg,0
+bcn_raw/benign/IL7126453_ISIC_0054142.jpg,0
+bcn_raw/benign/IL7126453_ISIC_0068991.jpg,0
+bcn_raw/benign/IL7151218_ISIC_0062760.jpg,0
+bcn_raw/benign/IL7151218_ISIC_0068967.jpg,0
+bcn_raw/benign/IL7205659_ISIC_0062267.jpg,0
+bcn_raw/benign/IL7205659_ISIC_0069426.jpg,0
+bcn_raw/benign/IL7220234_ISIC_0055593.jpg,0
+bcn_raw/benign/IL7220234_ISIC_0072246.jpg,0
+bcn_raw/benign/IL7354122_ISIC_0057312.jpg,0
+bcn_raw/benign/IL7354122_ISIC_0061868.jpg,0
+bcn_raw/benign/IL7418099_ISIC_0066779.jpg,0
+bcn_raw/benign/IL7418099_ISIC_0073015.jpg,0
+bcn_raw/benign/IL7451021_ISIC_0056323.jpg,0
+bcn_raw/benign/IL7451021_ISIC_0064178.jpg,0
+bcn_raw/benign/IL7454374_ISIC_0053642.jpg,0
+bcn_raw/benign/IL7454374_ISIC_0060595.jpg,0
+bcn_raw/benign/IL7455346_ISIC_0058679.jpg,0
+bcn_raw/benign/IL7455346_ISIC_0072858.jpg,0
+bcn_raw/benign/IL7564937_ISIC_0053673.jpg,0
+bcn_raw/benign/IL7564937_ISIC_0067176.jpg,0
+bcn_raw/benign/IL7565307_ISIC_0066768.jpg,0
+bcn_raw/benign/IL7565307_ISIC_0071531.jpg,0
+bcn_raw/benign/IL7566250_ISIC_0057103.jpg,0
+bcn_raw/benign/IL7566250_ISIC_0062071.jpg,0
+bcn_raw/benign/IL7592590_ISIC_0065436.jpg,0
+bcn_raw/benign/IL7592590_ISIC_0068837.jpg,0
+bcn_raw/benign/IL7592977_ISIC_0060732.jpg,0
+bcn_raw/benign/IL7592977_ISIC_0063294.jpg,0
+bcn_raw/benign/IL7615567_ISIC_0061766.jpg,0
+bcn_raw/benign/IL7615567_ISIC_0072846.jpg,0
+bcn_raw/benign/IL7657668_ISIC_0063005.jpg,0
+bcn_raw/benign/IL7657668_ISIC_0067715.jpg,0
+bcn_raw/benign/IL7722258_ISIC_0056304.jpg,0
+bcn_raw/benign/IL7722258_ISIC_0056850.jpg,0
+bcn_raw/benign/IL7745888_ISIC_0057959.jpg,0
+bcn_raw/benign/IL7745888_ISIC_0061792.jpg,0
+bcn_raw/benign/IL7758600_ISIC_0065962.jpg,0
+bcn_raw/benign/IL7758600_ISIC_0071332.jpg,0
+bcn_raw/benign/IL7872384_ISIC_0057150.jpg,0
+bcn_raw/benign/IL7872384_ISIC_0072717.jpg,0
+bcn_raw/benign/IL7942907_ISIC_0057935.jpg,0
+bcn_raw/benign/IL7942907_ISIC_0068007.jpg,0
+bcn_raw/benign/IL7952738_ISIC_0056831.jpg,0
+bcn_raw/benign/IL7952738_ISIC_0065445.jpg,0
+bcn_raw/benign/IL7966741_ISIC_0063280.jpg,0
+bcn_raw/benign/IL7966741_ISIC_0071635.jpg,0
+bcn_raw/benign/IL8010122_ISIC_0053661.jpg,0
+bcn_raw/benign/IL8010122_ISIC_0057698.jpg,0
+bcn_raw/benign/IL8079050_ISIC_0055866.jpg,0
+bcn_raw/benign/IL8079050_ISIC_0062131.jpg,0
+bcn_raw/benign/IL8089995_ISIC_0054934.jpg,0
+bcn_raw/benign/IL8089995_ISIC_0060861.jpg,0
+bcn_raw/benign/IL8130090_ISIC_0057337.jpg,0
+bcn_raw/benign/IL8130090_ISIC_0061779.jpg,0
+bcn_raw/benign/IL8160228_ISIC_0054318.jpg,0
+bcn_raw/benign/IL8160228_ISIC_0065796.jpg,0
+bcn_raw/benign/IL8168638_ISIC_0053522.jpg,0
+bcn_raw/benign/IL8168638_ISIC_0058778.jpg,0
+bcn_raw/benign/IL8247885_ISIC_0054962.jpg,0
+bcn_raw/benign/IL8247885_ISIC_0056872.jpg,0
+bcn_raw/benign/IL8384300_ISIC_0055769.jpg,0
+bcn_raw/benign/IL8384300_ISIC_0068326.jpg,0
+bcn_raw/benign/IL8445638_ISIC_0057812.jpg,0
+bcn_raw/benign/IL8445638_ISIC_0070038.jpg,0
+bcn_raw/benign/IL8452717_ISIC_0056911.jpg,0
+bcn_raw/benign/IL8452717_ISIC_0061101.jpg,0
+bcn_raw/benign/IL8463182_ISIC_0059818.jpg,0
+bcn_raw/benign/IL8463182_ISIC_0072576.jpg,0
+bcn_raw/benign/IL8497318_ISIC_0055364.jpg,0
+bcn_raw/benign/IL8497318_ISIC_0065005.jpg,0
+bcn_raw/benign/IL8536972_ISIC_0064421.jpg,0
+bcn_raw/benign/IL8536972_ISIC_0066838.jpg,0
+bcn_raw/benign/IL8537919_ISIC_0065097.jpg,0
+bcn_raw/benign/IL8669136_ISIC_0055544.jpg,0
+bcn_raw/benign/IL8669136_ISIC_0069613.jpg,0
+bcn_raw/benign/IL8747847_ISIC_0063213.jpg,0
+bcn_raw/benign/IL8747847_ISIC_0063368.jpg,0
+bcn_raw/benign/IL8779699_ISIC_0070451.jpg,0
+bcn_raw/benign/IL8779699_ISIC_0071945.jpg,0
+bcn_raw/benign/IL8830838_ISIC_0057809.jpg,0
+bcn_raw/benign/IL8830838_ISIC_0060405.jpg,0
+bcn_raw/benign/IL8845938_ISIC_0056757.jpg,0
+bcn_raw/benign/IL8845938_ISIC_0068945.jpg,0
+bcn_raw/benign/IL8859576_ISIC_0061843.jpg,0
+bcn_raw/benign/IL8859576_ISIC_0068901.jpg,0
+bcn_raw/benign/IL8982913_ISIC_0053530.jpg,0
+bcn_raw/benign/IL8982913_ISIC_0059041.jpg,0
+bcn_raw/benign/IL8985659_ISIC_0053896.jpg,0
+bcn_raw/benign/IL8985659_ISIC_0066163.jpg,0
+bcn_raw/benign/IL9103648_ISIC_0070470.jpg,0
+bcn_raw/benign/IL9103648_ISIC_0071014.jpg,0
+bcn_raw/benign/IL9199978_ISIC_0063326.jpg,0
+bcn_raw/benign/IL9199978_ISIC_0071021.jpg,0
+bcn_raw/benign/IL9249302_ISIC_0054466.jpg,0
+bcn_raw/benign/IL9249302_ISIC_0057197.jpg,0
+bcn_raw/benign/IL9255417_ISIC_0062321.jpg,0
+bcn_raw/benign/IL9255417_ISIC_0068197.jpg,0
+bcn_raw/benign/IL9320161_ISIC_0065486.jpg,0
+bcn_raw/benign/IL9320161_ISIC_0066034.jpg,0
+bcn_raw/benign/IL9339341_ISIC_0056237.jpg,0
+bcn_raw/benign/IL9339341_ISIC_0065677.jpg,0
+bcn_raw/benign/IL9364577_ISIC_0056111.jpg,0
+bcn_raw/benign/IL9364577_ISIC_0064160.jpg,0
+bcn_raw/benign/IL9366815_ISIC_0060894.jpg,0
+bcn_raw/benign/IL9366815_ISIC_0069654.jpg,0
+bcn_raw/benign/IL9373300_ISIC_0066013.jpg,0
+bcn_raw/benign/IL9389759_ISIC_0054841.jpg,0
+bcn_raw/benign/IL9389759_ISIC_0067294.jpg,0
+bcn_raw/benign/IL9499423_ISIC_0065161.jpg,0
+bcn_raw/benign/IL9499423_ISIC_0066884.jpg,0
+bcn_raw/benign/IL9537127_ISIC_0060001.jpg,0
+bcn_raw/benign/IL9537127_ISIC_0071165.jpg,0
+bcn_raw/benign/IL9603481_ISIC_0059380.jpg,0
+bcn_raw/benign/IL9603481_ISIC_0071457.jpg,0
+bcn_raw/benign/IL9645984_ISIC_0059745.jpg,0
+bcn_raw/benign/IL9645984_ISIC_0060130.jpg,0
+bcn_raw/benign/IL9668975_ISIC_0067077.jpg,0
+bcn_raw/benign/IL9668975_ISIC_0071823.jpg,0
+bcn_raw/benign/IL9718448_ISIC_0055369.jpg,0
+bcn_raw/benign/IL9718448_ISIC_0070383.jpg,0
+bcn_raw/benign/IL9721042_ISIC_0065323.jpg,0
+bcn_raw/benign/IL9721042_ISIC_0069844.jpg,0
+bcn_raw/benign/IL9785401_ISIC_0056112.jpg,0
+bcn_raw/benign/IL9785401_ISIC_0071855.jpg,0
+bcn_raw/benign/IL9809530_ISIC_0056377.jpg,0
+bcn_raw/benign/IL9809530_ISIC_0067505.jpg,0
+bcn_raw/benign/IL9822061_ISIC_0056514.jpg,0
+bcn_raw/benign/IL9837925_ISIC_0055795.jpg,0
+bcn_raw/benign/IL9837925_ISIC_0062566.jpg,0
+bcn_raw/benign/IL9863149_ISIC_0058032.jpg,0
+bcn_raw/benign/IL9863149_ISIC_0058565.jpg,0
+bcn_raw/benign/IL9919298_ISIC_0059418.jpg,0
+bcn_raw/benign/IL9919298_ISIC_0063267.jpg,0
+bcn_raw/benign/IL9968786_ISIC_0058764.jpg,0
+bcn_raw/benign/IL9968786_ISIC_0071078.jpg,0
+bcn_raw/benign/IL9989891_ISIC_0057364.jpg,0
+milk_raw/benign/IL0087637_ISIC_0856370.jpg,0
+milk_raw/benign/IL0087637_ISIC_6479651.jpg,0
+milk_raw/benign/IL0306410_ISIC_8373898.jpg,0
+milk_raw/benign/IL0306410_ISIC_8668865.jpg,0
+milk_raw/benign/IL0330449_ISIC_4122655.jpg,0
+milk_raw/benign/IL0330449_ISIC_7931618.jpg,0
+milk_raw/benign/IL0335720_ISIC_4324758.jpg,0
+milk_raw/benign/IL0335720_ISIC_4523213.jpg,0
+milk_raw/benign/IL0395409_ISIC_2779297.jpg,0
+milk_raw/benign/IL0395409_ISIC_8198645.jpg,0
+milk_raw/benign/IL0401155_ISIC_7941055.jpg,0
+milk_raw/benign/IL0401155_ISIC_7960741.jpg,0
+milk_raw/benign/IL0409175_ISIC_3589220.jpg,0
+milk_raw/benign/IL0409175_ISIC_5657135.jpg,0
+milk_raw/benign/IL0419410_ISIC_0538851.jpg,0
+milk_raw/benign/IL0419410_ISIC_9126529.jpg,0
+milk_raw/benign/IL0559300_ISIC_5534471.jpg,0
+milk_raw/benign/IL0559300_ISIC_9443349.jpg,0
+milk_raw/benign/IL0706157_ISIC_6361233.jpg,0
+milk_raw/benign/IL0706157_ISIC_6679588.jpg,0
+milk_raw/benign/IL0758314_ISIC_4452788.jpg,0
+milk_raw/benign/IL0758314_ISIC_7235047.jpg,0
+milk_raw/benign/IL0786469_ISIC_1816990.jpg,0
+milk_raw/benign/IL0786469_ISIC_5052804.jpg,0
+milk_raw/benign/IL0928846_ISIC_2288200.jpg,0
+milk_raw/benign/IL0928846_ISIC_9513437.jpg,0
+milk_raw/benign/IL0960760_ISIC_1038282.jpg,0
+milk_raw/benign/IL0960760_ISIC_7452466.jpg,0
+milk_raw/benign/IL1024518_ISIC_6195604.jpg,0
+milk_raw/benign/IL1024518_ISIC_7853714.jpg,0
+milk_raw/benign/IL1030040_ISIC_1408695.jpg,0
+milk_raw/benign/IL1030040_ISIC_5314319.jpg,0
+milk_raw/benign/IL1082732_ISIC_4759275.jpg,0
+milk_raw/benign/IL1082732_ISIC_7516346.jpg,0
+milk_raw/benign/IL1087504_ISIC_1763947.jpg,0
+milk_raw/benign/IL1087504_ISIC_6187812.jpg,0
+milk_raw/benign/IL1203056_ISIC_4679707.jpg,0
+milk_raw/benign/IL1203056_ISIC_5329894.jpg,0
+milk_raw/benign/IL1264405_ISIC_2235918.jpg,0
+milk_raw/benign/IL1264405_ISIC_3289736.jpg,0
+milk_raw/benign/IL1274055_ISIC_1724838.jpg,0
+milk_raw/benign/IL1274055_ISIC_2427847.jpg,0
+milk_raw/benign/IL1477835_ISIC_1172471.jpg,0
+milk_raw/benign/IL1477835_ISIC_7077229.jpg,0
+milk_raw/benign/IL1512724_ISIC_1386630.jpg,0
+milk_raw/benign/IL1512724_ISIC_7335595.jpg,0
+milk_raw/benign/IL1538944_ISIC_0684627.jpg,0
+milk_raw/benign/IL1538944_ISIC_4474327.jpg,0
+milk_raw/benign/IL1571556_ISIC_2762745.jpg,0
+milk_raw/benign/IL1571556_ISIC_8832843.jpg,0
+milk_raw/benign/IL1615908_ISIC_0647017.jpg,0
+milk_raw/benign/IL1615908_ISIC_7692464.jpg,0
+milk_raw/benign/IL1645941_ISIC_2252587.jpg,0
+milk_raw/benign/IL1645941_ISIC_4362069.jpg,0
+milk_raw/benign/IL1669635_ISIC_6875484.jpg,0
+milk_raw/benign/IL1669635_ISIC_9280729.jpg,0
+milk_raw/benign/IL1672894_ISIC_6291927.jpg,0
+milk_raw/benign/IL1672894_ISIC_9569749.jpg,0
+milk_raw/benign/IL1740748_ISIC_2778083.jpg,0
+milk_raw/benign/IL1740748_ISIC_3258327.jpg,0
+milk_raw/benign/IL1858396_ISIC_0587530.jpg,0
+milk_raw/benign/IL1858396_ISIC_1689523.jpg,0
+milk_raw/benign/IL1904975_ISIC_0983974.jpg,0
+milk_raw/benign/IL1904975_ISIC_5038305.jpg,0
+milk_raw/benign/IL2012452_ISIC_1360383.jpg,0
+milk_raw/benign/IL2012452_ISIC_1741107.jpg,0
+milk_raw/benign/IL2045312_ISIC_7176434.jpg,0
+milk_raw/benign/IL2045312_ISIC_9130589.jpg,0
+milk_raw/benign/IL2191352_ISIC_1103609.jpg,0
+milk_raw/benign/IL2191352_ISIC_1970706.jpg,0
+milk_raw/benign/IL2201458_ISIC_8701478.jpg,0
+milk_raw/benign/IL2201458_ISIC_8942421.jpg,0
+milk_raw/benign/IL2227380_ISIC_0497921.jpg,0
+milk_raw/benign/IL2227380_ISIC_1107390.jpg,0
+milk_raw/benign/IL2255727_ISIC_1118925.jpg,0
+milk_raw/benign/IL2255727_ISIC_8403829.jpg,0
+milk_raw/benign/IL2359351_ISIC_2187177.jpg,0
+milk_raw/benign/IL2359351_ISIC_9180125.jpg,0
+milk_raw/benign/IL2373762_ISIC_1054751.jpg,0
+milk_raw/benign/IL2373762_ISIC_9995425.jpg,0
+milk_raw/benign/IL2499143_ISIC_0159874.jpg,0
+milk_raw/benign/IL2499143_ISIC_7952911.jpg,0
+milk_raw/benign/IL2528819_ISIC_3991986.jpg,0
+milk_raw/benign/IL2528819_ISIC_6853529.jpg,0
+milk_raw/benign/IL2694953_ISIC_8377707.jpg,0
+milk_raw/benign/IL2694953_ISIC_8863788.jpg,0
+milk_raw/benign/IL2788163_ISIC_8323623.jpg,0
+milk_raw/benign/IL2788163_ISIC_8969175.jpg,0
+milk_raw/benign/IL3085250_ISIC_1479765.jpg,0
+milk_raw/benign/IL3085250_ISIC_3840818.jpg,0
+milk_raw/benign/IL3151358_ISIC_5444755.jpg,0
+milk_raw/benign/IL3151358_ISIC_9290704.jpg,0
+milk_raw/benign/IL3162928_ISIC_4156886.jpg,0
+milk_raw/benign/IL3162928_ISIC_8696381.jpg,0
+milk_raw/benign/IL3311502_ISIC_0785366.jpg,0
+milk_raw/benign/IL3311502_ISIC_9101809.jpg,0
+milk_raw/benign/IL3312437_ISIC_7222742.jpg,0
+milk_raw/benign/IL3312437_ISIC_8397636.jpg,0
+milk_raw/benign/IL3507872_ISIC_5967889.jpg,0
+milk_raw/benign/IL3507872_ISIC_6056059.jpg,0
+milk_raw/benign/IL3541030_ISIC_5324767.jpg,0
+milk_raw/benign/IL3541030_ISIC_6447813.jpg,0
+milk_raw/benign/IL3547221_ISIC_0366902.jpg,0
+milk_raw/benign/IL3547221_ISIC_2258930.jpg,0
+milk_raw/benign/IL3599866_ISIC_6638374.jpg,0
+milk_raw/benign/IL3599866_ISIC_8737266.jpg,0
+milk_raw/benign/IL3609983_ISIC_1009475.jpg,0
+milk_raw/benign/IL3609983_ISIC_6050192.jpg,0
+milk_raw/benign/IL3632204_ISIC_0571728.jpg,0
+milk_raw/benign/IL3632204_ISIC_4156628.jpg,0
+milk_raw/benign/IL3715792_ISIC_3539413.jpg,0
+milk_raw/benign/IL3715792_ISIC_8626292.jpg,0
+milk_raw/benign/IL3827955_ISIC_6590453.jpg,0
+milk_raw/benign/IL3827955_ISIC_6952620.jpg,0
+milk_raw/benign/IL3858300_ISIC_1541840.jpg,0
+milk_raw/benign/IL3858300_ISIC_7173478.jpg,0
+milk_raw/benign/IL3899977_ISIC_8839205.jpg,0
+milk_raw/benign/IL3899977_ISIC_9666922.jpg,0
+milk_raw/benign/IL3968220_ISIC_1362408.jpg,0
+milk_raw/benign/IL3968220_ISIC_2239440.jpg,0
+milk_raw/benign/IL4064393_ISIC_5149156.jpg,0
+milk_raw/benign/IL4064393_ISIC_5801703.jpg,0
+milk_raw/benign/IL4108143_ISIC_3613098.jpg,0
+milk_raw/benign/IL4108143_ISIC_5315833.jpg,0
+milk_raw/benign/IL4315407_ISIC_4728787.jpg,0
+milk_raw/benign/IL4315407_ISIC_5836006.jpg,0
+milk_raw/benign/IL4347033_ISIC_7230569.jpg,0
+milk_raw/benign/IL4347033_ISIC_8117883.jpg,0
+milk_raw/benign/IL4430072_ISIC_4896910.jpg,0
+milk_raw/benign/IL4430072_ISIC_7077927.jpg,0
+milk_raw/benign/IL4551923_ISIC_4317864.jpg,0
+milk_raw/benign/IL4551923_ISIC_5953692.jpg,0
+milk_raw/benign/IL4551959_ISIC_4669543.jpg,0
+milk_raw/benign/IL4551959_ISIC_6435029.jpg,0
+milk_raw/benign/IL4563820_ISIC_4091460.jpg,0
+milk_raw/benign/IL4563820_ISIC_8484419.jpg,0
+milk_raw/benign/IL4701281_ISIC_2989365.jpg,0
+milk_raw/benign/IL4701281_ISIC_9547421.jpg,0
+milk_raw/benign/IL4933639_ISIC_6125353.jpg,0
+milk_raw/benign/IL4933639_ISIC_9810739.jpg,0
+milk_raw/benign/IL4962584_ISIC_0499739.jpg,0
+milk_raw/benign/IL4962584_ISIC_3213706.jpg,0
+milk_raw/benign/IL5091449_ISIC_0534510.jpg,0
+milk_raw/benign/IL5091449_ISIC_1510512.jpg,0
+milk_raw/benign/IL5226953_ISIC_5554081.jpg,0
+milk_raw/benign/IL5226953_ISIC_5777376.jpg,0
+milk_raw/benign/IL5240464_ISIC_1617856.jpg,0
+milk_raw/benign/IL5240464_ISIC_5042685.jpg,0
+milk_raw/benign/IL5264196_ISIC_1689464.jpg,0
+milk_raw/benign/IL5264196_ISIC_9685758.jpg,0
+milk_raw/benign/IL5311950_ISIC_3925970.jpg,0
+milk_raw/benign/IL5311950_ISIC_5322852.jpg,0
+milk_raw/benign/IL5437959_ISIC_1803069.jpg,0
+milk_raw/benign/IL5437959_ISIC_2301560.jpg,0
+milk_raw/benign/IL5504376_ISIC_2304487.jpg,0
+milk_raw/benign/IL5504376_ISIC_9276715.jpg,0
+milk_raw/benign/IL5550587_ISIC_1435330.jpg,0
+milk_raw/benign/IL5550587_ISIC_2525497.jpg,0
+milk_raw/benign/IL5566169_ISIC_0360727.jpg,0
+milk_raw/benign/IL5566169_ISIC_3838800.jpg,0
+milk_raw/benign/IL5569419_ISIC_3865643.jpg,0
+milk_raw/benign/IL5569419_ISIC_7746558.jpg,0
+milk_raw/benign/IL5924727_ISIC_4330850.jpg,0
+milk_raw/benign/IL5924727_ISIC_4505155.jpg,0
+milk_raw/benign/IL6007354_ISIC_7046064.jpg,0
+milk_raw/benign/IL6007354_ISIC_8554994.jpg,0
+milk_raw/benign/IL6040163_ISIC_6970817.jpg,0
+milk_raw/benign/IL6040163_ISIC_8840511.jpg,0
+milk_raw/benign/IL6106772_ISIC_1219741.jpg,0
+milk_raw/benign/IL6106772_ISIC_4257866.jpg,0
+milk_raw/benign/IL6114071_ISIC_3526708.jpg,0
+milk_raw/benign/IL6114071_ISIC_8333805.jpg,0
+milk_raw/benign/IL6247210_ISIC_0899253.jpg,0
+milk_raw/benign/IL6247210_ISIC_7016834.jpg,0
+milk_raw/benign/IL6344914_ISIC_0543368.jpg,0
+milk_raw/benign/IL6344914_ISIC_3772519.jpg,0
+milk_raw/benign/IL6361201_ISIC_4386149.jpg,0
+milk_raw/benign/IL6361201_ISIC_6077125.jpg,0
+milk_raw/benign/IL6380251_ISIC_5121192.jpg,0
+milk_raw/benign/IL6380251_ISIC_6730312.jpg,0
+milk_raw/benign/IL6658554_ISIC_2289203.jpg,0
+milk_raw/benign/IL6658554_ISIC_5433476.jpg,0
+milk_raw/benign/IL6731689_ISIC_4583576.jpg,0
+milk_raw/benign/IL6731689_ISIC_8373214.jpg,0
+milk_raw/benign/IL6812828_ISIC_0159106.jpg,0
+milk_raw/benign/IL6812828_ISIC_6590580.jpg,0
+milk_raw/benign/IL6836938_ISIC_3560001.jpg,0
+milk_raw/benign/IL6836938_ISIC_7139592.jpg,0
+milk_raw/benign/IL7130960_ISIC_3827392.jpg,0
+milk_raw/benign/IL7130960_ISIC_7302180.jpg,0
+milk_raw/benign/IL7133935_ISIC_0095743.jpg,0
+milk_raw/benign/IL7133935_ISIC_3037740.jpg,0
+milk_raw/benign/IL7159942_ISIC_5519093.jpg,0
+milk_raw/benign/IL7159942_ISIC_6550801.jpg,0
+milk_raw/benign/IL7234452_ISIC_4889821.jpg,0
+milk_raw/benign/IL7234452_ISIC_9219836.jpg,0
+milk_raw/benign/IL7397466_ISIC_7626679.jpg,0
+milk_raw/benign/IL7397466_ISIC_9759173.jpg,0
+milk_raw/benign/IL7527529_ISIC_8410820.jpg,0
+milk_raw/benign/IL7527529_ISIC_8741300.jpg,0
+milk_raw/benign/IL7602134_ISIC_3145046.jpg,0
+milk_raw/benign/IL7602134_ISIC_5728378.jpg,0
+milk_raw/benign/IL7613691_ISIC_1272616.jpg,0
+milk_raw/benign/IL7613691_ISIC_6969322.jpg,0
+milk_raw/benign/IL7678083_ISIC_0590248.jpg,0
+milk_raw/benign/IL7678083_ISIC_3906512.jpg,0
+milk_raw/benign/IL7712318_ISIC_0811266.jpg,0
+milk_raw/benign/IL7712318_ISIC_6620223.jpg,0
+milk_raw/benign/IL7740320_ISIC_0569067.jpg,0
+milk_raw/benign/IL7740320_ISIC_7273308.jpg,0
+milk_raw/benign/IL7748792_ISIC_7844519.jpg,0
+milk_raw/benign/IL7748792_ISIC_8040056.jpg,0
+milk_raw/benign/IL7755497_ISIC_3636991.jpg,0
+milk_raw/benign/IL7755497_ISIC_6385276.jpg,0
+milk_raw/benign/IL7768823_ISIC_1513850.jpg,0
+milk_raw/benign/IL7768823_ISIC_2970872.jpg,0
+milk_raw/benign/IL7853523_ISIC_0575130.jpg,0
+milk_raw/benign/IL7853523_ISIC_6934066.jpg,0
+milk_raw/benign/IL7857682_ISIC_7384530.jpg,0
+milk_raw/benign/IL7857682_ISIC_9693907.jpg,0
+milk_raw/benign/IL7964998_ISIC_2897696.jpg,0
+milk_raw/benign/IL7964998_ISIC_3943135.jpg,0
+milk_raw/benign/IL8126491_ISIC_4566874.jpg,0
+milk_raw/benign/IL8126491_ISIC_6933675.jpg,0
+milk_raw/benign/IL8194145_ISIC_1442874.jpg,0
+milk_raw/benign/IL8194145_ISIC_9541448.jpg,0
+milk_raw/benign/IL8345916_ISIC_6595713.jpg,0
+milk_raw/benign/IL8345916_ISIC_8907397.jpg,0
+milk_raw/benign/IL8429143_ISIC_2119364.jpg,0
+milk_raw/benign/IL8429143_ISIC_2701980.jpg,0
+milk_raw/benign/IL8666651_ISIC_1607500.jpg,0
+milk_raw/benign/IL8666651_ISIC_6048736.jpg,0
+milk_raw/benign/IL8711548_ISIC_1955962.jpg,0
+milk_raw/benign/IL8711548_ISIC_2030190.jpg,0
+milk_raw/benign/IL8723146_ISIC_2340494.jpg,0
+milk_raw/benign/IL8723146_ISIC_9075056.jpg,0
+milk_raw/benign/IL8727543_ISIC_1136271.jpg,0
+milk_raw/benign/IL8727543_ISIC_4028106.jpg,0
+milk_raw/benign/IL8877629_ISIC_5932820.jpg,0
+milk_raw/benign/IL8877629_ISIC_9921386.jpg,0
+milk_raw/benign/IL8950937_ISIC_6751355.jpg,0
+milk_raw/benign/IL8950937_ISIC_8419830.jpg,0
+milk_raw/benign/IL9026324_ISIC_7780391.jpg,0
+milk_raw/benign/IL9026324_ISIC_8180214.jpg,0
+milk_raw/benign/IL9070034_ISIC_4205802.jpg,0
+milk_raw/benign/IL9070034_ISIC_9209458.jpg,0
+milk_raw/benign/IL9109267_ISIC_1715773.jpg,0
+milk_raw/benign/IL9109267_ISIC_3508395.jpg,0
+milk_raw/benign/IL9250980_ISIC_0220890.jpg,0
+milk_raw/benign/IL9250980_ISIC_1598694.jpg,0
+milk_raw/benign/IL9274006_ISIC_5488940.jpg,0
+milk_raw/benign/IL9274006_ISIC_7527340.jpg,0
+milk_raw/benign/IL9353162_ISIC_5228122.jpg,0
+milk_raw/benign/IL9353162_ISIC_9242872.jpg,0
+milk_raw/benign/IL9368143_ISIC_6573003.jpg,0
+milk_raw/benign/IL9368143_ISIC_9104095.jpg,0
+milk_raw/benign/IL9400268_ISIC_4976142.jpg,0
+milk_raw/benign/IL9400268_ISIC_7358297.jpg,0
+milk_raw/benign/IL9529551_ISIC_6300467.jpg,0
+milk_raw/benign/IL9529551_ISIC_6754024.jpg,0
+milk_raw/benign/IL9563257_ISIC_1792162.jpg,0
+milk_raw/benign/IL9563257_ISIC_8705648.jpg,0
+milk_raw/benign/IL9587475_ISIC_2481301.jpg,0
+milk_raw/benign/IL9587475_ISIC_8919169.jpg,0
+milk_raw/benign/IL9589211_ISIC_2059259.jpg,0
+milk_raw/benign/IL9589211_ISIC_9981611.jpg,0
+milk_raw/benign/IL9597986_ISIC_5195959.jpg,0
+milk_raw/benign/IL9597986_ISIC_5903776.jpg,0
+milk_raw/benign/IL9685244_ISIC_1780120.jpg,0
+milk_raw/benign/IL9685244_ISIC_8302743.jpg,0
+milk_raw/benign/IL9725975_ISIC_3706698.jpg,0
+milk_raw/benign/IL9725975_ISIC_6230570.jpg,0
+milk_raw/benign/IL9775648_ISIC_1587418.jpg,0
+milk_raw/benign/IL9775648_ISIC_5457545.jpg,0
+milk_raw/benign/IL9814557_ISIC_2204145.jpg,0
+milk_raw/benign/IL9814557_ISIC_7837278.jpg,0
+milk_raw/benign/IL9862724_ISIC_2425838.jpg,0
+milk_raw/benign/IL9862724_ISIC_4845560.jpg,0
+milk_raw/benign/IL9941625_ISIC_3946986.jpg,0
+milk_raw/benign/IL9941625_ISIC_5997924.jpg,0
+milk_raw/benign/IL9943319_ISIC_4070008.jpg,0
+milk_raw/benign/IL9943319_ISIC_5023550.jpg,0
+fitz_raw/mel/ma-me_f0_7_f9b0f692.jpg,1
+fitz_raw/mel/ma-me_f1_13_33b93a3d.jpg,1
+fitz_raw/mel/ma-me_f2_0_bb6e7390.jpg,1
+fitz_raw/mel/ma-me_f2_43_400e3359.jpg,1
+fitz_raw/mel/ma-me_f2_49_e0bea7f6.jpg,1
+fitz_raw/mel/ma-me_f2_52_2c5bbb7a.jpg,1
+fitz_raw/mel/ma-me_f2_68_840db473.jpg,1
+fitz_raw/mel/ma-me_f2_6_c4ea214b.jpg,1
 fitz_raw/mel/ma-me_f2_75_74e9c27e.jpg,1
-fitz_raw/mel/ma-me_f2_95_936dc916.jpg,1
-fitz_raw/mel/ma-me_f3_100_7a9d2001.jpg,1
-fitz_raw/mel/ma-me_f4_107_32f21099.jpg,1
+fitz_raw/mel/ma-me_f2_89_852b1cbf.jpg,1
+fitz_raw/mel/ma-me_f3_58_a4158b66.jpg,1
 fitz_raw/mel/ma-me_f4_15_6cf10bfb.jpg,1
-fitz_raw/mel/ma-me_f4_99_d740f99a.jpg,1
-fitz_raw/mel/me_f0_132_b75d1a30.jpg,1
 fitz_raw/mel/me_f0_197_b4df499e.jpg,1
-fitz_raw/mel/me_f0_46_3a10a2d2.jpg,1
-fitz_raw/mel/me_f1_138_2e3a4407.jpg,1
-fitz_raw/mel/me_f1_140_85bfb732.jpg,1
-fitz_raw/mel/me_f1_158_8cbf01e0.jpg,1
-fitz_raw/mel/me_f1_165_9071aa33.jpg,1
-fitz_raw/mel/me_f1_61_a38c514b.jpg,1
-fitz_raw/mel/me_f1_68_af64b98b.jpg,1
-fitz_raw/mel/me_f1_96_72bf4c07.jpg,1
-fitz_raw/mel/me_f2_100_f67c5d66.jpg,1
-fitz_raw/mel/me_f2_116_c2741f8b.jpg,1
-fitz_raw/mel/me_f2_121_25e4eae4.jpg,1
-fitz_raw/mel/me_f2_207_d10dfbef.jpg,1
-fitz_raw/mel/me_f2_48_68623ff9.jpg,1
-fitz_raw/mel/me_f2_57_5db01c89.jpg,1
-fitz_raw/mel/me_f2_58_d888164f.jpg,1
-fitz_raw/mel/me_f2_64_6fba1ba9.jpg,1
-fitz_raw/mel/me_f3_212_bd70e00d.jpg,1
-fitz_raw/mel/me_f3_228_6c83bef6.jpg,1
-fitz_raw/mel/me_f3_30_2701b06d.jpg,1
-fitz_raw/mel/me_f3_45_4429b712.jpg,1
+fitz_raw/mel/me_f0_51_6df7ccd1.jpg,1
+fitz_raw/mel/me_f1_114_95c004cc.jpg,1
+fitz_raw/mel/me_f1_65_402f0c0b.jpg,1
+fitz_raw/mel/me_f2_169_62d9ec32.jpg,1
+fitz_raw/mel/me_f2_219_a646b94f.jpg,1
+fitz_raw/mel/me_f2_248_70758a12.jpg,1
+fitz_raw/mel/me_f2_67_cb708527.jpg,1
+fitz_raw/mel/me_f2_86_2ddc13cb.jpg,1
+fitz_raw/mel/me_f2_99_d4bc1c91.jpg,1
+fitz_raw/mel/me_f3_154_38c5bd76.jpg,1
+fitz_raw/mel/me_f3_192_b3046885.jpg,1
+fitz_raw/mel/me_f3_201_aea33f41.jpg,1
+fitz_raw/mel/me_f3_214_de2fe2ef.jpg,1
+fitz_raw/mel/me_f3_227_0e9e79e3.jpg,1
+fitz_raw/mel/me_f3_43_46409faa.jpg,1
 fitz_raw/mel/me_f4_109_ddc2dbe2.jpg,1
-fitz_raw/mel/me_f4_163_f1979b9b.jpg,1
-fitz_raw/mel/me_f4_54_e5ad8f49.jpg,1
-fitz_raw/mel/me_f5_180_051e5c8c.jpg,1
-fitz_raw/mel/me_f5_208_5492bcfe.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_13_f78395e7.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_36_e8fd022f.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_53_270a217e.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_5_c4c2e945.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_89_304f8ce1.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_91_6fe05b49.jpg,1
-fitz_raw/mel/su-sp-me-ss_f1_99_f7860a66.jpg,1
-fitz_raw/mel/su-sp-me-ss_f2_48_8ea31419.jpg,1
-fitz_raw/mel/su-sp-me-ss_f2_68_0afbf2ec.jpg,1
-fitz_raw/mel/su-sp-me-ss_f2_83_d9fbdade.jpg,1
+fitz_raw/mel/me_f4_146_acf9046d.jpg,1
+fitz_raw/mel/me_f4_182_6f7e7323.jpg,1
+fitz_raw/mel/me_f4_221_e668f374.jpg,1
+fitz_raw/mel/me_f4_224_442efb92.jpg,1
+fitz_raw/mel/me_f5_150_e61194e0.jpg,1
+fitz_raw/mel/me_f5_175_1ef72998.jpg,1
+fitz_raw/mel/me_f5_210_37de8e04.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_17_3bc65e39.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_1_bb2e052b.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_42_97daccbe.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_49_22517077.jpg,1
+fitz_raw/mel/su-sp-me-ss_f1_4_e7fd792e.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_113_8718cf62.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_117_c85a4141.jpg,1
+fitz_raw/mel/su-sp-me-ss_f2_35_c0de110f.jpg,1
+fitz_raw/mel/su-sp-me-ss_f3_79_d962d44c.jpg,1
 fitz_raw/mel/su-sp-me-ss_f5_23_88c8c110.jpg,1
-fitz_raw/bcc/ba-ce-ca-mo_f1_17_40727941.jpg,1
 fitz_raw/bcc/ba-ce-ca-mo_f1_19_b7bef6a7.jpg,1
-fitz_raw/bcc/ba-ce-ca-mo_f1_22_f34329eb.jpg,1
-fitz_raw/bcc/ba-ce-ca-mo_f2_1_43d7ea1c.jpg,1
-fitz_raw/bcc/ba-ce-ca_f0_73_3875c968.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_106_ce8b4aba.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_158_5add9542.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_164_3c8898ce.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_191_3887855c.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_196_855a18d1.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_39_af9d45b0.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_408_ed74e398.jpg,1
-fitz_raw/bcc/ba-ce-ca_f1_452_250e8552.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_124_8c39f641.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_134_735dbc37.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_172_9cc65e52.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_182_4d43d8ea.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_201_0ca73916.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_265_910c7ae0.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_270_34eb7820.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_298_e9ad55d2.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f1_29_eafb972a.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f1_31_12fee8f8.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f1_56_2a10c3a6.jpg,1
+fitz_raw/bcc/ba-ce-ca-mo_f2_15_d66bf5de.jpg,1
+fitz_raw/bcc/ba-ce-ca_f0_406_6983939c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_0_d2c77aa8.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_115_60a66b9e.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_118_4eff46ba.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_245_32402e8c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_357_e668628c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_421_02b1a2a6.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_46_4938b2e7.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_7_42bb46cb.jpg,1
+fitz_raw/bcc/ba-ce-ca_f1_93_28afda98.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_109_dd43abce.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_128_1f8ce7c9.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_140_62318269.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_171_30fd7010.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_190_ac79340a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_204_acd650a2.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_227_ace82452.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_27_855091d4.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_311_90022c24.jpg,1
 fitz_raw/bcc/ba-ce-ca_f2_313_92f8f7f3.jpg,1
 fitz_raw/bcc/ba-ce-ca_f2_352_b394018d.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_400_a635c175.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_38_13135f44.jpg,1
 fitz_raw/bcc/ba-ce-ca_f2_401_275c30d6.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_410_d14d5a7d.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_419_3fe68843.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_41_660f8eab.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_445_8c2d0eae.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_458_a3b979dc.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_417_c6b6b5cd.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_437_8d0d9724.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_441_658a7441.jpg,1
 fitz_raw/bcc/ba-ce-ca_f2_459_e433c638.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_54_47d2cf8a.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_56_78689109.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_86_20ae00ff.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_8_6fcaf3c1.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_97_ba7238a4.jpg,1
-fitz_raw/bcc/ba-ce-ca_f2_9_cf3d2262.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_13_44501b66.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_148_73614371.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_151_2d88a3fa.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_277_0b283a47.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_317_46d0b60a.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_341_5f583484.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_359_cc51c697.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_395_61dc5a89.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_45_4f0f7269.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_55_94937a8a.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_57_46cfd1a7.jpg,1
+fitz_raw/bcc/ba-ce-ca_f2_65_a4d86ff0.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_166_d65fdc32.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_189_6fbf42c9.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_237_c02bd8d6.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_258_190822f2.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_328_2fb99937.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_37_bc3fd36c.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_382_0e802991.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_391_cd2ce295.jpg,1
 fitz_raw/bcc/ba-ce-ca_f3_402_ebcf2b50.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_428_3a94ec88.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_431_d285b21f.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_435_70a8a40f.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_460_e2d0f7a6.jpg,1
-fitz_raw/bcc/ba-ce-ca_f3_47_63a6b113.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_411_8d8aaf80.jpg,1
+fitz_raw/bcc/ba-ce-ca_f3_426_063e8484.jpg,1
 fitz_raw/bcc/ba-ce-ca_f4_100_0ea04f0f.jpg,1
 fitz_raw/bcc/ba-ce-ca_f4_176_5d07648c.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_306_2a40e05f.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_325_5199ccee.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_326_aba2c3ec.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_385_5e7d0cf1.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_430_f563de4c.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_455_1899a650.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_60_c84a8774.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_333_dec2d1ae.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_335_296ec477.jpg,1
+fitz_raw/bcc/ba-ce-ca_f4_462_10cbd07a.jpg,1
 fitz_raw/bcc/ba-ce-ca_f4_64_1c5adfdb.jpg,1
-fitz_raw/bcc/ba-ce-ca_f4_80_0f9a80fc.jpg,1
-fitz_raw/bcc/ba-ce-ca_f5_236_9209a4be.jpg,1
-fitz_raw/bcc/ba-ce-ca_f5_42_39caa210.jpg,1
-fitz_raw/bcc/ba-ce-ca_f5_98_70b99a10.jpg,1
-fitz_raw/bcc/ba-ce-ca_f6_88_11ff0a5d.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_285_af981168.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_374_e2ec3ed3.jpg,1
+fitz_raw/bcc/ba-ce-ca_f5_405_49ed416e.jpg,1
+fitz_raw/bcc/ba-ce-ca_f6_163_2cc47698.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_168_35547617.jpg,1
 fitz_raw/scc/sq-ce-ca_f0_225_52658d84.jpg,1
-fitz_raw/scc/sq-ce-ca_f0_302_5cf02fd5.jpg,1
-fitz_raw/scc/sq-ce-ca_f0_384_5906081f.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_330_3da1490e.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_342_73754651.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_402_02ac06de.jpg,1
+fitz_raw/scc/sq-ce-ca_f0_530_b8f7a826.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_104_5aebee41.jpg,1
 fitz_raw/scc/sq-ce-ca_f1_11_57b5a38f.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_179_d1e44dae.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_204_b2dcd42e.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_210_08c8a2a1.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_220_55124818.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_23_e0e27fea.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_321_6839de72.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_48_66f46297.jpg,1
-fitz_raw/scc/sq-ce-ca_f1_56_bbcdfd6a.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_100_2861f208.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_126_5dcf8982.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_164_71fc983e.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_167_982fec2e.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_198_5db6baeb.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_253_aba6cb46.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_274_ace306be.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_360_61202d0e.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_60_de819f70.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_67_7729a485.jpg,1
+fitz_raw/scc/sq-ce-ca_f1_69_26108459.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_101_006e06ab.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_115_34714a9d.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_137_2082b550.jpg,1
 fitz_raw/scc/sq-ce-ca_f2_151_794ba49c.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_152_d1e31a0b.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_185_e3570140.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_27_ebcb5f8f.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_158_a1026872.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_193_5d489baa.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_267_0e72ba05.jpg,1
 fitz_raw/scc/sq-ce-ca_f2_295_29cc6dbc.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_301_7249a961.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_404_17313d3d.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_305_1bd0b399.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_327_1ed50f19.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_35_6f6f8c6b.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_401_eec8c53d.jpg,1
 fitz_raw/scc/sq-ce-ca_f2_408_62730dff.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_40_f711b066.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_469_15c17dd8.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_523_fb286549.jpg,1
 fitz_raw/scc/sq-ce-ca_f2_576_ff3f459d.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_89_210596f4.jpg,1
-fitz_raw/scc/sq-ce-ca_f2_8_9a2685b9.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_108_0b9c9069.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_127_fed52ed3.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_140_4f8b6125.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_143_567224dc.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_275_f6d1f2cf.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_285_b40cf445.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_292_91b9cb94.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_32_31746382.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_343_a92ba022.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_366_93568185.jpg,1
+fitz_raw/scc/sq-ce-ca_f2_64_87efd800.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_131_d2561eaa.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_138_d0b0400c.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_317_3865048c.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_319_5741346e.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_371_3354d6e5.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_398_514d66c5.jpg,1
 fitz_raw/scc/sq-ce-ca_f3_3_07360bff.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_432_0751a673.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_434_5f6bf606.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_476_efc3f787.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_536_7e13446f.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_561_82df2ce5.jpg,1
-fitz_raw/scc/sq-ce-ca_f3_572_14c1d65a.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_159_71f2c726.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_251_82eed0a4.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_309_e22fa7d3.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_312_4bd61d9c.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_399_99c09906.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_454_6f197431.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_465_6dab8f11.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_472_2f269eee.jpg,1
-fitz_raw/scc/sq-ce-ca_f4_475_470f02ca.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_400_c118e1b0.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_455_4244aa38.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_498_82928772.jpg,1
+fitz_raw/scc/sq-ce-ca_f3_521_67deaaed.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_134_ffe6dea0.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_149_31cb26b7.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_162_ac3d360b.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_215_06d1d14e.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_21_58aa51a6.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_299_23f8b159.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_363_22453eea.jpg,1
+fitz_raw/scc/sq-ce-ca_f4_443_76a410be.jpg,1
+bcn_raw/malignant/IL0076164_ISIC_0058722.jpg,1
+bcn_raw/malignant/IL0076164_ISIC_0064431.jpg,1
+bcn_raw/malignant/IL0087971_ISIC_0054795.jpg,1
+bcn_raw/malignant/IL0087971_ISIC_0057838.jpg,1
+bcn_raw/malignant/IL0107288_ISIC_0062350.jpg,1
+bcn_raw/malignant/IL0107288_ISIC_0064686.jpg,1
+bcn_raw/malignant/IL0111215_ISIC_0057657.jpg,1
+bcn_raw/malignant/IL0111215_ISIC_0073079.jpg,1
+bcn_raw/malignant/IL0119641_ISIC_0053591.jpg,1
+bcn_raw/malignant/IL0119641_ISIC_0071446.jpg,1
+bcn_raw/malignant/IL0147830_ISIC_0059742.jpg,1
+bcn_raw/malignant/IL0147830_ISIC_0063091.jpg,1
+bcn_raw/malignant/IL0154145_ISIC_0054395.jpg,1
+bcn_raw/malignant/IL0154145_ISIC_0060017.jpg,1
+bcn_raw/malignant/IL0220901_ISIC_0061482.jpg,1
+bcn_raw/malignant/IL0246254_ISIC_0068915.jpg,1
+bcn_raw/malignant/IL0246254_ISIC_0072457.jpg,1
+bcn_raw/malignant/IL0250492_ISIC_0064550.jpg,1
+bcn_raw/malignant/IL0250492_ISIC_0072369.jpg,1
+bcn_raw/malignant/IL0285684_ISIC_0064054.jpg,1
+bcn_raw/malignant/IL0285684_ISIC_0064949.jpg,1
+bcn_raw/malignant/IL0334090_ISIC_0059051.jpg,1
+bcn_raw/malignant/IL0394342_ISIC_0055379.jpg,1
+bcn_raw/malignant/IL0394342_ISIC_0065626.jpg,1
+bcn_raw/malignant/IL0406257_ISIC_0056532.jpg,1
+bcn_raw/malignant/IL0406257_ISIC_0068502.jpg,1
+bcn_raw/malignant/IL0441535_ISIC_0069864.jpg,1
+bcn_raw/malignant/IL0441535_ISIC_0072441.jpg,1
+bcn_raw/malignant/IL0464430_ISIC_0055207.jpg,1
+bcn_raw/malignant/IL0464430_ISIC_0063219.jpg,1
+bcn_raw/malignant/IL0493522_ISIC_0064479.jpg,1
+bcn_raw/malignant/IL0493522_ISIC_0071259.jpg,1
+bcn_raw/malignant/IL0512797_ISIC_0070012.jpg,1
+bcn_raw/malignant/IL0512797_ISIC_0072087.jpg,1
+bcn_raw/malignant/IL0550346_ISIC_0058659.jpg,1
+bcn_raw/malignant/IL0565253_ISIC_0059673.jpg,1
+bcn_raw/malignant/IL0565253_ISIC_0064512.jpg,1
+bcn_raw/malignant/IL0586644_ISIC_0053913.jpg,1
+bcn_raw/malignant/IL0586644_ISIC_0070953.jpg,1
+bcn_raw/malignant/IL0701162_ISIC_0062180.jpg,1
+bcn_raw/malignant/IL0701162_ISIC_0066979.jpg,1
+bcn_raw/malignant/IL0725348_ISIC_0062250.jpg,1
+bcn_raw/malignant/IL0725348_ISIC_0062634.jpg,1
+bcn_raw/malignant/IL0730229_ISIC_0065079.jpg,1
+bcn_raw/malignant/IL0730229_ISIC_0070257.jpg,1
+bcn_raw/malignant/IL0751897_ISIC_0055703.jpg,1
+bcn_raw/malignant/IL0751897_ISIC_0066257.jpg,1
+bcn_raw/malignant/IL0751899_ISIC_0064579.jpg,1
+bcn_raw/malignant/IL0880408_ISIC_0057590.jpg,1
+bcn_raw/malignant/IL0880408_ISIC_0064878.jpg,1
+bcn_raw/malignant/IL0906941_ISIC_0056631.jpg,1
+bcn_raw/malignant/IL0906941_ISIC_0063269.jpg,1
+bcn_raw/malignant/IL0987159_ISIC_0056776.jpg,1
+bcn_raw/malignant/IL0987159_ISIC_0070621.jpg,1
+bcn_raw/malignant/IL1025022_ISIC_0053465.jpg,1
+bcn_raw/malignant/IL1025022_ISIC_0072912.jpg,1
+bcn_raw/malignant/IL1058936_ISIC_0069076.jpg,1
+bcn_raw/malignant/IL1058936_ISIC_0072535.jpg,1
+bcn_raw/malignant/IL1120994_ISIC_0061202.jpg,1
+bcn_raw/malignant/IL1120994_ISIC_0071846.jpg,1
+bcn_raw/malignant/IL1174456_ISIC_0061076.jpg,1
+bcn_raw/malignant/IL1174456_ISIC_0069434.jpg,1
+bcn_raw/malignant/IL1182375_ISIC_0061794.jpg,1
+bcn_raw/malignant/IL1182375_ISIC_0070989.jpg,1
+bcn_raw/malignant/IL1227710_ISIC_0061954.jpg,1
+bcn_raw/malignant/IL1227710_ISIC_0069042.jpg,1
+bcn_raw/malignant/IL1287556_ISIC_0064944.jpg,1
+bcn_raw/malignant/IL1287556_ISIC_0069815.jpg,1
+bcn_raw/malignant/IL1383043_ISIC_0054748.jpg,1
+bcn_raw/malignant/IL1383043_ISIC_0060744.jpg,1
+bcn_raw/malignant/IL1413771_ISIC_0058420.jpg,1
+bcn_raw/malignant/IL1413771_ISIC_0070236.jpg,1
+bcn_raw/malignant/IL1476369_ISIC_0059330.jpg,1
+bcn_raw/malignant/IL1476369_ISIC_0070123.jpg,1
+bcn_raw/malignant/IL1538316_ISIC_0066467.jpg,1
+bcn_raw/malignant/IL1538316_ISIC_0069329.jpg,1
+bcn_raw/malignant/IL1593573_ISIC_0060147.jpg,1
+bcn_raw/malignant/IL1593573_ISIC_0067317.jpg,1
+bcn_raw/malignant/IL1673860_ISIC_0057264.jpg,1
+bcn_raw/malignant/IL1673860_ISIC_0063816.jpg,1
+bcn_raw/malignant/IL1781778_ISIC_0063926.jpg,1
+bcn_raw/malignant/IL1781778_ISIC_0072889.jpg,1
+bcn_raw/malignant/IL2190894_ISIC_0061491.jpg,1
+bcn_raw/malignant/IL2190894_ISIC_0064212.jpg,1
+bcn_raw/malignant/IL2215565_ISIC_0054602.jpg,1
+bcn_raw/malignant/IL2233700_ISIC_0055218.jpg,1
+bcn_raw/malignant/IL2233700_ISIC_0062233.jpg,1
+bcn_raw/malignant/IL2250372_ISIC_0055460.jpg,1
+bcn_raw/malignant/IL2250372_ISIC_0060972.jpg,1
+bcn_raw/malignant/IL2253958_ISIC_0059226.jpg,1
+bcn_raw/malignant/IL2253958_ISIC_0070665.jpg,1
+bcn_raw/malignant/IL2299905_ISIC_0072318.jpg,1
+bcn_raw/malignant/IL2343208_ISIC_0059334.jpg,1
+bcn_raw/malignant/IL2343208_ISIC_0071599.jpg,1
+bcn_raw/malignant/IL2357217_ISIC_0067707.jpg,1
+bcn_raw/malignant/IL2473283_ISIC_0055014.jpg,1
+bcn_raw/malignant/IL2473283_ISIC_0066745.jpg,1
+bcn_raw/malignant/IL2600786_ISIC_0072406.jpg,1
+bcn_raw/malignant/IL2600786_ISIC_0072549.jpg,1
+bcn_raw/malignant/IL2635976_ISIC_0061020.jpg,1
+bcn_raw/malignant/IL2635976_ISIC_0064626.jpg,1
+bcn_raw/malignant/IL2651347_ISIC_0059936.jpg,1
+bcn_raw/malignant/IL2671770_ISIC_0066250.jpg,1
+bcn_raw/malignant/IL2671770_ISIC_0066575.jpg,1
+bcn_raw/malignant/IL2765340_ISIC_0067452.jpg,1
+bcn_raw/malignant/IL2783490_ISIC_0068810.jpg,1
+bcn_raw/malignant/IL2783490_ISIC_0072842.jpg,1
+bcn_raw/malignant/IL2850047_ISIC_0061400.jpg,1
+bcn_raw/malignant/IL2850047_ISIC_0065075.jpg,1
+bcn_raw/malignant/IL2857420_ISIC_0055323.jpg,1
+bcn_raw/malignant/IL2857420_ISIC_0071029.jpg,1
+bcn_raw/malignant/IL2889877_ISIC_0063421.jpg,1
+bcn_raw/malignant/IL2889877_ISIC_0071780.jpg,1
+bcn_raw/malignant/IL2897358_ISIC_0062409.jpg,1
+bcn_raw/malignant/IL2938225_ISIC_0054705.jpg,1
+bcn_raw/malignant/IL2938225_ISIC_0055876.jpg,1
+bcn_raw/malignant/IL2959271_ISIC_0054150.jpg,1
+bcn_raw/malignant/IL2959271_ISIC_0067163.jpg,1
+bcn_raw/malignant/IL3006737_ISIC_0059599.jpg,1
+bcn_raw/malignant/IL3006737_ISIC_0068388.jpg,1
+bcn_raw/malignant/IL3024953_ISIC_0065699.jpg,1
+bcn_raw/malignant/IL3079174_ISIC_0065361.jpg,1
+bcn_raw/malignant/IL3079174_ISIC_0070437.jpg,1
+bcn_raw/malignant/IL3232116_ISIC_0065790.jpg,1
+bcn_raw/malignant/IL3232116_ISIC_0067272.jpg,1
+bcn_raw/malignant/IL3274133_ISIC_0056933.jpg,1
+bcn_raw/malignant/IL3274133_ISIC_0071114.jpg,1
+bcn_raw/malignant/IL3330815_ISIC_0070958.jpg,1
+bcn_raw/malignant/IL3330815_ISIC_0071450.jpg,1
+bcn_raw/malignant/IL3376053_ISIC_0058121.jpg,1
+bcn_raw/malignant/IL3376053_ISIC_0071146.jpg,1
+bcn_raw/malignant/IL3442498_ISIC_0058595.jpg,1
+bcn_raw/malignant/IL3442498_ISIC_0071049.jpg,1
+bcn_raw/malignant/IL3462034_ISIC_0060533.jpg,1
+bcn_raw/malignant/IL3462034_ISIC_0066322.jpg,1
+bcn_raw/malignant/IL3548466_ISIC_0071908.jpg,1
+bcn_raw/malignant/IL3548466_ISIC_0072978.jpg,1
+bcn_raw/malignant/IL3614246_ISIC_0062030.jpg,1
+bcn_raw/malignant/IL3620932_ISIC_0072470.jpg,1
+bcn_raw/malignant/IL3783007_ISIC_0070436.jpg,1
+bcn_raw/malignant/IL3783007_ISIC_0070536.jpg,1
+bcn_raw/malignant/IL3801982_ISIC_0057101.jpg,1
+bcn_raw/malignant/IL3801982_ISIC_0063192.jpg,1
+bcn_raw/malignant/IL3817278_ISIC_0057881.jpg,1
+bcn_raw/malignant/IL3817278_ISIC_0072252.jpg,1
+bcn_raw/malignant/IL3874146_ISIC_0056411.jpg,1
+bcn_raw/malignant/IL3874146_ISIC_0057020.jpg,1
+bcn_raw/malignant/IL3898768_ISIC_0060308.jpg,1
+bcn_raw/malignant/IL3898768_ISIC_0063266.jpg,1
+bcn_raw/malignant/IL3991777_ISIC_0061341.jpg,1
+bcn_raw/malignant/IL3991777_ISIC_0071255.jpg,1
+bcn_raw/malignant/IL4013871_ISIC_0059763.jpg,1
+bcn_raw/malignant/IL4013871_ISIC_0063222.jpg,1
+bcn_raw/malignant/IL4059460_ISIC_0063534.jpg,1
+bcn_raw/malignant/IL4117560_ISIC_0053709.jpg,1
+bcn_raw/malignant/IL4139093_ISIC_0056571.jpg,1
+bcn_raw/malignant/IL4139093_ISIC_0057263.jpg,1
+bcn_raw/malignant/IL4163485_ISIC_0058608.jpg,1
+bcn_raw/malignant/IL4163485_ISIC_0061643.jpg,1
+bcn_raw/malignant/IL4184838_ISIC_0059157.jpg,1
+bcn_raw/malignant/IL4184838_ISIC_0065112.jpg,1
+bcn_raw/malignant/IL4292737_ISIC_0070798.jpg,1
+bcn_raw/malignant/IL4292737_ISIC_0070880.jpg,1
+bcn_raw/malignant/IL4304361_ISIC_0062063.jpg,1
+bcn_raw/malignant/IL4304361_ISIC_0065518.jpg,1
+bcn_raw/malignant/IL4442546_ISIC_0064351.jpg,1
+bcn_raw/malignant/IL4442546_ISIC_0066166.jpg,1
+bcn_raw/malignant/IL4456032_ISIC_0055396.jpg,1
+bcn_raw/malignant/IL4456032_ISIC_0068723.jpg,1
+bcn_raw/malignant/IL4532403_ISIC_0057123.jpg,1
+bcn_raw/malignant/IL4532403_ISIC_0067169.jpg,1
+bcn_raw/malignant/IL4618732_ISIC_0055150.jpg,1
+bcn_raw/malignant/IL4618732_ISIC_0070669.jpg,1
+bcn_raw/malignant/IL4620646_ISIC_0062399.jpg,1
+bcn_raw/malignant/IL4620646_ISIC_0066541.jpg,1
+bcn_raw/malignant/IL4634927_ISIC_0061315.jpg,1
+bcn_raw/malignant/IL4634927_ISIC_0069029.jpg,1
+bcn_raw/malignant/IL4671811_ISIC_0060195.jpg,1
+bcn_raw/malignant/IL4671811_ISIC_0068954.jpg,1
+bcn_raw/malignant/IL4709396_ISIC_0065658.jpg,1
+bcn_raw/malignant/IL4709396_ISIC_0072330.jpg,1
+bcn_raw/malignant/IL4712633_ISIC_0067378.jpg,1
+bcn_raw/malignant/IL4712633_ISIC_0067591.jpg,1
+bcn_raw/malignant/IL4734160_ISIC_0053860.jpg,1
+bcn_raw/malignant/IL4734160_ISIC_0060291.jpg,1
+bcn_raw/malignant/IL4780048_ISIC_0065256.jpg,1
+bcn_raw/malignant/IL4780048_ISIC_0068265.jpg,1
+bcn_raw/malignant/IL4780294_ISIC_0069285.jpg,1
+bcn_raw/malignant/IL4814273_ISIC_0072685.jpg,1
+bcn_raw/malignant/IL4822555_ISIC_0053847.jpg,1
+bcn_raw/malignant/IL4822555_ISIC_0065224.jpg,1
+bcn_raw/malignant/IL4898560_ISIC_0064605.jpg,1
+bcn_raw/malignant/IL5009479_ISIC_0061007.jpg,1
+bcn_raw/malignant/IL5009479_ISIC_0062174.jpg,1
+bcn_raw/malignant/IL5033059_ISIC_0057010.jpg,1
+bcn_raw/malignant/IL5033059_ISIC_0063967.jpg,1
+bcn_raw/malignant/IL5061241_ISIC_0059873.jpg,1
+bcn_raw/malignant/IL5071428_ISIC_0053943.jpg,1
+bcn_raw/malignant/IL5071428_ISIC_0057163.jpg,1
+bcn_raw/malignant/IL5095914_ISIC_0055313.jpg,1
+bcn_raw/malignant/IL5120723_ISIC_0057658.jpg,1
+bcn_raw/malignant/IL5120723_ISIC_0069555.jpg,1
+bcn_raw/malignant/IL5171706_ISIC_0056653.jpg,1
+bcn_raw/malignant/IL5171706_ISIC_0062140.jpg,1
+bcn_raw/malignant/IL5186162_ISIC_0060538.jpg,1
+bcn_raw/malignant/IL5186162_ISIC_0072354.jpg,1
+bcn_raw/malignant/IL5234008_ISIC_0069053.jpg,1
+bcn_raw/malignant/IL5283525_ISIC_0059304.jpg,1
+bcn_raw/malignant/IL5363787_ISIC_0073215.jpg,1
+bcn_raw/malignant/IL5433088_ISIC_0059126.jpg,1
+bcn_raw/malignant/IL5460742_ISIC_0061054.jpg,1
+bcn_raw/malignant/IL5460742_ISIC_0072052.jpg,1
+bcn_raw/malignant/IL5494390_ISIC_0056306.jpg,1
+bcn_raw/malignant/IL5494390_ISIC_0068353.jpg,1
+bcn_raw/malignant/IL5550461_ISIC_0058621.jpg,1
+bcn_raw/malignant/IL5550461_ISIC_0068715.jpg,1
+bcn_raw/malignant/IL5559548_ISIC_0062348.jpg,1
+bcn_raw/malignant/IL5559548_ISIC_0066486.jpg,1
+bcn_raw/malignant/IL5570380_ISIC_0066809.jpg,1
+bcn_raw/malignant/IL5570380_ISIC_0067737.jpg,1
+bcn_raw/malignant/IL5629866_ISIC_0054644.jpg,1
+bcn_raw/malignant/IL5629866_ISIC_0068229.jpg,1
+bcn_raw/malignant/IL5641278_ISIC_0059569.jpg,1
+bcn_raw/malignant/IL5641278_ISIC_0068633.jpg,1
+bcn_raw/malignant/IL5709227_ISIC_0059801.jpg,1
+bcn_raw/malignant/IL5709227_ISIC_0064236.jpg,1
+bcn_raw/malignant/IL5743720_ISIC_0055054.jpg,1
+bcn_raw/malignant/IL5743720_ISIC_0065872.jpg,1
+bcn_raw/malignant/IL5762412_ISIC_0056051.jpg,1
+bcn_raw/malignant/IL5762412_ISIC_0056820.jpg,1
+bcn_raw/malignant/IL5838511_ISIC_0064143.jpg,1
+bcn_raw/malignant/IL5895720_ISIC_0071568.jpg,1
+bcn_raw/malignant/IL5930734_ISIC_0058188.jpg,1
+bcn_raw/malignant/IL5930734_ISIC_0070472.jpg,1
+bcn_raw/malignant/IL5942188_ISIC_0062284.jpg,1
+bcn_raw/malignant/IL5942188_ISIC_0066669.jpg,1
+bcn_raw/malignant/IL5983616_ISIC_0054471.jpg,1
+bcn_raw/malignant/IL5983616_ISIC_0070530.jpg,1
+bcn_raw/malignant/IL5987761_ISIC_0057090.jpg,1
+bcn_raw/malignant/IL5987761_ISIC_0071637.jpg,1
+bcn_raw/malignant/IL6133639_ISIC_0059244.jpg,1
+bcn_raw/malignant/IL6133639_ISIC_0064995.jpg,1
+bcn_raw/malignant/IL6256866_ISIC_0056122.jpg,1
+bcn_raw/malignant/IL6256866_ISIC_0061004.jpg,1
+bcn_raw/malignant/IL6365954_ISIC_0067438.jpg,1
+bcn_raw/malignant/IL6365954_ISIC_0072642.jpg,1
+bcn_raw/malignant/IL6434817_ISIC_0053855.jpg,1
+bcn_raw/malignant/IL6456595_ISIC_0059777.jpg,1
+bcn_raw/malignant/IL6456595_ISIC_0061323.jpg,1
+bcn_raw/malignant/IL6458389_ISIC_0056883.jpg,1
+bcn_raw/malignant/IL6458389_ISIC_0067600.jpg,1
+bcn_raw/malignant/IL6512220_ISIC_0056297.jpg,1
+bcn_raw/malignant/IL6512220_ISIC_0066062.jpg,1
+bcn_raw/malignant/IL6650055_ISIC_0067702.jpg,1
+bcn_raw/malignant/IL6650055_ISIC_0068513.jpg,1
+bcn_raw/malignant/IL6816774_ISIC_0056950.jpg,1
+bcn_raw/malignant/IL6816774_ISIC_0064975.jpg,1
+bcn_raw/malignant/IL6835823_ISIC_0054112.jpg,1
+bcn_raw/malignant/IL6835823_ISIC_0067521.jpg,1
+bcn_raw/malignant/IL6849836_ISIC_0058304.jpg,1
+bcn_raw/malignant/IL6849836_ISIC_0064885.jpg,1
+bcn_raw/malignant/IL6890910_ISIC_0056969.jpg,1
+bcn_raw/malignant/IL6890910_ISIC_0061686.jpg,1
+bcn_raw/malignant/IL6952103_ISIC_0055436.jpg,1
+bcn_raw/malignant/IL6952103_ISIC_0060328.jpg,1
+bcn_raw/malignant/IL7201474_ISIC_0059507.jpg,1
+bcn_raw/malignant/IL7201474_ISIC_0060462.jpg,1
+bcn_raw/malignant/IL7228171_ISIC_0063352.jpg,1
+bcn_raw/malignant/IL7241472_ISIC_0054824.jpg,1
+bcn_raw/malignant/IL7241472_ISIC_0055082.jpg,1
+bcn_raw/malignant/IL7269976_ISIC_0059987.jpg,1
+bcn_raw/malignant/IL7269976_ISIC_0065341.jpg,1
+bcn_raw/malignant/IL7307234_ISIC_0058181.jpg,1
+bcn_raw/malignant/IL7307234_ISIC_0067069.jpg,1
+bcn_raw/malignant/IL7339207_ISIC_0069306.jpg,1
+bcn_raw/malignant/IL7339207_ISIC_0070534.jpg,1
+bcn_raw/malignant/IL7370688_ISIC_0065221.jpg,1
+bcn_raw/malignant/IL7414530_ISIC_0054969.jpg,1
+bcn_raw/malignant/IL7414530_ISIC_0070274.jpg,1
+bcn_raw/malignant/IL7444986_ISIC_0054346.jpg,1
+bcn_raw/malignant/IL7444986_ISIC_0063338.jpg,1
+bcn_raw/malignant/IL7487434_ISIC_0055568.jpg,1
+bcn_raw/malignant/IL7487434_ISIC_0063098.jpg,1
+bcn_raw/malignant/IL7508249_ISIC_0070485.jpg,1
+bcn_raw/malignant/IL7508249_ISIC_0072593.jpg,1
+bcn_raw/malignant/IL7575951_ISIC_0062176.jpg,1
+bcn_raw/malignant/IL7575951_ISIC_0066944.jpg,1
+bcn_raw/malignant/IL7585268_ISIC_0064118.jpg,1
+bcn_raw/malignant/IL7585268_ISIC_0067509.jpg,1
+bcn_raw/malignant/IL7618040_ISIC_0071693.jpg,1
+bcn_raw/malignant/IL7618040_ISIC_0071771.jpg,1
+bcn_raw/malignant/IL7683351_ISIC_0063597.jpg,1
+bcn_raw/malignant/IL7683351_ISIC_0068946.jpg,1
+bcn_raw/malignant/IL7761808_ISIC_0064507.jpg,1
+bcn_raw/malignant/IL7761808_ISIC_0072099.jpg,1
+bcn_raw/malignant/IL7852322_ISIC_0056926.jpg,1
+bcn_raw/malignant/IL7852322_ISIC_0069556.jpg,1
+bcn_raw/malignant/IL7922184_ISIC_0054053.jpg,1
+bcn_raw/malignant/IL7922184_ISIC_0058399.jpg,1
+bcn_raw/malignant/IL7933942_ISIC_0053769.jpg,1
+bcn_raw/malignant/IL7933942_ISIC_0069709.jpg,1
+bcn_raw/malignant/IL7943191_ISIC_0054487.jpg,1
+bcn_raw/malignant/IL7943191_ISIC_0063274.jpg,1
+bcn_raw/malignant/IL7985423_ISIC_0059946.jpg,1
+bcn_raw/malignant/IL7985423_ISIC_0065846.jpg,1
+bcn_raw/malignant/IL8029506_ISIC_0065279.jpg,1
+bcn_raw/malignant/IL8029506_ISIC_0066398.jpg,1
+bcn_raw/malignant/IL8062393_ISIC_0059577.jpg,1
+bcn_raw/malignant/IL8062393_ISIC_0070945.jpg,1
+bcn_raw/malignant/IL8257813_ISIC_0064309.jpg,1
+bcn_raw/malignant/IL8263260_ISIC_0062364.jpg,1
+bcn_raw/malignant/IL8263260_ISIC_0070065.jpg,1
+bcn_raw/malignant/IL8286469_ISIC_0067770.jpg,1
+bcn_raw/malignant/IL8286469_ISIC_0073200.jpg,1
+bcn_raw/malignant/IL8307736_ISIC_0057977.jpg,1
+bcn_raw/malignant/IL8311241_ISIC_0055102.jpg,1
+bcn_raw/malignant/IL8311241_ISIC_0063206.jpg,1
+bcn_raw/malignant/IL8312686_ISIC_0069001.jpg,1
+bcn_raw/malignant/IL8312686_ISIC_0070355.jpg,1
+bcn_raw/malignant/IL8320918_ISIC_0060701.jpg,1
+bcn_raw/malignant/IL8320918_ISIC_0067232.jpg,1
+bcn_raw/malignant/IL8358702_ISIC_0053536.jpg,1
+bcn_raw/malignant/IL8358702_ISIC_0061662.jpg,1
+bcn_raw/malignant/IL8371304_ISIC_0054167.jpg,1
+bcn_raw/malignant/IL8371304_ISIC_0067210.jpg,1
+bcn_raw/malignant/IL8389088_ISIC_0054721.jpg,1
+bcn_raw/malignant/IL8391475_ISIC_0070419.jpg,1
+bcn_raw/malignant/IL8391475_ISIC_0071600.jpg,1
+bcn_raw/malignant/IL8405774_ISIC_0069813.jpg,1
+bcn_raw/malignant/IL8405774_ISIC_0070744.jpg,1
+bcn_raw/malignant/IL8443174_ISIC_0058660.jpg,1
+bcn_raw/malignant/IL8443174_ISIC_0064240.jpg,1
+bcn_raw/malignant/IL8470309_ISIC_0055961.jpg,1
+bcn_raw/malignant/IL8470309_ISIC_0068598.jpg,1
+bcn_raw/malignant/IL8506447_ISIC_0056072.jpg,1
+bcn_raw/malignant/IL8506447_ISIC_0065644.jpg,1
+bcn_raw/malignant/IL8517638_ISIC_0064765.jpg,1
+bcn_raw/malignant/IL8517638_ISIC_0066207.jpg,1
+bcn_raw/malignant/IL8568801_ISIC_0056863.jpg,1
+bcn_raw/malignant/IL8568801_ISIC_0061003.jpg,1
+bcn_raw/malignant/IL8576517_ISIC_0054402.jpg,1
+bcn_raw/malignant/IL8576517_ISIC_0064788.jpg,1
+bcn_raw/malignant/IL8584859_ISIC_0058508.jpg,1
+bcn_raw/malignant/IL8584859_ISIC_0065746.jpg,1
+bcn_raw/malignant/IL8632310_ISIC_0069915.jpg,1
+bcn_raw/malignant/IL8632310_ISIC_0071419.jpg,1
+bcn_raw/malignant/IL8673790_ISIC_0057347.jpg,1
+bcn_raw/malignant/IL8673790_ISIC_0068716.jpg,1
+bcn_raw/malignant/IL8695146_ISIC_0060898.jpg,1
+bcn_raw/malignant/IL8695146_ISIC_0064530.jpg,1
+bcn_raw/malignant/IL8831727_ISIC_0062934.jpg,1
+bcn_raw/malignant/IL8831727_ISIC_0067897.jpg,1
+bcn_raw/malignant/IL8850789_ISIC_0065668.jpg,1
+bcn_raw/malignant/IL8850789_ISIC_0072111.jpg,1
+bcn_raw/malignant/IL8864546_ISIC_0059671.jpg,1
+bcn_raw/malignant/IL8864546_ISIC_0066127.jpg,1
+bcn_raw/malignant/IL8864730_ISIC_0060823.jpg,1
+bcn_raw/malignant/IL8864730_ISIC_0064030.jpg,1
+bcn_raw/malignant/IL8898550_ISIC_0068568.jpg,1
+bcn_raw/malignant/IL8905730_ISIC_0071008.jpg,1
+bcn_raw/malignant/IL8905730_ISIC_0072356.jpg,1
+bcn_raw/malignant/IL8913758_ISIC_0053559.jpg,1
+bcn_raw/malignant/IL8913758_ISIC_0064269.jpg,1
+bcn_raw/malignant/IL8971738_ISIC_0059804.jpg,1
+bcn_raw/malignant/IL8971738_ISIC_0070938.jpg,1
+bcn_raw/malignant/IL8982725_ISIC_0054539.jpg,1
+bcn_raw/malignant/IL8982725_ISIC_0064038.jpg,1
+bcn_raw/malignant/IL9012852_ISIC_0054204.jpg,1
+bcn_raw/malignant/IL9012852_ISIC_0072744.jpg,1
+bcn_raw/malignant/IL9033793_ISIC_0058996.jpg,1
+bcn_raw/malignant/IL9033793_ISIC_0073002.jpg,1
+bcn_raw/malignant/IL9042917_ISIC_0061823.jpg,1
+bcn_raw/malignant/IL9042917_ISIC_0061835.jpg,1
+bcn_raw/malignant/IL9110451_ISIC_0053543.jpg,1
+bcn_raw/malignant/IL9110451_ISIC_0073229.jpg,1
+bcn_raw/malignant/IL9131303_ISIC_0068811.jpg,1
+bcn_raw/malignant/IL9275771_ISIC_0065484.jpg,1
+bcn_raw/malignant/IL9275771_ISIC_0067174.jpg,1
+bcn_raw/malignant/IL9276646_ISIC_0055529.jpg,1
+bcn_raw/malignant/IL9276646_ISIC_0056929.jpg,1
+bcn_raw/malignant/IL9367740_ISIC_0053772.jpg,1
+bcn_raw/malignant/IL9367740_ISIC_0054063.jpg,1
+bcn_raw/malignant/IL9368694_ISIC_0054694.jpg,1
+bcn_raw/malignant/IL9368694_ISIC_0057896.jpg,1
+bcn_raw/malignant/IL9446680_ISIC_0060596.jpg,1
+bcn_raw/malignant/IL9446680_ISIC_0067070.jpg,1
+bcn_raw/malignant/IL9459956_ISIC_0058928.jpg,1
+bcn_raw/malignant/IL9459956_ISIC_0067754.jpg,1
+bcn_raw/malignant/IL9464410_ISIC_0070315.jpg,1
+bcn_raw/malignant/IL9478723_ISIC_0058680.jpg,1
+bcn_raw/malignant/IL9478723_ISIC_0071548.jpg,1
+bcn_raw/malignant/IL9574786_ISIC_0056731.jpg,1
+bcn_raw/malignant/IL9574786_ISIC_0059268.jpg,1
+bcn_raw/malignant/IL9575455_ISIC_0057711.jpg,1
+bcn_raw/malignant/IL9575455_ISIC_0064132.jpg,1
+bcn_raw/malignant/IL9600988_ISIC_0055892.jpg,1
+bcn_raw/malignant/IL9600988_ISIC_0069437.jpg,1
+bcn_raw/malignant/IL9656676_ISIC_0064639.jpg,1
+bcn_raw/malignant/IL9656676_ISIC_0070128.jpg,1
+bcn_raw/malignant/IL9710461_ISIC_0058384.jpg,1
+bcn_raw/malignant/IL9710461_ISIC_0068242.jpg,1
+bcn_raw/malignant/IL9754441_ISIC_0054504.jpg,1
+bcn_raw/malignant/IL9754441_ISIC_0059111.jpg,1
+bcn_raw/malignant/IL9770031_ISIC_0058578.jpg,1
+bcn_raw/malignant/IL9817645_ISIC_0053611.jpg,1
+bcn_raw/malignant/IL9817645_ISIC_0071957.jpg,1
+bcn_raw/malignant/IL9822097_ISIC_0070992.jpg,1
+bcn_raw/malignant/IL9822097_ISIC_0071133.jpg,1
+bcn_raw/malignant/IL9941542_ISIC_0062845.jpg,1
+bcn_raw/malignant/IL9941542_ISIC_0067076.jpg,1
+bcn_raw/malignant/IL9952739_ISIC_0068255.jpg,1
+bcn_raw/malignant/IL9952739_ISIC_0071245.jpg,1
+milk_raw/malignant/IL0061620_ISIC_4345756.jpg,1
+milk_raw/malignant/IL0061620_ISIC_7081965.jpg,1
+milk_raw/malignant/IL0064763_ISIC_1230865.jpg,1
+milk_raw/malignant/IL0064763_ISIC_9047853.jpg,1
+milk_raw/malignant/IL0137493_ISIC_4135497.jpg,1
+milk_raw/malignant/IL0137493_ISIC_7335701.jpg,1
+milk_raw/malignant/IL0142779_ISIC_0881081.jpg,1
+milk_raw/malignant/IL0142779_ISIC_4783176.jpg,1
+milk_raw/malignant/IL0143868_ISIC_3015060.jpg,1
+milk_raw/malignant/IL0143868_ISIC_5381727.jpg,1
+milk_raw/malignant/IL0179071_ISIC_5748990.jpg,1
+milk_raw/malignant/IL0179071_ISIC_6900958.jpg,1
+milk_raw/malignant/IL0181682_ISIC_0594231.jpg,1
+milk_raw/malignant/IL0181682_ISIC_5436595.jpg,1
+milk_raw/malignant/IL0183428_ISIC_4138716.jpg,1
+milk_raw/malignant/IL0183428_ISIC_6121019.jpg,1
+milk_raw/malignant/IL0203121_ISIC_3266019.jpg,1
+milk_raw/malignant/IL0203121_ISIC_7153501.jpg,1
+milk_raw/malignant/IL0225053_ISIC_8068358.jpg,1
+milk_raw/malignant/IL0225053_ISIC_8613107.jpg,1
+milk_raw/malignant/IL0225213_ISIC_7385775.jpg,1
+milk_raw/malignant/IL0225213_ISIC_9195108.jpg,1
+milk_raw/malignant/IL0246803_ISIC_1812439.jpg,1
+milk_raw/malignant/IL0246803_ISIC_7289001.jpg,1
+milk_raw/malignant/IL0266076_ISIC_0181316.jpg,1
+milk_raw/malignant/IL0266076_ISIC_4138482.jpg,1
+milk_raw/malignant/IL0269822_ISIC_0948347.jpg,1
+milk_raw/malignant/IL0269822_ISIC_9090562.jpg,1
+milk_raw/malignant/IL0314873_ISIC_3451684.jpg,1
+milk_raw/malignant/IL0314873_ISIC_4885518.jpg,1
+milk_raw/malignant/IL0355319_ISIC_5378716.jpg,1
+milk_raw/malignant/IL0355319_ISIC_7665860.jpg,1
+milk_raw/malignant/IL0387029_ISIC_3966507.jpg,1
+milk_raw/malignant/IL0387029_ISIC_5850719.jpg,1
+milk_raw/malignant/IL0399009_ISIC_3774739.jpg,1
+milk_raw/malignant/IL0399009_ISIC_4588701.jpg,1
+milk_raw/malignant/IL0432633_ISIC_3861977.jpg,1
+milk_raw/malignant/IL0432633_ISIC_4208233.jpg,1
+milk_raw/malignant/IL0451875_ISIC_1571056.jpg,1
+milk_raw/malignant/IL0451875_ISIC_3480499.jpg,1
+milk_raw/malignant/IL0469044_ISIC_5605406.jpg,1
+milk_raw/malignant/IL0469044_ISIC_6416950.jpg,1
+milk_raw/malignant/IL0484240_ISIC_8609184.jpg,1
+milk_raw/malignant/IL0484240_ISIC_8811262.jpg,1
+milk_raw/malignant/IL0532409_ISIC_3841279.jpg,1
+milk_raw/malignant/IL0532409_ISIC_5893482.jpg,1
+milk_raw/malignant/IL0534902_ISIC_1272082.jpg,1
+milk_raw/malignant/IL0534902_ISIC_6177577.jpg,1
+milk_raw/malignant/IL0538845_ISIC_0195795.jpg,1
+milk_raw/malignant/IL0538845_ISIC_3739337.jpg,1
+milk_raw/malignant/IL0572339_ISIC_4685270.jpg,1
+milk_raw/malignant/IL0572339_ISIC_8180766.jpg,1
+milk_raw/malignant/IL0588181_ISIC_0598387.jpg,1
+milk_raw/malignant/IL0588181_ISIC_2016658.jpg,1
+milk_raw/malignant/IL0610322_ISIC_5602590.jpg,1
+milk_raw/malignant/IL0610322_ISIC_7200132.jpg,1
+milk_raw/malignant/IL0620338_ISIC_1618649.jpg,1
+milk_raw/malignant/IL0620338_ISIC_4898917.jpg,1
+milk_raw/malignant/IL0624945_ISIC_4194491.jpg,1
+milk_raw/malignant/IL0624945_ISIC_5937588.jpg,1
+milk_raw/malignant/IL0632998_ISIC_0210672.jpg,1
+milk_raw/malignant/IL0632998_ISIC_8744831.jpg,1
+milk_raw/malignant/IL0651741_ISIC_2248270.jpg,1
+milk_raw/malignant/IL0651741_ISIC_3050487.jpg,1
+milk_raw/malignant/IL0665267_ISIC_5744902.jpg,1
+milk_raw/malignant/IL0665267_ISIC_6610991.jpg,1
+milk_raw/malignant/IL0691529_ISIC_4348115.jpg,1
+milk_raw/malignant/IL0691529_ISIC_5529151.jpg,1
+milk_raw/malignant/IL0710877_ISIC_1546433.jpg,1
+milk_raw/malignant/IL0710877_ISIC_2553729.jpg,1
+milk_raw/malignant/IL0736879_ISIC_5441520.jpg,1
+milk_raw/malignant/IL0736879_ISIC_9167637.jpg,1
+milk_raw/malignant/IL0741650_ISIC_0891621.jpg,1
+milk_raw/malignant/IL0741650_ISIC_5925251.jpg,1
+milk_raw/malignant/IL0770948_ISIC_3905379.jpg,1
+milk_raw/malignant/IL0770948_ISIC_5225765.jpg,1
+milk_raw/malignant/IL0784156_ISIC_3457455.jpg,1
+milk_raw/malignant/IL0784156_ISIC_8237625.jpg,1
+milk_raw/malignant/IL0819034_ISIC_1858790.jpg,1
+milk_raw/malignant/IL0819034_ISIC_7851081.jpg,1
+milk_raw/malignant/IL0820879_ISIC_0680993.jpg,1
+milk_raw/malignant/IL0820879_ISIC_7465284.jpg,1
+milk_raw/malignant/IL0834716_ISIC_8645743.jpg,1
+milk_raw/malignant/IL0834716_ISIC_8810920.jpg,1
+milk_raw/malignant/IL0982091_ISIC_0368075.jpg,1
+milk_raw/malignant/IL0982091_ISIC_2654339.jpg,1
+milk_raw/malignant/IL1030535_ISIC_1740962.jpg,1
+milk_raw/malignant/IL1030535_ISIC_3906432.jpg,1
+milk_raw/malignant/IL1050579_ISIC_0427475.jpg,1
+milk_raw/malignant/IL1050579_ISIC_6461356.jpg,1
+milk_raw/malignant/IL1065532_ISIC_3003010.jpg,1
+milk_raw/malignant/IL1065532_ISIC_7789919.jpg,1
+milk_raw/malignant/IL1066401_ISIC_3040289.jpg,1
+milk_raw/malignant/IL1066401_ISIC_3836605.jpg,1
+milk_raw/malignant/IL1094162_ISIC_5881643.jpg,1
+milk_raw/malignant/IL1094162_ISIC_6457111.jpg,1
+milk_raw/malignant/IL1118259_ISIC_2671356.jpg,1
+milk_raw/malignant/IL1118259_ISIC_8097656.jpg,1
+milk_raw/malignant/IL1122729_ISIC_4480429.jpg,1
+milk_raw/malignant/IL1122729_ISIC_6938390.jpg,1
+milk_raw/malignant/IL1127308_ISIC_3496072.jpg,1
+milk_raw/malignant/IL1127308_ISIC_5064865.jpg,1
+milk_raw/malignant/IL1141738_ISIC_1102101.jpg,1
+milk_raw/malignant/IL1141738_ISIC_1154405.jpg,1
+milk_raw/malignant/IL1151731_ISIC_1282117.jpg,1
+milk_raw/malignant/IL1151731_ISIC_3468250.jpg,1
+milk_raw/malignant/IL1166072_ISIC_3491198.jpg,1
+milk_raw/malignant/IL1166072_ISIC_7110025.jpg,1
+milk_raw/malignant/IL1242369_ISIC_1624532.jpg,1
+milk_raw/malignant/IL1242369_ISIC_2851725.jpg,1
+milk_raw/malignant/IL1272138_ISIC_4429544.jpg,1
+milk_raw/malignant/IL1272138_ISIC_5315022.jpg,1
+milk_raw/malignant/IL1300657_ISIC_1237960.jpg,1
+milk_raw/malignant/IL1300657_ISIC_7057641.jpg,1
+milk_raw/malignant/IL1314832_ISIC_0463510.jpg,1
+milk_raw/malignant/IL1314832_ISIC_9945392.jpg,1
+milk_raw/malignant/IL1322770_ISIC_9204575.jpg,1
+milk_raw/malignant/IL1322770_ISIC_9744084.jpg,1
+milk_raw/malignant/IL1332909_ISIC_0911271.jpg,1
+milk_raw/malignant/IL1332909_ISIC_1795097.jpg,1
+milk_raw/malignant/IL1337093_ISIC_0822220.jpg,1
+milk_raw/malignant/IL1337093_ISIC_3590619.jpg,1
+milk_raw/malignant/IL1392309_ISIC_3657842.jpg,1
+milk_raw/malignant/IL1392309_ISIC_4204828.jpg,1
+milk_raw/malignant/IL1397250_ISIC_1539068.jpg,1
+milk_raw/malignant/IL1397250_ISIC_2322494.jpg,1
+milk_raw/malignant/IL1409066_ISIC_2546414.jpg,1
+milk_raw/malignant/IL1409066_ISIC_8549775.jpg,1
+milk_raw/malignant/IL1427039_ISIC_0765311.jpg,1
+milk_raw/malignant/IL1427039_ISIC_2220505.jpg,1
+milk_raw/malignant/IL1445099_ISIC_2396618.jpg,1
+milk_raw/malignant/IL1445099_ISIC_5509679.jpg,1
+milk_raw/malignant/IL1453755_ISIC_0100523.jpg,1
+milk_raw/malignant/IL1453755_ISIC_4194507.jpg,1
+milk_raw/malignant/IL1496554_ISIC_2716900.jpg,1
+milk_raw/malignant/IL1496554_ISIC_5536536.jpg,1
+milk_raw/malignant/IL1501614_ISIC_6561654.jpg,1
+milk_raw/malignant/IL1501614_ISIC_8953004.jpg,1
+milk_raw/malignant/IL1529488_ISIC_3002045.jpg,1
+milk_raw/malignant/IL1529488_ISIC_4640643.jpg,1
+milk_raw/malignant/IL1535763_ISIC_5902397.jpg,1
+milk_raw/malignant/IL1535763_ISIC_7311133.jpg,1
+milk_raw/malignant/IL1537266_ISIC_6508139.jpg,1
+milk_raw/malignant/IL1537266_ISIC_7051147.jpg,1
+milk_raw/malignant/IL1546321_ISIC_2616510.jpg,1
+milk_raw/malignant/IL1546321_ISIC_5461210.jpg,1
+milk_raw/malignant/IL1557433_ISIC_1826564.jpg,1
+milk_raw/malignant/IL1557433_ISIC_8390299.jpg,1
+milk_raw/malignant/IL1561326_ISIC_0914299.jpg,1
+milk_raw/malignant/IL1561326_ISIC_3965502.jpg,1
+milk_raw/malignant/IL1734179_ISIC_3103579.jpg,1
+milk_raw/malignant/IL1734179_ISIC_8054114.jpg,1
+milk_raw/malignant/IL1743491_ISIC_6639957.jpg,1
+milk_raw/malignant/IL1743491_ISIC_7100479.jpg,1
+milk_raw/malignant/IL1749163_ISIC_0289550.jpg,1
+milk_raw/malignant/IL1749163_ISIC_1353980.jpg,1
+milk_raw/malignant/IL1843945_ISIC_0154826.jpg,1
+milk_raw/malignant/IL1843945_ISIC_7563753.jpg,1
+milk_raw/malignant/IL1844435_ISIC_3627672.jpg,1
+milk_raw/malignant/IL1844435_ISIC_5475497.jpg,1
+milk_raw/malignant/IL1874896_ISIC_0755454.jpg,1
+milk_raw/malignant/IL1874896_ISIC_0773145.jpg,1
+milk_raw/malignant/IL1900541_ISIC_1593041.jpg,1
+milk_raw/malignant/IL1900541_ISIC_1998166.jpg,1
+milk_raw/malignant/IL1911635_ISIC_5977035.jpg,1
+milk_raw/malignant/IL1911635_ISIC_7374719.jpg,1
+milk_raw/malignant/IL1928434_ISIC_1932617.jpg,1
+milk_raw/malignant/IL1928434_ISIC_3235167.jpg,1
+milk_raw/malignant/IL1930653_ISIC_0772947.jpg,1
+milk_raw/malignant/IL1930653_ISIC_8147299.jpg,1
+milk_raw/malignant/IL1933864_ISIC_2149064.jpg,1
+milk_raw/malignant/IL1933864_ISIC_4045666.jpg,1
+milk_raw/malignant/IL1943405_ISIC_4179757.jpg,1
+milk_raw/malignant/IL1943405_ISIC_5188025.jpg,1
+milk_raw/malignant/IL1948146_ISIC_2711142.jpg,1
+milk_raw/malignant/IL1948146_ISIC_6305500.jpg,1
+milk_raw/malignant/IL1958887_ISIC_6747915.jpg,1
+milk_raw/malignant/IL1958887_ISIC_8903447.jpg,1
+milk_raw/malignant/IL1981700_ISIC_2601487.jpg,1
+milk_raw/malignant/IL1981700_ISIC_6733219.jpg,1
+milk_raw/malignant/IL1989864_ISIC_0096543.jpg,1
+milk_raw/malignant/IL1989864_ISIC_2410425.jpg,1
+milk_raw/malignant/IL1993303_ISIC_1341677.jpg,1
+milk_raw/malignant/IL1993303_ISIC_2712633.jpg,1
+milk_raw/malignant/IL2124181_ISIC_2869457.jpg,1
+milk_raw/malignant/IL2124181_ISIC_9132006.jpg,1
+milk_raw/malignant/IL2141966_ISIC_3183046.jpg,1
+milk_raw/malignant/IL2141966_ISIC_9024518.jpg,1
+milk_raw/malignant/IL2170674_ISIC_2271317.jpg,1
+milk_raw/malignant/IL2170674_ISIC_9573010.jpg,1
+milk_raw/malignant/IL2175729_ISIC_7040859.jpg,1
+milk_raw/malignant/IL2175729_ISIC_8533186.jpg,1
+milk_raw/malignant/IL2178122_ISIC_7529554.jpg,1
+milk_raw/malignant/IL2178122_ISIC_7731176.jpg,1
+milk_raw/malignant/IL2198915_ISIC_0444685.jpg,1
+milk_raw/malignant/IL2198915_ISIC_7442526.jpg,1
+milk_raw/malignant/IL2211543_ISIC_3118860.jpg,1
+milk_raw/malignant/IL2211543_ISIC_9829558.jpg,1
+milk_raw/malignant/IL2211559_ISIC_1200835.jpg,1
+milk_raw/malignant/IL2211559_ISIC_4598485.jpg,1
+milk_raw/malignant/IL2216444_ISIC_1436009.jpg,1
+milk_raw/malignant/IL2216444_ISIC_2443446.jpg,1
+milk_raw/malignant/IL2248965_ISIC_0361189.jpg,1
+milk_raw/malignant/IL2248965_ISIC_1112216.jpg,1
+milk_raw/malignant/IL2275218_ISIC_5254610.jpg,1
+milk_raw/malignant/IL2275218_ISIC_6602302.jpg,1
+milk_raw/malignant/IL2307206_ISIC_3261212.jpg,1
+milk_raw/malignant/IL2307206_ISIC_3810251.jpg,1
+milk_raw/malignant/IL2315075_ISIC_1504993.jpg,1
+milk_raw/malignant/IL2315075_ISIC_9271327.jpg,1
+milk_raw/malignant/IL2326581_ISIC_3341226.jpg,1
+milk_raw/malignant/IL2326581_ISIC_4257125.jpg,1
+milk_raw/malignant/IL2473715_ISIC_4945500.jpg,1
+milk_raw/malignant/IL2473715_ISIC_7072308.jpg,1
+milk_raw/malignant/IL2474779_ISIC_7415657.jpg,1
+milk_raw/malignant/IL2474779_ISIC_8097741.jpg,1
+milk_raw/malignant/IL2504113_ISIC_5403535.jpg,1
+milk_raw/malignant/IL2504113_ISIC_6063897.jpg,1
+milk_raw/malignant/IL2543533_ISIC_0156507.jpg,1
+milk_raw/malignant/IL2543533_ISIC_5866382.jpg,1
+milk_raw/malignant/IL2566700_ISIC_7558897.jpg,1
+milk_raw/malignant/IL2566700_ISIC_7797463.jpg,1
+milk_raw/malignant/IL2610875_ISIC_2786202.jpg,1
+milk_raw/malignant/IL2610875_ISIC_4416938.jpg,1
+milk_raw/malignant/IL2658835_ISIC_0582067.jpg,1
+milk_raw/malignant/IL2658835_ISIC_5356282.jpg,1
+milk_raw/malignant/IL2662966_ISIC_1058357.jpg,1
+milk_raw/malignant/IL2662966_ISIC_8782299.jpg,1
+milk_raw/malignant/IL2674026_ISIC_1464471.jpg,1
+milk_raw/malignant/IL2674026_ISIC_3774678.jpg,1
+milk_raw/malignant/IL2707653_ISIC_2991167.jpg,1
+milk_raw/malignant/IL2707653_ISIC_7080457.jpg,1
+milk_raw/malignant/IL2721693_ISIC_0495585.jpg,1
+milk_raw/malignant/IL2721693_ISIC_5164012.jpg,1
+milk_raw/malignant/IL2802715_ISIC_3397720.jpg,1
+milk_raw/malignant/IL2802715_ISIC_9626996.jpg,1
+milk_raw/malignant/IL2852064_ISIC_7509818.jpg,1
+milk_raw/malignant/IL2852064_ISIC_9351886.jpg,1
+milk_raw/malignant/IL2875724_ISIC_5491732.jpg,1
+milk_raw/malignant/IL2875724_ISIC_9535614.jpg,1
+milk_raw/malignant/IL2968556_ISIC_1897923.jpg,1
+milk_raw/malignant/IL2968556_ISIC_5494355.jpg,1
+milk_raw/malignant/IL2994581_ISIC_1958975.jpg,1
+milk_raw/malignant/IL2994581_ISIC_6685680.jpg,1
+milk_raw/malignant/IL3007295_ISIC_2593023.jpg,1
+milk_raw/malignant/IL3007295_ISIC_4492675.jpg,1
+milk_raw/malignant/IL3017961_ISIC_1069722.jpg,1
+milk_raw/malignant/IL3017961_ISIC_9998927.jpg,1
+milk_raw/malignant/IL3019343_ISIC_6423450.jpg,1
+milk_raw/malignant/IL3019343_ISIC_9176784.jpg,1
+milk_raw/malignant/IL3099616_ISIC_1171731.jpg,1
+milk_raw/malignant/IL3099616_ISIC_4926295.jpg,1
+milk_raw/malignant/IL3154497_ISIC_7313587.jpg,1
+milk_raw/malignant/IL3154497_ISIC_7836451.jpg,1
+milk_raw/malignant/IL3257772_ISIC_6212964.jpg,1
+milk_raw/malignant/IL3257772_ISIC_8255479.jpg,1
+milk_raw/malignant/IL3268494_ISIC_6588395.jpg,1
+milk_raw/malignant/IL3268494_ISIC_9147605.jpg,1
+milk_raw/malignant/IL3293897_ISIC_3981911.jpg,1
+milk_raw/malignant/IL3293897_ISIC_9285148.jpg,1
+milk_raw/malignant/IL3295356_ISIC_6984699.jpg,1
+milk_raw/malignant/IL3295356_ISIC_8754259.jpg,1
+milk_raw/malignant/IL3308348_ISIC_3917176.jpg,1
+milk_raw/malignant/IL3308348_ISIC_9067935.jpg,1
+milk_raw/malignant/IL3327660_ISIC_0379615.jpg,1
+milk_raw/malignant/IL3327660_ISIC_7692882.jpg,1
+milk_raw/malignant/IL3341722_ISIC_3132743.jpg,1
+milk_raw/malignant/IL3341722_ISIC_5811144.jpg,1
+milk_raw/malignant/IL3453453_ISIC_6849103.jpg,1
+milk_raw/malignant/IL3453453_ISIC_9098981.jpg,1
+milk_raw/malignant/IL3472357_ISIC_7251638.jpg,1
+milk_raw/malignant/IL3472357_ISIC_9925921.jpg,1
+milk_raw/malignant/IL3482678_ISIC_1845181.jpg,1
+milk_raw/malignant/IL3482678_ISIC_8132785.jpg,1
+milk_raw/malignant/IL3565320_ISIC_2753382.jpg,1
+milk_raw/malignant/IL3565320_ISIC_2997062.jpg,1
+milk_raw/malignant/IL3606154_ISIC_5714213.jpg,1
+milk_raw/malignant/IL3606154_ISIC_7600337.jpg,1
+milk_raw/malignant/IL3619521_ISIC_0163776.jpg,1
+milk_raw/malignant/IL3619521_ISIC_6002261.jpg,1
+milk_raw/malignant/IL3677701_ISIC_4310441.jpg,1
+milk_raw/malignant/IL3677701_ISIC_5846378.jpg,1
+milk_raw/malignant/IL3739398_ISIC_5936023.jpg,1
+milk_raw/malignant/IL3739398_ISIC_8501407.jpg,1
+milk_raw/malignant/IL3806100_ISIC_4735258.jpg,1
+milk_raw/malignant/IL3806100_ISIC_9045023.jpg,1
+milk_raw/malignant/IL3836672_ISIC_3977951.jpg,1
+milk_raw/malignant/IL3836672_ISIC_4482349.jpg,1
+milk_raw/malignant/IL3945386_ISIC_0722347.jpg,1
+milk_raw/malignant/IL3945386_ISIC_7964186.jpg,1
+milk_raw/malignant/IL3984106_ISIC_0829180.jpg,1
+milk_raw/malignant/IL3984106_ISIC_6563482.jpg,1
+milk_raw/malignant/IL4034237_ISIC_0387211.jpg,1
+milk_raw/malignant/IL4034237_ISIC_6131855.jpg,1
+milk_raw/malignant/IL4050441_ISIC_3729094.jpg,1
+milk_raw/malignant/IL4050441_ISIC_7087826.jpg,1
+milk_raw/malignant/IL4088616_ISIC_1241916.jpg,1
+milk_raw/malignant/IL4088616_ISIC_2044054.jpg,1
+milk_raw/malignant/IL4093493_ISIC_3466390.jpg,1
+milk_raw/malignant/IL4093493_ISIC_5748062.jpg,1
+milk_raw/malignant/IL4096738_ISIC_2446922.jpg,1
+milk_raw/malignant/IL4096738_ISIC_6874373.jpg,1
+milk_raw/malignant/IL4149051_ISIC_1063241.jpg,1
+milk_raw/malignant/IL4149051_ISIC_3088033.jpg,1
+milk_raw/malignant/IL4155975_ISIC_1718501.jpg,1
+milk_raw/malignant/IL4155975_ISIC_4771926.jpg,1
+milk_raw/malignant/IL4180707_ISIC_8171211.jpg,1
+milk_raw/malignant/IL4180707_ISIC_9403836.jpg,1
+milk_raw/malignant/IL4260249_ISIC_2455816.jpg,1
+milk_raw/malignant/IL4260249_ISIC_5243282.jpg,1
+milk_raw/malignant/IL4262714_ISIC_0783971.jpg,1
+milk_raw/malignant/IL4262714_ISIC_8584528.jpg,1
+milk_raw/malignant/IL4312486_ISIC_0118795.jpg,1
+milk_raw/malignant/IL4312486_ISIC_2704901.jpg,1
+milk_raw/malignant/IL4316871_ISIC_2465599.jpg,1
+milk_raw/malignant/IL4316871_ISIC_9487621.jpg,1
+milk_raw/malignant/IL4336969_ISIC_4902119.jpg,1
+milk_raw/malignant/IL4336969_ISIC_7218635.jpg,1
+milk_raw/malignant/IL4339655_ISIC_1759311.jpg,1
+milk_raw/malignant/IL4339655_ISIC_9792479.jpg,1
+milk_raw/malignant/IL4354918_ISIC_5343716.jpg,1
+milk_raw/malignant/IL4354918_ISIC_6287649.jpg,1
+milk_raw/malignant/IL4371981_ISIC_1291218.jpg,1
+milk_raw/malignant/IL4371981_ISIC_9519917.jpg,1
+milk_raw/malignant/IL4402414_ISIC_2689375.jpg,1
+milk_raw/malignant/IL4402414_ISIC_6409368.jpg,1
+milk_raw/malignant/IL4406206_ISIC_3634737.jpg,1
+milk_raw/malignant/IL4406206_ISIC_5405039.jpg,1
+milk_raw/malignant/IL4429998_ISIC_5643199.jpg,1
+milk_raw/malignant/IL4429998_ISIC_8857322.jpg,1
+milk_raw/malignant/IL4436720_ISIC_1366649.jpg,1
+milk_raw/malignant/IL4436720_ISIC_5776632.jpg,1
+milk_raw/malignant/IL4472583_ISIC_3422780.jpg,1
+milk_raw/malignant/IL4472583_ISIC_7150018.jpg,1
+milk_raw/malignant/IL4491344_ISIC_2995621.jpg,1
+milk_raw/malignant/IL4491344_ISIC_4848886.jpg,1
+milk_raw/malignant/IL4516154_ISIC_4796243.jpg,1
+milk_raw/malignant/IL4516154_ISIC_6626242.jpg,1
+milk_raw/malignant/IL4522594_ISIC_3698441.jpg,1
+milk_raw/malignant/IL4522594_ISIC_9039736.jpg,1
+milk_raw/malignant/IL4538075_ISIC_0311394.jpg,1
+milk_raw/malignant/IL4538075_ISIC_3769575.jpg,1
+milk_raw/malignant/IL4610207_ISIC_0993424.jpg,1
+milk_raw/malignant/IL4610207_ISIC_9674469.jpg,1
+milk_raw/malignant/IL4615374_ISIC_2512661.jpg,1
+milk_raw/malignant/IL4615374_ISIC_8746170.jpg,1
+milk_raw/malignant/IL4628159_ISIC_3310439.jpg,1
+milk_raw/malignant/IL4628159_ISIC_9881436.jpg,1
+milk_raw/malignant/IL4692859_ISIC_1602215.jpg,1
+milk_raw/malignant/IL4692859_ISIC_3722799.jpg,1
+milk_raw/malignant/IL4708649_ISIC_2337700.jpg,1
+milk_raw/malignant/IL4708649_ISIC_5936623.jpg,1
+milk_raw/malignant/IL4732001_ISIC_0838227.jpg,1
+milk_raw/malignant/IL4732001_ISIC_8355956.jpg,1
+milk_raw/malignant/IL4777060_ISIC_0370218.jpg,1
+milk_raw/malignant/IL4777060_ISIC_0744283.jpg,1
+milk_raw/malignant/IL4907068_ISIC_1798918.jpg,1
+milk_raw/malignant/IL4907068_ISIC_7744790.jpg,1
+milk_raw/malignant/IL4921939_ISIC_0715312.jpg,1
+milk_raw/malignant/IL4921939_ISIC_8184315.jpg,1
+milk_raw/malignant/IL4935391_ISIC_0786326.jpg,1
+milk_raw/malignant/IL4935391_ISIC_1895532.jpg,1
+milk_raw/malignant/IL5017325_ISIC_7425846.jpg,1
+milk_raw/malignant/IL5017325_ISIC_8249583.jpg,1
+milk_raw/malignant/IL5073574_ISIC_5996604.jpg,1
+milk_raw/malignant/IL5073574_ISIC_9923880.jpg,1
+milk_raw/malignant/IL5108772_ISIC_8847230.jpg,1
+milk_raw/malignant/IL5108772_ISIC_9422230.jpg,1
+milk_raw/malignant/IL5110941_ISIC_7302567.jpg,1
+milk_raw/malignant/IL5110941_ISIC_8731964.jpg,1
+milk_raw/malignant/IL5114359_ISIC_2097701.jpg,1
+milk_raw/malignant/IL5114359_ISIC_7484441.jpg,1
+milk_raw/malignant/IL5133299_ISIC_4083123.jpg,1
+milk_raw/malignant/IL5133299_ISIC_4277953.jpg,1
+milk_raw/malignant/IL5137541_ISIC_4444763.jpg,1
+milk_raw/malignant/IL5137541_ISIC_9294596.jpg,1
+milk_raw/malignant/IL5152283_ISIC_4639628.jpg,1
+milk_raw/malignant/IL5152283_ISIC_6792624.jpg,1
+milk_raw/malignant/IL5173093_ISIC_0097906.jpg,1
+milk_raw/malignant/IL5173093_ISIC_4497730.jpg,1
+milk_raw/malignant/IL5192091_ISIC_3877266.jpg,1
+milk_raw/malignant/IL5192091_ISIC_8063764.jpg,1
+milk_raw/malignant/IL5236713_ISIC_6363175.jpg,1
+milk_raw/malignant/IL5236713_ISIC_8103067.jpg,1
+milk_raw/malignant/IL5287694_ISIC_2488572.jpg,1
+milk_raw/malignant/IL5287694_ISIC_2751556.jpg,1
+milk_raw/malignant/IL5310086_ISIC_2258441.jpg,1
+milk_raw/malignant/IL5310086_ISIC_8528760.jpg,1
+milk_raw/malignant/IL5310317_ISIC_3340382.jpg,1
+milk_raw/malignant/IL5310317_ISIC_5503515.jpg,1
+milk_raw/malignant/IL5340506_ISIC_1308871.jpg,1
+milk_raw/malignant/IL5340506_ISIC_6748152.jpg,1
+milk_raw/malignant/IL5357233_ISIC_6788918.jpg,1
+milk_raw/malignant/IL5357233_ISIC_8572463.jpg,1
+milk_raw/malignant/IL5368559_ISIC_6437956.jpg,1
+milk_raw/malignant/IL5368559_ISIC_8541890.jpg,1
+milk_raw/malignant/IL5375846_ISIC_0724875.jpg,1
+milk_raw/malignant/IL5375846_ISIC_5342950.jpg,1
+milk_raw/malignant/IL5415624_ISIC_3090517.jpg,1
+milk_raw/malignant/IL5415624_ISIC_4489370.jpg,1
+milk_raw/malignant/IL5419004_ISIC_1727539.jpg,1
+milk_raw/malignant/IL5419004_ISIC_7243372.jpg,1
+milk_raw/malignant/IL5424289_ISIC_2370968.jpg,1
+milk_raw/malignant/IL5424289_ISIC_5139740.jpg,1
+milk_raw/malignant/IL5429877_ISIC_5605573.jpg,1
+milk_raw/malignant/IL5429877_ISIC_7111015.jpg,1
+milk_raw/malignant/IL5444067_ISIC_3192193.jpg,1
+milk_raw/malignant/IL5444067_ISIC_8880696.jpg,1
+milk_raw/malignant/IL5490327_ISIC_2790154.jpg,1
+milk_raw/malignant/IL5490327_ISIC_5634198.jpg,1
+milk_raw/malignant/IL5529544_ISIC_4691479.jpg,1
+milk_raw/malignant/IL5529544_ISIC_5680960.jpg,1
+milk_raw/malignant/IL5555237_ISIC_5638742.jpg,1
+milk_raw/malignant/IL5555237_ISIC_6006215.jpg,1
+milk_raw/malignant/IL5562402_ISIC_0755088.jpg,1
+milk_raw/malignant/IL5562402_ISIC_2930478.jpg,1
+milk_raw/malignant/IL5563241_ISIC_2891584.jpg,1
+milk_raw/malignant/IL5563241_ISIC_7610657.jpg,1
+milk_raw/malignant/IL5570821_ISIC_1837879.jpg,1
+milk_raw/malignant/IL5570821_ISIC_1974672.jpg,1
+milk_raw/malignant/IL5590437_ISIC_6694775.jpg,1
+milk_raw/malignant/IL5590437_ISIC_9250989.jpg,1
+milk_raw/malignant/IL5601227_ISIC_1845537.jpg,1
+milk_raw/malignant/IL5601227_ISIC_5178054.jpg,1
+milk_raw/malignant/IL5704362_ISIC_3045477.jpg,1
+milk_raw/malignant/IL5704362_ISIC_7434343.jpg,1
+milk_raw/malignant/IL5750100_ISIC_0377749.jpg,1
+milk_raw/malignant/IL5750100_ISIC_9001368.jpg,1
+milk_raw/malignant/IL5759496_ISIC_5413870.jpg,1
+milk_raw/malignant/IL5759496_ISIC_9759381.jpg,1
+milk_raw/malignant/IL5764596_ISIC_7537434.jpg,1
+milk_raw/malignant/IL5764596_ISIC_9786685.jpg,1
+milk_raw/malignant/IL5765069_ISIC_3943289.jpg,1
+milk_raw/malignant/IL5765069_ISIC_5959727.jpg,1
+milk_raw/malignant/IL5766493_ISIC_2122841.jpg,1
+milk_raw/malignant/IL5766493_ISIC_5660758.jpg,1
+milk_raw/malignant/IL5771256_ISIC_4162668.jpg,1
+milk_raw/malignant/IL5771256_ISIC_5675875.jpg,1
+milk_raw/malignant/IL5775257_ISIC_2127182.jpg,1
+milk_raw/malignant/IL5775257_ISIC_4440119.jpg,1
+milk_raw/malignant/IL5809538_ISIC_1085320.jpg,1
+milk_raw/malignant/IL5809538_ISIC_4093313.jpg,1
+milk_raw/malignant/IL5842745_ISIC_3627147.jpg,1
+milk_raw/malignant/IL5842745_ISIC_9420991.jpg,1
+milk_raw/malignant/IL5844694_ISIC_3679455.jpg,1
+milk_raw/malignant/IL5844694_ISIC_8650160.jpg,1
+milk_raw/malignant/IL5880830_ISIC_3298769.jpg,1
+milk_raw/malignant/IL5880830_ISIC_9777580.jpg,1
+milk_raw/malignant/IL5916541_ISIC_7472087.jpg,1
+milk_raw/malignant/IL5916541_ISIC_8810193.jpg,1
+milk_raw/malignant/IL5917369_ISIC_0684071.jpg,1
+milk_raw/malignant/IL5917369_ISIC_1300480.jpg,1
+milk_raw/malignant/IL5922871_ISIC_3965246.jpg,1
+milk_raw/malignant/IL5922871_ISIC_5180599.jpg,1
+milk_raw/malignant/IL5926277_ISIC_4837156.jpg,1
+milk_raw/malignant/IL5926277_ISIC_8839494.jpg,1
+milk_raw/malignant/IL5963960_ISIC_0962183.jpg,1
+milk_raw/malignant/IL5963960_ISIC_6183115.jpg,1
+milk_raw/malignant/IL5979940_ISIC_7857854.jpg,1
+milk_raw/malignant/IL5979940_ISIC_8543046.jpg,1
+milk_raw/malignant/IL6113276_ISIC_3345386.jpg,1
+milk_raw/malignant/IL6113276_ISIC_8562787.jpg,1
+milk_raw/malignant/IL6122367_ISIC_3215995.jpg,1
+milk_raw/malignant/IL6122367_ISIC_7207387.jpg,1
+milk_raw/malignant/IL6140598_ISIC_5966582.jpg,1
+milk_raw/malignant/IL6140598_ISIC_9332272.jpg,1
+milk_raw/malignant/IL6166867_ISIC_7849398.jpg,1
+milk_raw/malignant/IL6166867_ISIC_8283280.jpg,1
+milk_raw/malignant/IL6169733_ISIC_0933741.jpg,1
+milk_raw/malignant/IL6169733_ISIC_5158158.jpg,1
+milk_raw/malignant/IL6226671_ISIC_1949643.jpg,1
+milk_raw/malignant/IL6226671_ISIC_4175828.jpg,1
+milk_raw/malignant/IL6226782_ISIC_3341232.jpg,1
+milk_raw/malignant/IL6226782_ISIC_5085980.jpg,1
+milk_raw/malignant/IL6242822_ISIC_0532349.jpg,1
+milk_raw/malignant/IL6242822_ISIC_6506817.jpg,1
+milk_raw/malignant/IL6267520_ISIC_9401538.jpg,1
+milk_raw/malignant/IL6267520_ISIC_9404018.jpg,1
+milk_raw/malignant/IL6317075_ISIC_0806039.jpg,1
+milk_raw/malignant/IL6317075_ISIC_9608161.jpg,1
+milk_raw/malignant/IL6335975_ISIC_1405142.jpg,1
+milk_raw/malignant/IL6335975_ISIC_7799504.jpg,1
+milk_raw/malignant/IL6336481_ISIC_4103339.jpg,1
+milk_raw/malignant/IL6336481_ISIC_7041996.jpg,1
+milk_raw/malignant/IL6352600_ISIC_1189166.jpg,1
+milk_raw/malignant/IL6352600_ISIC_6938441.jpg,1
+milk_raw/malignant/IL6412076_ISIC_5846820.jpg,1
+milk_raw/malignant/IL6412076_ISIC_9995871.jpg,1
+milk_raw/malignant/IL6452981_ISIC_4468660.jpg,1
+milk_raw/malignant/IL6452981_ISIC_5834421.jpg,1
+milk_raw/malignant/IL6455878_ISIC_3062370.jpg,1
+milk_raw/malignant/IL6455878_ISIC_6236784.jpg,1
+milk_raw/malignant/IL6462004_ISIC_7645755.jpg,1
+milk_raw/malignant/IL6462004_ISIC_7652679.jpg,1
+milk_raw/malignant/IL6505724_ISIC_2689111.jpg,1
+milk_raw/malignant/IL6505724_ISIC_4113429.jpg,1
+milk_raw/malignant/IL6546506_ISIC_4629088.jpg,1
+milk_raw/malignant/IL6546506_ISIC_7190000.jpg,1
+milk_raw/malignant/IL6581276_ISIC_6242110.jpg,1
+milk_raw/malignant/IL6581276_ISIC_9258545.jpg,1
+milk_raw/malignant/IL6634369_ISIC_2825735.jpg,1
+milk_raw/malignant/IL6634369_ISIC_6738813.jpg,1
+milk_raw/malignant/IL6659828_ISIC_5494529.jpg,1
+milk_raw/malignant/IL6659828_ISIC_7801345.jpg,1
+milk_raw/malignant/IL6677545_ISIC_0907555.jpg,1
+milk_raw/malignant/IL6677545_ISIC_8914881.jpg,1
+milk_raw/malignant/IL6680109_ISIC_5079694.jpg,1
+milk_raw/malignant/IL6680109_ISIC_6007784.jpg,1
+milk_raw/malignant/IL6681910_ISIC_2580507.jpg,1
+milk_raw/malignant/IL6681910_ISIC_4938829.jpg,1
+milk_raw/malignant/IL6687595_ISIC_2580974.jpg,1
+milk_raw/malignant/IL6687595_ISIC_9115621.jpg,1
+milk_raw/malignant/IL6691534_ISIC_0190959.jpg,1
+milk_raw/malignant/IL6691534_ISIC_9369364.jpg,1
+milk_raw/malignant/IL6692380_ISIC_2891524.jpg,1
+milk_raw/malignant/IL6692380_ISIC_9740592.jpg,1
+milk_raw/malignant/IL6728054_ISIC_1066863.jpg,1
+milk_raw/malignant/IL6728054_ISIC_7227677.jpg,1
+milk_raw/malignant/IL6765370_ISIC_5260184.jpg,1
+milk_raw/malignant/IL6765370_ISIC_7193606.jpg,1
+milk_raw/malignant/IL6897591_ISIC_0783408.jpg,1
+milk_raw/malignant/IL6897591_ISIC_9309251.jpg,1
+milk_raw/malignant/IL6921234_ISIC_5977103.jpg,1
+milk_raw/malignant/IL6921234_ISIC_6112946.jpg,1
+milk_raw/malignant/IL6935621_ISIC_5419605.jpg,1
+milk_raw/malignant/IL6935621_ISIC_6303646.jpg,1
+milk_raw/malignant/IL6943395_ISIC_2538950.jpg,1
+milk_raw/malignant/IL6943395_ISIC_7507040.jpg,1
+milk_raw/malignant/IL6962525_ISIC_7764869.jpg,1
+milk_raw/malignant/IL6962525_ISIC_9399586.jpg,1
+milk_raw/malignant/IL6964615_ISIC_2458155.jpg,1
+milk_raw/malignant/IL6964615_ISIC_4146633.jpg,1
+milk_raw/malignant/IL6983089_ISIC_8260085.jpg,1
+milk_raw/malignant/IL6983089_ISIC_8895392.jpg,1
+milk_raw/malignant/IL7010716_ISIC_5272574.jpg,1
+milk_raw/malignant/IL7010716_ISIC_6720121.jpg,1
+milk_raw/malignant/IL7050947_ISIC_6757914.jpg,1
+milk_raw/malignant/IL7050947_ISIC_9208623.jpg,1
+milk_raw/malignant/IL7060630_ISIC_1917329.jpg,1
+milk_raw/malignant/IL7060630_ISIC_2426618.jpg,1
+milk_raw/malignant/IL7063855_ISIC_1936960.jpg,1
+milk_raw/malignant/IL7063855_ISIC_2323901.jpg,1
+milk_raw/malignant/IL7064564_ISIC_6932479.jpg,1
+milk_raw/malignant/IL7064564_ISIC_8240527.jpg,1
+milk_raw/malignant/IL7085786_ISIC_0141332.jpg,1
+milk_raw/malignant/IL7085786_ISIC_5395930.jpg,1
+milk_raw/malignant/IL7101016_ISIC_5064090.jpg,1
+milk_raw/malignant/IL7101016_ISIC_9072692.jpg,1
+milk_raw/malignant/IL7103424_ISIC_2233726.jpg,1
+milk_raw/malignant/IL7103424_ISIC_4807163.jpg,1
+milk_raw/malignant/IL7110419_ISIC_4582043.jpg,1
+milk_raw/malignant/IL7110419_ISIC_5648712.jpg,1
+milk_raw/malignant/IL7145393_ISIC_8815594.jpg,1
+milk_raw/malignant/IL7145393_ISIC_9562167.jpg,1
+milk_raw/malignant/IL7168178_ISIC_5597408.jpg,1
+milk_raw/malignant/IL7168178_ISIC_6503857.jpg,1
+milk_raw/malignant/IL7295306_ISIC_8375466.jpg,1
+milk_raw/malignant/IL7295306_ISIC_9543842.jpg,1
+milk_raw/malignant/IL7337481_ISIC_4565417.jpg,1
+milk_raw/malignant/IL7337481_ISIC_9559910.jpg,1
+milk_raw/malignant/IL7377156_ISIC_4424871.jpg,1
+milk_raw/malignant/IL7377156_ISIC_4859968.jpg,1
+milk_raw/malignant/IL7390451_ISIC_7372306.jpg,1
+milk_raw/malignant/IL7390451_ISIC_8745622.jpg,1
+milk_raw/malignant/IL7416189_ISIC_8363273.jpg,1
+milk_raw/malignant/IL7416189_ISIC_8854712.jpg,1
+milk_raw/malignant/IL7431688_ISIC_4075850.jpg,1
+milk_raw/malignant/IL7431688_ISIC_6888436.jpg,1
+milk_raw/malignant/IL7437076_ISIC_6241374.jpg,1
+milk_raw/malignant/IL7437076_ISIC_8274729.jpg,1
+milk_raw/malignant/IL7534486_ISIC_4345415.jpg,1
+milk_raw/malignant/IL7534486_ISIC_4516611.jpg,1
+milk_raw/malignant/IL7625524_ISIC_2597603.jpg,1
+milk_raw/malignant/IL7625524_ISIC_5641672.jpg,1
+milk_raw/malignant/IL7642470_ISIC_8119943.jpg,1
+milk_raw/malignant/IL7642470_ISIC_8372465.jpg,1
+milk_raw/malignant/IL7687991_ISIC_1145018.jpg,1
+milk_raw/malignant/IL7687991_ISIC_7242927.jpg,1
+milk_raw/malignant/IL7689829_ISIC_3331894.jpg,1
+milk_raw/malignant/IL7689829_ISIC_5923153.jpg,1
+milk_raw/malignant/IL7759035_ISIC_3719395.jpg,1
+milk_raw/malignant/IL7759035_ISIC_7003219.jpg,1
+milk_raw/malignant/IL7760506_ISIC_0738994.jpg,1
+milk_raw/malignant/IL7760506_ISIC_0790292.jpg,1
+milk_raw/malignant/IL7769100_ISIC_5086729.jpg,1
+milk_raw/malignant/IL7769100_ISIC_9721840.jpg,1
+milk_raw/malignant/IL7773272_ISIC_7749511.jpg,1
+milk_raw/malignant/IL7773272_ISIC_8696938.jpg,1
+milk_raw/malignant/IL7785689_ISIC_0800437.jpg,1
+milk_raw/malignant/IL7785689_ISIC_4626190.jpg,1
+milk_raw/malignant/IL7790192_ISIC_3547942.jpg,1
+milk_raw/malignant/IL7790192_ISIC_7499602.jpg,1
+milk_raw/malignant/IL7900127_ISIC_7268085.jpg,1
+milk_raw/malignant/IL7900127_ISIC_9216609.jpg,1
+milk_raw/malignant/IL7918230_ISIC_4471703.jpg,1
+milk_raw/malignant/IL7918230_ISIC_8082083.jpg,1
+milk_raw/malignant/IL7943940_ISIC_0979570.jpg,1
+milk_raw/malignant/IL7943940_ISIC_2080317.jpg,1
+milk_raw/malignant/IL7972965_ISIC_6990978.jpg,1
+milk_raw/malignant/IL7972965_ISIC_7283446.jpg,1
+milk_raw/malignant/IL7982097_ISIC_2078396.jpg,1
+milk_raw/malignant/IL7982097_ISIC_2415211.jpg,1
+milk_raw/malignant/IL7996799_ISIC_2542134.jpg,1
+milk_raw/malignant/IL7996799_ISIC_4371078.jpg,1
+milk_raw/malignant/IL7998645_ISIC_4712387.jpg,1
+milk_raw/malignant/IL7998645_ISIC_8223761.jpg,1
+milk_raw/malignant/IL8001896_ISIC_1242474.jpg,1
+milk_raw/malignant/IL8001896_ISIC_7650091.jpg,1
+milk_raw/malignant/IL8022515_ISIC_1367228.jpg,1
+milk_raw/malignant/IL8022515_ISIC_5362779.jpg,1
+milk_raw/malignant/IL8031669_ISIC_1239264.jpg,1
+milk_raw/malignant/IL8031669_ISIC_8917612.jpg,1
+milk_raw/malignant/IL8040999_ISIC_1091183.jpg,1
+milk_raw/malignant/IL8040999_ISIC_6551749.jpg,1
+milk_raw/malignant/IL8060725_ISIC_5121043.jpg,1
+milk_raw/malignant/IL8060725_ISIC_6241508.jpg,1
+milk_raw/malignant/IL8106703_ISIC_0333650.jpg,1
+milk_raw/malignant/IL8106703_ISIC_6833525.jpg,1
+milk_raw/malignant/IL8193410_ISIC_5483293.jpg,1
+milk_raw/malignant/IL8193410_ISIC_7913691.jpg,1
+milk_raw/malignant/IL8224521_ISIC_1428662.jpg,1
+milk_raw/malignant/IL8224521_ISIC_3265655.jpg,1
+milk_raw/malignant/IL8247723_ISIC_0846856.jpg,1
+milk_raw/malignant/IL8247723_ISIC_1035863.jpg,1
+milk_raw/malignant/IL8259171_ISIC_0388843.jpg,1
+milk_raw/malignant/IL8259171_ISIC_3911179.jpg,1
+milk_raw/malignant/IL8312956_ISIC_1784261.jpg,1
+milk_raw/malignant/IL8312956_ISIC_4426257.jpg,1
+milk_raw/malignant/IL8322596_ISIC_1230479.jpg,1
+milk_raw/malignant/IL8322596_ISIC_2526585.jpg,1
+milk_raw/malignant/IL8326567_ISIC_0666574.jpg,1
+milk_raw/malignant/IL8326567_ISIC_1518748.jpg,1
+milk_raw/malignant/IL8339852_ISIC_2307898.jpg,1
+milk_raw/malignant/IL8339852_ISIC_3670069.jpg,1
+milk_raw/malignant/IL8357719_ISIC_1635697.jpg,1
+milk_raw/malignant/IL8357719_ISIC_6262662.jpg,1
+milk_raw/malignant/IL8459572_ISIC_1690729.jpg,1
+milk_raw/malignant/IL8459572_ISIC_5093195.jpg,1
+milk_raw/malignant/IL8480988_ISIC_0416329.jpg,1
+milk_raw/malignant/IL8480988_ISIC_2424286.jpg,1
+milk_raw/malignant/IL8495529_ISIC_0950931.jpg,1
+milk_raw/malignant/IL8495529_ISIC_8741674.jpg,1
+milk_raw/malignant/IL8506800_ISIC_4026621.jpg,1
+milk_raw/malignant/IL8506800_ISIC_4920461.jpg,1
+milk_raw/malignant/IL8544201_ISIC_0146278.jpg,1
+milk_raw/malignant/IL8544201_ISIC_8730307.jpg,1
+milk_raw/malignant/IL8569852_ISIC_3331148.jpg,1
+milk_raw/malignant/IL8569852_ISIC_3974863.jpg,1
+milk_raw/malignant/IL8581204_ISIC_0161474.jpg,1
+milk_raw/malignant/IL8581204_ISIC_2614335.jpg,1
+milk_raw/malignant/IL8610456_ISIC_5070126.jpg,1
+milk_raw/malignant/IL8610456_ISIC_9974916.jpg,1
+milk_raw/malignant/IL8613876_ISIC_2655630.jpg,1
+milk_raw/malignant/IL8613876_ISIC_7318590.jpg,1
+milk_raw/malignant/IL8621198_ISIC_0651228.jpg,1
+milk_raw/malignant/IL8621198_ISIC_4358555.jpg,1
+milk_raw/malignant/IL8650948_ISIC_3217731.jpg,1
+milk_raw/malignant/IL8650948_ISIC_4032370.jpg,1
+milk_raw/malignant/IL8671827_ISIC_3119815.jpg,1
+milk_raw/malignant/IL8671827_ISIC_6906027.jpg,1
+milk_raw/malignant/IL8684310_ISIC_1967830.jpg,1
+milk_raw/malignant/IL8684310_ISIC_2818434.jpg,1
+milk_raw/malignant/IL8706105_ISIC_0082638.jpg,1
+milk_raw/malignant/IL8706105_ISIC_6191797.jpg,1
+milk_raw/malignant/IL8752697_ISIC_2209183.jpg,1
+milk_raw/malignant/IL8752697_ISIC_4421204.jpg,1
+milk_raw/malignant/IL8762954_ISIC_0612028.jpg,1
+milk_raw/malignant/IL8762954_ISIC_5480309.jpg,1
+milk_raw/malignant/IL8813361_ISIC_3122081.jpg,1
+milk_raw/malignant/IL8813361_ISIC_7381318.jpg,1
+milk_raw/malignant/IL8855847_ISIC_6217593.jpg,1
+milk_raw/malignant/IL8855847_ISIC_8708228.jpg,1
+milk_raw/malignant/IL8876337_ISIC_1922750.jpg,1
+milk_raw/malignant/IL8876337_ISIC_4349004.jpg,1
+milk_raw/malignant/IL8925719_ISIC_2202519.jpg,1
+milk_raw/malignant/IL8925719_ISIC_2440553.jpg,1
+milk_raw/malignant/IL8939898_ISIC_9098782.jpg,1
+milk_raw/malignant/IL8939898_ISIC_9725650.jpg,1
+milk_raw/malignant/IL8954957_ISIC_2920020.jpg,1
+milk_raw/malignant/IL8954957_ISIC_8448006.jpg,1
+milk_raw/malignant/IL9017752_ISIC_3210975.jpg,1
+milk_raw/malignant/IL9017752_ISIC_6598411.jpg,1
+milk_raw/malignant/IL9035810_ISIC_1547758.jpg,1
+milk_raw/malignant/IL9035810_ISIC_3513521.jpg,1
+milk_raw/malignant/IL9067447_ISIC_1396973.jpg,1
+milk_raw/malignant/IL9067447_ISIC_5993206.jpg,1
+milk_raw/malignant/IL9072038_ISIC_2134211.jpg,1
+milk_raw/malignant/IL9072038_ISIC_6831946.jpg,1
+milk_raw/malignant/IL9101590_ISIC_7925520.jpg,1
+milk_raw/malignant/IL9101590_ISIC_9550550.jpg,1
+milk_raw/malignant/IL9127211_ISIC_3267303.jpg,1
+milk_raw/malignant/IL9127211_ISIC_8916536.jpg,1
+milk_raw/malignant/IL9130724_ISIC_1606234.jpg,1
+milk_raw/malignant/IL9130724_ISIC_2911472.jpg,1
+milk_raw/malignant/IL9156080_ISIC_1232023.jpg,1
+milk_raw/malignant/IL9156080_ISIC_2556744.jpg,1
+milk_raw/malignant/IL9158276_ISIC_0442849.jpg,1
+milk_raw/malignant/IL9158276_ISIC_1023707.jpg,1
+milk_raw/malignant/IL9162610_ISIC_2827872.jpg,1
+milk_raw/malignant/IL9162610_ISIC_8238316.jpg,1
+milk_raw/malignant/IL9310196_ISIC_0247645.jpg,1
+milk_raw/malignant/IL9310196_ISIC_6210274.jpg,1
+milk_raw/malignant/IL9325305_ISIC_2854469.jpg,1
+milk_raw/malignant/IL9325305_ISIC_6485726.jpg,1
+milk_raw/malignant/IL9331537_ISIC_2505856.jpg,1
+milk_raw/malignant/IL9331537_ISIC_6748737.jpg,1
+milk_raw/malignant/IL9347875_ISIC_3652498.jpg,1
+milk_raw/malignant/IL9347875_ISIC_8154140.jpg,1
+milk_raw/malignant/IL9353548_ISIC_2848199.jpg,1
+milk_raw/malignant/IL9353548_ISIC_3050024.jpg,1
+milk_raw/malignant/IL9375676_ISIC_3066491.jpg,1
+milk_raw/malignant/IL9375676_ISIC_8010616.jpg,1
+milk_raw/malignant/IL9408309_ISIC_0742972.jpg,1
+milk_raw/malignant/IL9408309_ISIC_4838706.jpg,1
+milk_raw/malignant/IL9433768_ISIC_0116622.jpg,1
+milk_raw/malignant/IL9433768_ISIC_5960820.jpg,1
+milk_raw/malignant/IL9437710_ISIC_4584837.jpg,1
+milk_raw/malignant/IL9437710_ISIC_5363218.jpg,1
+milk_raw/malignant/IL9504116_ISIC_2645906.jpg,1
+milk_raw/malignant/IL9504116_ISIC_9818203.jpg,1
+milk_raw/malignant/IL9520593_ISIC_6367091.jpg,1
+milk_raw/malignant/IL9520593_ISIC_9052310.jpg,1
+milk_raw/malignant/IL9524761_ISIC_3935025.jpg,1
+milk_raw/malignant/IL9524761_ISIC_6946162.jpg,1
+milk_raw/malignant/IL9639749_ISIC_2260865.jpg,1
+milk_raw/malignant/IL9639749_ISIC_6173678.jpg,1
+milk_raw/malignant/IL9649678_ISIC_1210329.jpg,1
+milk_raw/malignant/IL9649678_ISIC_9001139.jpg,1
+milk_raw/malignant/IL9714463_ISIC_1160092.jpg,1
+milk_raw/malignant/IL9714463_ISIC_6963673.jpg,1
+milk_raw/malignant/IL9722913_ISIC_0656565.jpg,1
+milk_raw/malignant/IL9722913_ISIC_2753361.jpg,1
+milk_raw/malignant/IL9752629_ISIC_7132196.jpg,1
+milk_raw/malignant/IL9752629_ISIC_8212322.jpg,1
+milk_raw/malignant/IL9801518_ISIC_7006971.jpg,1
+milk_raw/malignant/IL9801518_ISIC_8877039.jpg,1
+milk_raw/malignant/IL9831268_ISIC_7323687.jpg,1
+milk_raw/malignant/IL9831268_ISIC_7553601.jpg,1
+milk_raw/malignant/IL9846683_ISIC_1279652.jpg,1
+milk_raw/malignant/IL9846683_ISIC_3661021.jpg,1
+milk_raw/malignant/IL9855945_ISIC_0310449.jpg,1
+milk_raw/malignant/IL9855945_ISIC_6612352.jpg,1
+milk_raw/malignant/IL9882271_ISIC_4391320.jpg,1
+milk_raw/malignant/IL9882271_ISIC_8152761.jpg,1
+milk_raw/malignant/IL9882527_ISIC_5297462.jpg,1
+milk_raw/malignant/IL9882527_ISIC_6181244.jpg,1
+milk_raw/malignant/IL9897493_ISIC_6513986.jpg,1
+milk_raw/malignant/IL9897493_ISIC_6655070.jpg,1
+milk_raw/malignant/IL9897745_ISIC_0666575.jpg,1
+milk_raw/malignant/IL9897745_ISIC_5784227.jpg,1

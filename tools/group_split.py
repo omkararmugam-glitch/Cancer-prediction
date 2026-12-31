@@ -51,6 +51,8 @@ def external_links(key, paths):
         if f.exists():
             g = {r["filename"]: (r["label"], r["group_id"]) for r in read(f)}
             tag = {i: g.get(Path(p).name) for i, p in enumerate(paths)}
+        tag.update({i: ("lunghist", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "lunghist_raw" in p})  # patient ids
+        tag.update({i: ("wsss", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "wsss_raw" in p})  # slide ids
     elif key == "breast":  # BUS-BRA ships real patient ids: bus_0001-l and bus_0001-r are one patient
         tag = {i: ("busbra", Path(p).stem.split("-")[0]) for i, p in enumerate(paths) if "busbra_raw" in p}
         # BUS-UCLM file names start with a patient code (ALWI_000.png): one group per patient
@@ -77,11 +79,28 @@ def external_links(key, paths):
             elif "photomoci_raw" in p:  # d{photo date}_...: one clinic day stays together, undated photos form one group
                 tag[i] = ("photomoci", Path(p).stem.split("_")[0])
         ext_name = "clinic day (PhotoMOCI) or runs of 10 neighbouring file numbers"
+    elif key == "lung":  # Chennai files carry no patient id, but one scan is saved as consecutive numbers: a run ends at a gap > 2
+        import re
+        series = {}
+        for i, p in enumerate(paths):
+            if "birlung_raw" in p:
+                n = Path(p).stem; d = [int(v) for v in re.findall(r"\d+", n)]
+                series.setdefault((Path(p).parent.name, n.startswith("IMG")), []).append((d[0], i))
+        for s, items in series.items():
+            run, last = 0, None
+            for num, i in sorted(items):
+                run += last is not None and num - last > 2; last = num
+                tag[i] = ("birlung", *s, run)
+        ext_name = "runs of consecutive file numbers (Chennai)"
+    elif key == "skin":  # names start with the ISIC lesion id: all photos of one lesion stay together
+        tag = {i: (p.split("/")[0], Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "bcn_raw" in p or "milk_raw" in p}
+        ext_name = "lesion ids (BCN20000, MILK10k)"
     elif key == "kidney":
         f = EXT / "CT-Kidney-Group-Disjoint-Split/split.csv"
         if f.exists():
             g = {r["image_id"]: r["pseudo_scan_group"] for r in read(f)}
             tag = {i: g.get("/".join(Path(p).parts[-2:])) for i, p in enumerate(paths)}
+        tag.update({i: ("kits", Path(p).stem.split("_")[0]) for i, p in enumerate(paths) if "kits_raw" in p})  # patient ids
     first, links = {}, []
     for i, t in tag.items():
         if t is None:
@@ -135,7 +154,14 @@ def main(keys):
             V = np.stack(list(ex.map(lambda p: vector(DATA / p), paths)))
         rot = key in ROTATE
         links, ext_name = external_links(key, paths)
-        g = groups(V, THRESHOLD, rot, links)
+        thr = THRESHOLD
+        if key == "skin" and ext_name:
+            # round lesions on plain skin look alike at 64x64, so 0.95 chains thousands of unrelated lesions together. The
+            # Barcelona and MILK10k photos carry lesion ids; only near-identical pictures (0.998) are linked beyond those
+            old = np.array([i for i, p in enumerate(paths) if "bcn_raw" not in p and "milk_raw" not in p])
+            go = groups(V[old], THRESHOLD, rot, [])
+            links += [(int(old[k]), int(old[i])) for i, k in enumerate(go) if k != i]; thr = 0.998
+        g = groups(V, thr, rot, links)
         _, g = np.unique(g, return_inverse=True)
 
         # LC25000 copies are not all caught by NCC (crops/zoom), so also count published-group leaks

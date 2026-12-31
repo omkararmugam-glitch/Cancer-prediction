@@ -5,11 +5,11 @@ Eight computer-vision models, one Streamlit app:
 | Module | Input | Classes | Dataset |
 |---|---|---|---|
 | 🧠 Brain tumor | MRI slice | Glioma, Meningioma, Pituitary, No tumor | Brain Tumor Classification (MRI), S. Bhuvaji et al. |
-| 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset ("Skin Cancer: Malignant vs Benign") |
+| 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset, Fitzpatrick17k, BCN20000 (Barcelona), MILK10k |
 | 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | Whole scan: BUSI (Al-Dhabyani et al., 2020, Egypt), BUS-BRA (Gómez-Flores et al., 2024, Brazil), BUS-UCLM (Spain), BCMID (Egypt). Zoomed-in lump: the same plus BUS-CoT (ultrasoundcases.info and case-report scans) and US3M (Harbin, China) |
 | 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD (Iraq) + Chest CT-Scan images (cancer vs normal) |
-| 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022), 1,000/class |
-| 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class |
+| 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022, Dhaka), 1,000/class + KiTS (US surgical patients) |
+| 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class + LungHist700 (Spain) + WSSS4LUAD (Guangdong, China) |
 | 🧫 Colon cancer | H&E histopathology | Adenocarcinoma, Benign | LC25000, 1,000/class |
 | 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Benign ulcer, Normal | Shaz-5/oral-cancer-classification + lips/tongue photos (Zenodo) + oral mucosal disease photos (Yu et al., China) + PhotoMOCI (Italy, CC BY-ND) + OralTriD (CC BY) |
 
@@ -46,11 +46,11 @@ So this project now evaluates the way a clinic would see it:
 | Module | Model | Old random split | Old model, leak-free part of old test | **New group split** | 95% CI (group bootstrap) | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images (groups) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
-| Skin cancer (dermoscopy) | B2 (288 px) | 90.3% | 89.7% (n=311) | **90.2%** | 87.5%–92.8% | 0.958 | 97.0% | 69.2% | 0.20 | 539 (520) |
+| Skin cancer (dermoscopy, clinical photo) | B0 (256 px) | 90.3% | 89.7% (n=311) | **80.4%** (much harder test since round 12) | 78.5%–82.3% | 0.879 | 91.9% | 57.9% | 0.20 | 2443 (1512) |
 | Breast cancer (ultrasound) | 3 × B0 on the whole scan + lump finder + 2 × B0 zoomed in | 91.1% | 91.1% (n=56) | **78.6%** | 73.0%–83.3% | 0.900 | 86.4% | 79.8% | 0.20 | 420 (193) |
 | Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
-| Kidney tumor (CT) | B0 | 99.8% | 100.0% (n=16) | **91.0%** | 73.9%–100.0% | 0.984 | 68.0% | 100.0% | 0.50 | 399 (40) |
-| Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **99.3%** | 98.2%–100.0% | 1.000 | 100.0% | 100.0% | 0.50 | 297 (72) |
+| Kidney tumor (CT) | B0 (288 px) + tumour finder | 99.8% | 100.0% (n=16) | **84.0%** (US patients added in round 12) | 78.0%–91.1% | 0.934 | 86.4% | 72.7% | 0.20 | 576 (59) |
+| Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **91.7%** (Spain and Guangdong added in round 12) | 84.6%–97.1% | 0.999 | 97.3% | 99.4% | 0.50 | 617 (82) |
 | Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **99.2%** | 98.2%–100.0% | 1.000 | 100.0% | 98.5% | 0.50 | 398 (248) |
 | Oral cancer (mouth photo) | B0 + B0 | 75.0% | 74.4% (n=43) | **83.9%** | 75.9%–89.7% | 0.983 | 91.5% | 95.1% | 0.50 | 304 (101) |
 
@@ -59,11 +59,11 @@ So this project now evaluates the way a clinic would see it:
 | Module | Images | Near-copy groups | Old test images with a near-copy in training | Calibration error before → after | Answers given | Accuracy when answering |
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
-| Skin cancer (dermoscopy) | 5384 | 5250 | 5.8% | 0.041 → 0.037 | 77.5% | 95.0% |
+| Skin cancer (dermoscopy) | 24431 | 15119 | 5.8% | 0.029 → 0.021 | 69.2% | 87.2% |
 | Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.054 → 0.046 | 72.4% | 87.8% |
 | Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
-| Kidney tumor (CT) | 3944 | 531 | 96.0% | 0.050 → 0.076 | 96.7% | 91.5% |
-| Lung cancer (histopathology) | 2963 | 716 | 96.0% | 0.060 → 0.015 | 95.3% | 99.7% |
+| Kidney tumor (CT) | 5642 | 740 | 96.0% | 0.059 → 0.052 | 64.9% | 94.4% |
+| Lung cancer (histopathology) | 6166 | 810 | 96.0% | 0.065 → 0.049 | 92.1% | 94.9% |
 | Colon cancer (histopathology) | 3980 | 2488 | 94.5% | 0.029 → 0.006 | 99.5% | 99.5% |
 | Oral cancer (mouth photo) | 3331 | 991 | 10.4% | 0.076 → 0.060 | 75.0% | 93.9% |
 
@@ -374,6 +374,34 @@ Choices were made on validation plus the two held-out hospitals (Dhaka, Thailand
 **The 90% goal is not met at never-seen hospitals**, not even on the answered scans. Our own test is 78.6% on all scans and 87.8% on the 72% it answers.
 Cost of the change: the cancer alert catches slightly more cancers in Poland and Wuhan but clears fewer harmless lumps (Poland 69% → 58%, Wuhan 52% → 46%, Sichuan 42% → 39%).
 
+### Round 12: new hospitals for every module except breast (Dec 31, 2026)
+
+First the shipped models were scored on hospitals they had never seen. **All four dropped a long way, including lung tissue, whose own test said 99.3%.**
+Then the models were retrained with new patients and choices were made on validation only. Patients (or lesions, or slides) never cross between training and test.
+
+| Module | Hospital | Before | Now | How independent is the "now" score? |
+|---|---|---|---|---|
+| Skin | Buenos Aires, Argentina ([HIBA](https://www.kaggle.com/datasets/sani84/hiba-skin-lesion)), 1,546 photos | 72.1% (80.7% on the 63% it answered) | **84.7%** (93.8% on the 70% it answers), AUC 0.929 | never-seen hospital |
+| Skin | MED-NODE, Netherlands, 167 photos | 76.5% | **80.8%** (92.4% on the 55% it answers), AUC 0.902 | never-seen hospital |
+| Skin | SD-198 / Derm7pt, 400 each | 56.0% / 66.7% | **76.0% / 80.7%** | never-seen collections |
+| Skin | Barcelona (BCN20000) / MILK10k | 67.4% / 75–79% | 75.5% / 83.8% | new lesions, hospital in training |
+| Kidney CT | US surgical patients (KiTS) | 46.3% | **75.0%**, tumour AUC 0.59 → 0.86 | new patients, hospital in training |
+| Lung tissue | Guangdong, China (WSSS4LUAD) | 31.4% | **98.0%** (55.3% before its slides joined training) | new slides, hospital in training |
+| Lung tissue | Spain (LungHist700) | 47.8% | **71.2%**, cancer vs healthy AUC 0.99 | new patients, hospital in training |
+| Lung CT | Iran / Chennai, India | 59.6% / 28.1% | unchanged | never-seen hospital |
+
+- **Skin, shipped:** one B0 trained on 19,545 photos (was 4,306). The cost: on the easy ISIC photos it is right on 82.5%; the old model scored 90.2% on its own, mostly ISIC, test.
+- **Kidney, shipped:** a B0 on scans cropped to the body, plus a finder that outlines kidney and tumour (`KidneyFinder` in `lump.py`, training code in
+  `tools/kidney_training/`). The cost: Dhaka 88.1% (the old model scored 91.0% on its own test).
+- **Lung tissue, shipped:** adds 45 Spanish patients and Guangdong slides. The cost: LC25000 96.8% (was 99.3%).
+- **Lung CT, not shipped:** neither a retrain with Chennai scans nor a tumour finder trained on 63 outlined patients (MSD lung) helped reliably, so the old model stays.
+  In the Iranian set only the non-cancer scans carry printed text, so that score needs care.
+- **"Not sure" rule:** the fallback used to be "below 50%", which never fires with two classes. It is now the strictest cut-off that answers 70% of validation images.
+
+**The 95% goal is not met at new hospitals.** The closest is skin in Argentina, 93.8% on the photos the model is willing to answer.
+BCN20000, MILK10k (CC BY-NC) and KiTS (CC BY-NC-SA) allow non-commercial use only, and the licences of LungHist700 and WSSS4LUAD copies are unclear, so none of
+their images are in this repo or the app. Never-seen scores: `python tools/fresh_external.py --round12 ROOT` (`models/external_fresh4.json`).
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
@@ -383,7 +411,7 @@ Cost of the change: the cancer alert catches slightly more cancers in Poland and
   a retina and a stained tissue slide now get through. A wrong image is refused with a pointer to the right module.
 - **Calibrated confidence and "not sure"** (`tools/calibrate.py`): temperature scaling fitted on validation,
   then the app abstains when confidence is below a validation-chosen cut-off or the B0/B2 ensemble disagrees.
-  It halves validation errors while answering at least 70% of images. Calibration carried over to test for
+  It halves validation errors while answering at least 70% of images; where that is not possible (skin, kidney), it uses the strictest cut-off that still answers 70%. Calibration carried over to test for
   brain, skin and tissue slides; on the small or shifted sets (breast, kidney, lung CT, oral) it did not, which
   [Mehrtens et al. 2025](https://arxiv.org/html/2506.18162v1) also report under distribution shift.
 - **Similar training cases** (`tools/build_cases.py`): the three closest confirmed training images in the
@@ -398,11 +426,11 @@ Cost of the change: the cancer alert catches slightly more cancers in Poland and
 | Module | Shortcut probe (20 image statistics), balanced accuracy | CNN balanced accuracy | Chance | Grad-CAM rank correlation after randomising last layers |
 |---|---|---|---|---|
 | Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
-| Skin cancer (dermoscopy) | 72% (g_mean, r_mean, b_mean) | 90% | 50% | 0.24 |
+| Skin cancer (dermoscopy) | 67% (r_std, g_std, p75) | 80% | 50% | -0.07 |
 | Breast cancer (ultrasound) | 52% (height, p75, b_std) | 80% | 33% | -0.10 |
 | Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
-| Kidney tumor (CT) | 58% (height, entropy, width) | 91% | 25% | 0.07 |
-| Lung cancer (histopathology) | 91% (r_std, g_std, p1) | 99% | 33% | -0.07 |
+| Kidney tumor (CT) | 57% (entropy, is_png, height) | 82% | 25% | -0.06 |
+| Lung cancer (histopathology) | 89% (r_mean, r_std, b_mean) | 94% | 33% | -0.08 |
 | Colon cancer (histopathology) | 85% (p1, entropy, p75) | 99% | 50% | 0.04 |
 | Oral cancer (mouth photo) | 62% (file_kb, is_png, aspect) | 85% | 25% | -0.11 |
 
@@ -525,10 +553,11 @@ then run `prepare_data.py` and `train.py <key>`. The app picks it up automatical
 - Public datasets are small and from few sites. The outside-hospital tests show the expected drop
   (brain MRI AUC 1.00 → 0.91 on Br35H; before merging, lung CT 1.00 → 0.81 on a second chest CT set and
   breast 0.97 → 0.71 on BUS-BRA). Lung CT and breast now train on both sources.
-- Kidney CT misses about a third of tumours in unseen scans at the default threshold, although its AUC stays
-  0.98: lower the alert threshold in the sidebar for higher sensitivity.
+- Kidney CT is right on 75% of slices from US patients it never saw. The alert threshold is now 0.20: it catches more tumours (86%), but it also
+  flags about a quarter of slices without one.
+- Lung CT is still only proven on its own two sources. At new hospitals it is unreliable (28% in Chennai, 60% in Iran); do not trust it on scans from elsewhere.
 - The oral "normal" photos look like stock images, unlike the clinical cancer photos, so the model separates
   them easily. Its real challenge, pre-cancer vs cancer, is still hard: 17 of 61 cancers in the test split are called
   pre-cancer (both raise the alert).
-- LC25000 tissue tiles remain easy even without leakage (99–100%); the dataset is too clean to tell strong
-  models apart.
+- LC25000 tissue tiles are easy even without leakage (97–100%), so a high score there says little. On real slides from Spain the lung tissue model
+  finds cancer well (AUC 0.99) but names the right cancer type or grade of tissue on only 71% of tiles.

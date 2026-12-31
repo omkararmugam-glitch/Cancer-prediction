@@ -32,8 +32,8 @@ def members(key, m=None):
     specs = m.get("members") or [{"file": f"{key}.pt", "arch": m.get("arch", "efficientnet_b0"), "img": m.get("img") or 224}]
     out = Members()
     if m.get("zoom"):
-        from lump import Zoom
-        out.zoom = Zoom(m["zoom"])
+        from lump import second_look
+        out.zoom = second_look(m["zoom"])
     for s in specs:
         net = build_model(len(m["classes"]), arch=s["arch"])
         net.load_state_dict(torch.load(MODELS / s["file"], map_location="cpu"))

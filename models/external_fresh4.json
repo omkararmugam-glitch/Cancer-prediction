@@ -1,0 +1,52 @@
+{
+ "skin": {
+  "dataset": "Hospital Italiano de Buenos Aires (Argentina), dermoscopy and clinical photos",
+  "url": "https://www.kaggle.com/datasets/sani84/hiba-skin-lesion",
+  "images": 1546,
+  "removed_as_near_copies_of_ours": 7,
+  "accuracy": 0.8467,
+  "per_class": {
+   "Benign": {
+    "images": 796,
+    "correct": 0.8731
+   },
+   "Malignant": {
+    "images": 750,
+    "correct": 0.8187
+   }
+  },
+  "answered": 0.7038,
+  "accuracy_when_answered": 0.9384,
+  "gate_accepts": 0.9198,
+  "internal_test_accuracy": 0.8035,
+  "cancer_auc": 0.9288,
+  "sensitivity": 0.964,
+  "specificity": 0.6457,
+  "internal_cancer_auc": 0.879
+ },
+ "lung": {
+  "dataset": "Chest CT slices from Iran (cancer vs non-cancer)",
+  "url": "https://www.kaggle.com/datasets/orvile/ct-scan-images",
+  "images": 364,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.5962,
+  "per_class": {
+   "Malignant": {
+    "images": 238,
+    "correct": 0.3824
+   },
+   "Normal": {
+    "images": 126,
+    "correct": 1.0
+   }
+  },
+  "answered": 0.4505,
+  "accuracy_when_answered": 0.7256,
+  "gate_accepts": 0.978,
+  "internal_test_accuracy": 0.9158,
+  "cancer_auc": 0.8915,
+  "sensitivity": 0.3403,
+  "specificity": 1.0,
+  "internal_cancer_auc": 0.9912
+ }
+}

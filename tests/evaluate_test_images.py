@@ -54,8 +54,8 @@ def main():
         members = []
         zoom = None
         if meta.get("zoom"):
-            from lump import Zoom
-            zoom = Zoom(meta["zoom"])
+            from lump import second_look
+            zoom = second_look(meta["zoom"])
         for sp in meta.get("members") or [{"file": f"{key}.pt", "arch": "efficientnet_b0", "img": 224}]:
             m = build_model(len(classes), arch=sp["arch"])
             m.load_state_dict(torch.load(MODELS / sp["file"], map_location="cpu"))

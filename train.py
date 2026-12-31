@@ -47,9 +47,11 @@ def main():
     ap.add_argument("--ema", action="store_true", help="keep an exponential moving average of the weights and use it")
     ap.add_argument("--mix", action="store_true", help="MixUp/CutMix training (implies class-balanced sampling)")
     ap.add_argument("--strong", action="store_true", help="stronger augmentation for unseen scanners/cameras")
-    ap.add_argument("--prep", default=None, choices=["equalize"], help="extra preprocessing, stored in the model json")
+    ap.add_argument("--prep", default=None, choices=["equalize", "body"], help="extra preprocessing, stored in the model json")
     ap.add_argument("--balance", action="store_true",
                     help="draw training batches class-balanced (WeightedRandomSampler) instead of weighting the loss")
+    ap.add_argument("--source-balance", action="store_true", help="with --balance/--mix: keep one large hospital from drowning small ones")
+    ap.add_argument("--init", default=None, help="start from this model in models/ instead of ImageNet, e.g. skin.pt")
     ap.add_argument("--splits", default=None, help="split files to use instead of splits/{module}_*.csv, e.g. cv/lung_f0")
     a = ap.parse_args()
     m = MODULES[a.module]; classes = list(m["dirs"])
@@ -65,10 +67,17 @@ def main():
         a.balance = True
     if a.balance:  # rare classes are seen more often, with fresh augmentations each time, instead of weighted
         sw = [1.0 / counts[y] for _, y in tr.dataset.rows]
+        if a.source_balance:  # each hospital weighs like the square root of its size, with its own classes even
+            from collections import Counter
+            hosp = [p.split("/")[0] for p, _ in tr.dataset.rows]
+            nh, nhc = Counter(hosp), Counter(zip(hosp, (y for _, y in tr.dataset.rows)))
+            sw = [nh[h] ** 0.5 / nhc[h, y] for h, (_, y) in zip(hosp, tr.dataset.rows)]
         sampler = torch.utils.data.WeightedRandomSampler(sw, len(sw), replacement=True)
         tr = torch.utils.data.DataLoader(tr.dataset, a.bs, sampler=sampler, num_workers=3, persistent_workers=True)
         w = None
     model = build_model(len(classes), a.weights, a.arch).to(memory_format=torch.channels_last)  # ~1.4x faster on CPU
+    if a.init:
+        model.load_state_dict(torch.load(MODELS / a.init, map_location="cpu"))
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(tr), pct_start=0.15)
     crit = nn.CrossEntropyLoss(weight=w, label_smoothing=0.05)

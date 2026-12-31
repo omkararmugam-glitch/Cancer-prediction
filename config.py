@@ -31,11 +31,11 @@ MODULES = {
         "modality": "Dermoscopic or clinical close-up skin lesion photo",
         "dirs": {
             # second source: Fitzpatrick17k clinical photos, all skin tones ("Fitz Selected", zenodo 17470940, CC BY 4.0)
-            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign", "fitz_raw/nv", "fitz_raw/bkl", "fitz_raw/df"],
-            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant", "fitz_raw/mel", "fitz_raw/bcc", "fitz_raw/scc"],
+            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign", "fitz_raw/nv", "fitz_raw/bkl", "fitz_raw/df", "bcn_raw/benign", "milk_raw/benign"],
+            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant", "fitz_raw/mel", "fitz_raw/bcc", "fitz_raw/scc", "bcn_raw/malignant", "milk_raw/malignant"],
         },
         "positive": ["Malignant"],
-        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL, plus Fitzpatrick17k clinical photos (Fitz Selected, CC BY 4.0), via https://zenodo.org/records/17470940",
+        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL, plus Fitzpatrick17k clinical photos (Fitz Selected, CC BY 4.0), via https://zenodo.org/records/17470940, plus BCN20000 (Hospital Clínic Barcelona, CC BY-NC 4.0) and MILK10k (ISIC, CC BY-NC 4.0), training only",
         "about": "Classifies a skin lesion image as benign or malignant (melanoma and other malignant lesions).",
     },
     "breast": {
@@ -78,12 +78,12 @@ MODULES = {
         "modality": "Abdominal CT slice",
         "dirs": {
             "Cyst": ["kidney_raw/px/processed_images/Cyst"],
-            "Normal": ["kidney_raw/px/processed_images/Normal"],
+            "Normal": ["kidney_raw/px/processed_images/Normal", "kits_raw/Normal"],
             "Stone": ["kidney_raw/px/processed_images/Stone"],
-            "Tumor": ["kidney_raw/px/processed_images/Tumor"],
+            "Tumor": ["kidney_raw/px/processed_images/Tumor", "kits_raw/Tumor"],
         },
         "positive": ["Tumor"],
-        "source": "CT KIDNEY DATASET: Normal-Cyst-Tumor-Stone (Islam et al., 2022), 1,000 random images per class, via https://github.com/aaronzeinali/kidneyCT",
+        "source": "CT KIDNEY DATASET: Normal-Cyst-Tumor-Stone (Islam et al., 2022), 1,000 random images per class, via https://github.com/aaronzeinali/kidneyCT, plus KiTS (US surgical patients with expert tumour outlines, CC BY-NC-SA 4.0), training only",
         "about": "Classifies an abdominal CT slice as kidney tumor, cyst, stone or normal.",
     },
     "lung_histo": {
@@ -91,12 +91,12 @@ MODULES = {
         "icon": "🔬",
         "modality": "H&E-stained lung tissue slide patch",
         "dirs": {
-            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca"],
-            "Benign tissue": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_n"],
-            "Squamous cell carcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc"],
+            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca", "lunghist_raw/aca", "wsss_raw/aca"],
+            "Benign tissue": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_n", "lunghist_raw/nor", "wsss_raw/nor"],
+            "Squamous cell carcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc", "lunghist_raw/scc"],
         },
         "positive": ["Adenocarcinoma", "Squamous cell carcinoma"],
-        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification",
+        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification, plus LungHist700 (Spain) and WSSS4LUAD (Guangdong, China), training only",
         "about": "Classifies a lung tissue histopathology image as adenocarcinoma, squamous cell carcinoma or benign.",
     },
     "colon_histo": {
@@ -135,4 +135,4 @@ MODULES = {
 
 # Training-only sources: their images are never copied into the app (demo images, similar-case thumbnails), because the
 # licence is unstated or forbids changed copies, or hospital numbers are printed on the scan.
-NO_REDISTRIBUTE = ("photomoci_raw", "uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw", "buet_raw")
+NO_REDISTRIBUTE = ("photomoci_raw", "uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw", "buet_raw", "kits_raw", "bcn_raw", "milk_raw", "lunghist_raw", "wsss_raw")

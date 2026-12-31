@@ -15,7 +15,40 @@ class Equalize:
         return ImageOps.equalize(im.convert("L")).convert("RGB")
 
 
-PREP = {None: [], "equalize": [Equalize()]}
+class BodyCrop:
+    """CT slices from different hospitals differ in margin, table and brightness. Crop to the body, pad to a square and
+    stretch the grey levels inside the body, so that the model sees the same framing everywhere."""
+
+    def __call__(self, im, mask=None):
+        """mask: an optional label map that gets the same crop and padding (used to train the tumour finder)."""
+        import numpy as np
+        from PIL import Image
+        from scipy import ndimage
+        g = np.asarray(im.convert("L")).astype(np.float32); h, w = g.shape
+        edge = np.concatenate([g[:4].ravel(), g[-4:].ravel(), g[:, :4].ravel(), g[:, -4:].ravel()])
+        r = max(1, min(h, w) // 100)
+        smooth = ndimage.uniform_filter(g, 2 * r + 1)
+        body = ndimage.binary_opening(smooth > min(float(np.median(edge)), 60.0) + 7, iterations=2 * r)  # drops table and text
+        lab, n = ndimage.label(body)
+        if n:
+            size = np.bincount(lab.ravel()); size[0] = 0; big = lab == size.argmax()
+            if size.max() > 0.08 * h * w:
+                ys, xs = np.where(big); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+                inner = ndimage.binary_fill_holes(ndimage.binary_closing(np.pad(big, 4 * r), iterations=4 * r)[4 * r:-4 * r, 4 * r:-4 * r])
+                g = np.where(inner, g, 0)[y0:y1, x0:x1]; inner = inner[y0:y1, x0:x1]
+                lo, hi = np.percentile(g[inner], [2, 97]); hi = max(hi, lo + 10)
+                g = np.clip((g - lo) / (hi - lo), 0, 1) * 255
+                mask = None if mask is None else mask[y0:y1, x0:x1]
+        side = max(g.shape); out = np.zeros((side, side), np.uint8); t, l = (side - g.shape[0]) // 2, (side - g.shape[1]) // 2
+        out[t:t + g.shape[0], l:l + g.shape[1]] = g
+        out = Image.fromarray(out).convert("RGB")
+        if mask is None:
+            return out
+        m = np.zeros((side, side), np.uint8); m[t:t + g.shape[0], l:l + g.shape[1]] = mask
+        return out, m
+
+
+PREP = {None: [], "equalize": [Equalize()], "body": [BodyCrop()]}
 
 
 def make_eval_tf(size=IMG_SIZE, prep=None):

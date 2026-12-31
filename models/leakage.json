@@ -277,20 +277,20 @@
    "macro_f1": 0.8962,
    "cancer_auc": 0.965
   },
-  "added_after_random_split": 2088,
-  "images": 5384,
-  "groups": 5250,
+  "added_after_random_split": 21135,
+  "images": 24431,
+  "groups": 15119,
   "largest_group": 14,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": null,
+  "published_groups": "lesion ids (BCN20000, MILK10k)",
   "old_test_with_near_copy_in_train": 0.0545,
   "old_test_sharing_group_with_train": 0.0576,
-  "new_test_with_near_copy_in_train": 0.0,
+  "new_test_with_near_copy_in_train": 0.1392,
   "split_sizes": {
-   "train": 4306,
-   "val": 539,
-   "test": 539
+   "train": 19545,
+   "val": 2443,
+   "test": 2443
   },
   "old_test_clean": [
    "skin_raw/Project Code/data/train/benign/89.jpg",
@@ -731,8 +731,21 @@
   ]
  },
  "kidney": {
-  "images": 3944,
-  "groups": 531,
+  "old_model_on_old_test": {
+   "n": 396,
+   "accuracy": 0.9975,
+   "macro_f1": 0.9975,
+   "cancer_auc": 1.0
+  },
+  "old_model_on_clean_remnant": {
+   "n": 16,
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "cancer_auc": null
+  },
+  "added_after_random_split": 801,
+  "images": 5642,
+  "groups": 740,
   "largest_group": 119,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
@@ -741,9 +754,9 @@
   "old_test_sharing_group_with_train": 0.9596,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 3153,
-   "val": 392,
-   "test": 399
+   "train": 4503,
+   "val": 563,
+   "test": 576
   },
   "old_test_clean": [
    "kidney_raw/px/processed_images/Cyst/Cyst- (2415).jpg",
@@ -762,24 +775,25 @@
    "kidney_raw/px/processed_images/Normal/Normal- (2094).jpg",
    "kidney_raw/px/processed_images/Normal/Normal- (1888).jpg",
    "kidney_raw/px/processed_images/Normal/Normal- (367).jpg"
-  ],
+  ]
+ },
+ "lung_histo": {
   "old_model_on_old_test": {
-   "n": 396,
-   "accuracy": 0.9975,
-   "macro_f1": 0.9975,
+   "n": 298,
+   "accuracy": 0.9966,
+   "macro_f1": 0.9966,
    "cancer_auc": 1.0
   },
   "old_model_on_clean_remnant": {
-   "n": 16,
+   "n": 12,
    "accuracy": 1.0,
    "macro_f1": 1.0,
-   "cancer_auc": null
-  }
- },
- "lung_histo": {
-  "images": 2963,
-  "groups": 716,
-  "largest_group": 12,
+   "cancer_auc": 1.0
+  },
+  "added_after_random_split": 3203,
+  "images": 6166,
+  "groups": 810,
+  "largest_group": 80,
   "threshold_ncc": 0.95,
   "rotations_checked": true,
   "published_groups": "published list",
@@ -787,9 +801,9 @@
   "old_test_sharing_group_with_train": 0.9597,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 2369,
-   "val": 297,
-   "test": 297
+   "train": 4932,
+   "val": 617,
+   "test": 617
   },
   "old_test_clean": [
    "lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca/lungaca4210.jpeg",
@@ -804,19 +818,7 @@
    "lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc/lungscc2966.jpeg",
    "lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc/lungscc3509.jpeg",
    "lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc/lungscc2183.jpeg"
-  ],
-  "old_model_on_old_test": {
-   "n": 298,
-   "accuracy": 0.9966,
-   "macro_f1": 0.9966,
-   "cancer_auc": 1.0
-  },
-  "old_model_on_clean_remnant": {
-   "n": 12,
-   "accuracy": 1.0,
-   "macro_f1": 1.0,
-   "cancer_auc": 1.0
-  }
+  ]
  },
  "colon_histo": {
   "old_model_on_old_test": {

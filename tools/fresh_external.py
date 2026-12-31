@@ -12,7 +12,7 @@ Mendeley files are blocked from where the models are trained).
 Images that are near-copies (NCC >= 0.95) of any image in our own data are removed first. The models, thresholds
 and "not sure" rules are the shipped ones; nothing is tuned on these images.
 
-usage: python tools/fresh_external.py EXT_DIR  -> models/external_fresh.json
+usage: python tools/fresh_external.py EXT_DIR  -> models/external_fresh.json  (also --round2, --round3, --round12)
 """
 from __future__ import annotations
 
@@ -69,6 +69,15 @@ SETS3 = {
              "classes": {"Normal": ["oralmd_small/Normal"], "Oral cancer": ["oralmd_small/OCA"],
                          # leukoplakia, lichen planus and submucous fibrosis are WHO oral potentially malignant disorders
                          "Pre-cancer": ["oralmd_small/OLK", "oralmd_small/OLP", "oralmd_small/OSF"]}},
+}
+
+# Round 12 (Dec 31 2026). Both stay unseen: never train on them. The Iranian scans carry patient names, so they are only scored,
+# never copied; there only the non-cancer scans have printed text, so read that score with care.
+SETS4 = {
+    "skin": {"name": "Hospital Italiano de Buenos Aires (Argentina), dermoscopy and clinical photos", "url": "https://www.kaggle.com/datasets/sani84/hiba-skin-lesion",
+             "classes": {"Malignant": ["hiba_sorted/malignant"], "Benign": ["hiba_sorted/benign"]}},
+    "lung": {"name": "Chest CT slices from Iran (cancer vs non-cancer)", "url": "https://www.kaggle.com/datasets/orvile/ct-scan-images",
+             "classes": {"Malignant": ["iran_sorted/malignant"], "Normal": ["iran_sorted/normal"]}},
 }
 
 
@@ -133,5 +142,7 @@ if __name__ == "__main__":
         main(args[1], args[2:] or None, SETS2, "external_fresh2.json")
     elif args and args[0] == "--round3":
         main(args[1], args[2:] or None, SETS3, "external_fresh3.json")
+    elif args and args[0] == "--round12":
+        main(args[1], args[2:] or None, SETS4, "external_fresh4.json")
     else:
         main(args[0] if args else "/home/user/ext_data/new", args[1:] or None)

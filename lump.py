@@ -21,7 +21,7 @@ CONTEXT = 2.0  # the saved square is twice the lump size; each zoom model looks 
 
 
 class Finder(nn.Module):
-    def __init__(self):
+    def __init__(self, maps=1):
         super().__init__()
         self.enc = timm.create_model("efficientnet_b0", features_only=True)
         ch = self.enc.feature_info.channels(); c = ch[-1]; self.up = nn.ModuleList()
@@ -30,7 +30,7 @@ class Finder(nn.Module):
                                          nn.Conv2d(o, o, 3, padding=1, groups=o, bias=False), nn.Conv2d(o, o, 1, bias=False),
                                          nn.BatchNorm2d(o), nn.ReLU(True)))
             c = o
-        self.head = nn.Conv2d(c, 1, 1)
+        self.head = nn.Conv2d(c, maps, 1)
 
     def forward(self, x):
         f = self.enc(x); y = f[-1]
@@ -85,3 +85,35 @@ class Zoom:
         lump = full[..., 0] + full[..., 1]; own = full[..., 1] / np.maximum(lump, 1e-12)
         q = 1 / (1 + np.exp(-(self.weight * logit(mal) + (1 - self.weight) * logit(own))))
         return np.stack([lump * (1 - q), lump * q, full[..., 2]], -1)
+
+
+class KidneyFinder:
+    """Kidney CT: a finder that outlines kidney and tumour, trained on US patients with expert outlines (KiTS).
+    Its tumour evidence is mixed (in log-odds) into the whole-slice network's tumour probability."""
+
+    def __init__(self, spec):
+        self.weight, self.bias, self.size = spec["weight"], spec["bias"], spec["img"]
+        self.net = Finder(maps=2); self.net.load_state_dict(torch.load(MODELS / spec["finder"], map_location="cpu"))
+        self.net.eval().to(memory_format=torch.channels_last)
+
+    @torch.no_grad()
+    def read(self, imgs):
+        """Tumour evidence (mean of the 40 strongest pixels) for each slice; no boxes."""
+        from common import BodyCrop
+        z = self.size
+        x = np.stack([np.asarray(BodyCrop()(im.convert("RGB")).convert("L").resize((z, z), Image.BILINEAR)) for im in imgs])
+        x = torch.from_numpy(x)[:, None].float() / 255
+        p = (self.net(_norm(x)).sigmoid() + self.net(_norm(x.flip(3))).sigmoid().flip(3)) / 2
+        return p[:, 1].flatten(1).topk(40, 1).values.mean(1).numpy(), None
+
+    def blend(self, full, evidence):
+        """full: (..., n_images, 4) probabilities in the order Cyst, Normal, Stone, Tumor."""
+        logit = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / np.clip(1 - p, 1e-4, 1 - 1e-4))  # noqa: E731
+        t = full[..., 3]; q = 1 / (1 + np.exp(-((1 - self.weight) * logit(t) + self.weight * logit(evidence) + self.bias)))
+        rest = full[..., :3] * ((1 - q) / np.clip(1 - t, 1e-6, 1))[..., None]
+        return np.concatenate([rest, q[..., None]], -1)
+
+
+def second_look(spec):
+    """The second step named in a module's json under "zoom"."""
+    return (KidneyFinder if spec.get("kind") == "kidney" else Zoom)(spec)

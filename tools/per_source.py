@@ -20,6 +20,7 @@ NAMES = {"lung_raw": "IQ-OTH/NCCD (Iraq)", "chestct_raw": "Chest CT-Scan images"
          "oralz_raw": "Oral lips/tongue photos (Zenodo)",
          "uscases_raw": "ultrasoundcases.info (Netherlands, via BUS-CoT)", "buscotweb_raw": "Published case reports (via BUS-CoT)",
          "tuhd_raw": "Thammasat University Hospital (Thailand, via BUS-CoT)", "us3m_raw": "US3M (Harbin, China)", "buet_raw": "BUET (Dhaka, Bangladesh)",
+         "kidney_raw": "CT KIDNEY (Dhaka, Bangladesh)", "kits_raw": "KiTS (USA)", "bcn_raw": "BCN20000 (Barcelona, Spain)", "milk_raw": "MILK10k (several hospitals)", "lunghist_raw": "LungHist700 (Spain)", "wsss_raw": "WSSS4LUAD (Guangdong, China)",
          "whu_raw": "BUSI-WHU (Wuhan, China)", "photomoci_raw": "PhotoMOCI (Palermo, Italy)", "oraltrid_raw": "OralTriD lesion photos", "oralmd_raw": "Oral mucosal disease photos (China, Hugging Face)"}
 
 for key in sys.argv[1:]:

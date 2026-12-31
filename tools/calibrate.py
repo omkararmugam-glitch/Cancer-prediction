@@ -6,12 +6,13 @@
    (from 0.5 down to 0.2) that still flags at least 95% of validation cancers.
 3. Abstention ("not sure"): the app declines to give a class when the calibrated confidence is below a
    cut-off, or when the members of an ensemble disagree. The cut-off is the lowest one that halves the
-   validation error rate while still answering at least 70% of images.
+   validation error rate while still answering at least 70% of images; if none does, the strictest one that
+   still answers 70%.
 4. The test split is scored once with these frozen choices: ECE and Brier score before and after,
    the alert's sensitivity and specificity, coverage and accuracy when answering, and the full
    risk-coverage curve for the Metrics tab.
 
-usage: python tools/calibrate.py [module ...]
+usage: python tools/calibrate.py [--cached] [module ...]   (--cached reuses models/{key}_eval.npz instead of re-scoring)
 """
 from __future__ import annotations
 
@@ -96,14 +97,15 @@ def boost(p, bias):
     return e / e.sum(-1, keepdims=True)
 
 
-def main(keys):
+def main(keys, cached=False):
     for key in keys:
         m = meta(key); m.pop("calibration", None)
-        mems = members(key, m); pos = positives(key, m); classes = m["classes"]
+        mems = None if cached else members(key, m); pos = positives(key, m); classes = m["classes"]
         data = {}
         for s in ("val", "test"):
             rows = split_rows(key, s)
-            P = member_probs(mems, [p for p, _ in rows])
+            P = np.load(MODELS / f"{key}_eval.npz")[f"{s}_members"] if cached else member_probs(mems, [p for p, _ in rows])
+            assert P.shape[1] == len(rows), f"{key}_eval.npz does not match splits/; run without --cached"
             data[s] = (P, np.array([y for _, y in rows]), [p for p, _ in rows])
         np.savez_compressed(MODELS / f"{key}_eval.npz", **{f"{s}_members": data[s][0] for s in data},
                             **{f"{s}_y": data[s][1] for s in data})
@@ -140,8 +142,8 @@ def main(keys):
                 break
             if a.any() and 1 - (cv[a].argmax(1) == yv[a]).mean() <= err_full / 2:
                 tau = float(t); break
-        if tau is None:  # cannot halve the error: abstain only when the confidence is below 0.5
-            tau = 0.5
+        if tau is None:  # cannot halve the error: the strictest cut-off that still answers 70% of validation
+            tau = float(max([t for t in GRID if answers(cv, dv, t).mean() >= 0.70] or [0.5]))
 
         if m.get("abstain_below_fixed"):  # breast: cut-off that gave 90% right on validation and on two held-out hospitals
             tau = m["abstain_below_fixed"]
@@ -181,4 +183,5 @@ def main(keys):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or list(MODULES))
+    args = [a for a in sys.argv[1:] if a != "--cached"]
+    main(args or list(MODULES), "--cached" in sys.argv)

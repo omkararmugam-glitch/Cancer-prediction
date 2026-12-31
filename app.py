@@ -69,8 +69,8 @@ def zoom_reader(key):
     spec = json.loads((MODELS / f"{key}.json").read_text()).get("zoom")
     if not spec:
         return None
-    from lump import Zoom
-    return Zoom(spec)
+    from lump import second_look
+    return second_look(spec)
 
 
 def available():
@@ -177,7 +177,8 @@ def performance_extras():
                                     "Cancer AUC": "–" if v["cancer_auc"] is None else f"{v['cancer_auc']:.3f}",
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
-    for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key), report("external_fresh3.json").get(key)):
+    for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key), report("external_fresh3.json").get(key),
+                  report("external_fresh4.json").get(key)):
         if not fresh:
             continue
         st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")
@@ -451,7 +452,7 @@ with tab_an:
         zoom = zoom_reader(key); lump_view = None
         if zoom is not None:
             mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, float(mal[0]))
-            lump_view = boxes[0]
+            lump_view = boxes[0] if boxes else None
         probs, unsure, why = trust.decide(member_probs, meta)
         i = int(probs.argmax()); pred = classes[i]
         risk = float(sum(probs[classes.index(c)] for c in positive))
