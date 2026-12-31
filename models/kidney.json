@@ -15,9 +15,9 @@
  "positive": [
   "Tumor"
  ],
- "n_train": 4503,
- "n_val": 563,
- "n_test": 576,
+ "n_train": 6829,
+ "n_val": 927,
+ "n_test": 965,
  "test_accuracy": 0.81139896373057,
  "test_macro_f1": 0.8011824860999148,
  "test_cancer_auc": 0.9331253585771658,
@@ -1863,17 +1863,24 @@
  "test_by_source": {
   "CT KIDNEY (Dhaka, Bangladesh)": {
    "images": 396,
-   "accuracy": 0.8813,
-   "cancer_auc": 0.9999,
+   "accuracy": 0.9015,
+   "cancer_auc": 0.9997,
    "sensitivity": 1.0,
-   "specificity": 0.698
+   "specificity": 0.7886
+  },
+  "KiTS23, 279 newer patients (USA)": {
+   "images": 389,
+   "accuracy": 0.7378,
+   "cancer_auc": 0.8797,
+   "sensitivity": 0.9067,
+   "specificity": 0.6071
   },
   "KiTS (USA)": {
    "images": 180,
-   "accuracy": 0.75,
-   "cancer_auc": 0.8561,
-   "sensitivity": 0.7204,
-   "specificity": 0.8276
+   "accuracy": 0.7722,
+   "cancer_auc": 0.8669,
+   "sensitivity": 0.8817,
+   "specificity": 0.7011
   }
  },
  "calibration": {

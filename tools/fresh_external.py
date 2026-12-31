@@ -12,7 +12,7 @@ Mendeley files are blocked from where the models are trained).
 Images that are near-copies (NCC >= 0.95) of any image in our own data are removed first. The models, thresholds
 and "not sure" rules are the shipped ones; nothing is tuned on these images.
 
-usage: python tools/fresh_external.py EXT_DIR  -> models/external_fresh.json  (also --round2, --round3, --round12)
+usage: python tools/fresh_external.py EXT_DIR  -> models/external_fresh.json  (also --round2, --round3, --round12, --round13)
 """
 from __future__ import annotations
 
@@ -75,9 +75,20 @@ SETS3 = {
 # never copied; there only the non-cancer scans have printed text, so read that score with care.
 SETS4 = {
     "skin": {"name": "Hospital Italiano de Buenos Aires (Argentina), dermoscopy and clinical photos", "url": "https://www.kaggle.com/datasets/sani84/hiba-skin-lesion",
+             "note": "Never trained on, but in round 13 it was used to reject one candidate model, so it is no longer a fully untouched test.",
              "classes": {"Malignant": ["hiba_sorted/malignant"], "Benign": ["hiba_sorted/benign"]}},
     "lung": {"name": "Chest CT slices from Iran (cancer vs non-cancer)", "url": "https://www.kaggle.com/datasets/orvile/ct-scan-images",
+             "note": "Not an independent hospital: 51 scans copied from the Dutch training set were removed first, and more slices of the same patients may remain.",
              "classes": {"Malignant": ["iran_sorted/malignant"], "Normal": ["iran_sorted/normal"]}},
+}
+
+# Round 13 (Dec 31 2026), never trained on. pmram_clean = the 1,505 Bangladeshi scans without the 433 that copy a training scan
+# (NCC >= 0.95, also after cropping). The colon set holds cancer only: two random tiles from each of 272 patients.
+SETS5 = {
+    "brain": {"name": "PMRAM brain MRI (hospitals in Bangladesh)", "url": "https://www.kaggle.com/datasets/orvile/pmram-bangladeshi-brain-cancer-mri-dataset",
+              "classes": {"Glioma": ["pmram_clean/glioma"], "Meningioma": ["pmram_clean/meningioma"], "No tumor": ["pmram_clean/normal"], "Pituitary": ["pmram_clean/pituitary"]}},
+    "colon_histo": {"name": "TCGA colon cancer tiles (US and other hospitals)", "url": "https://huggingface.co/datasets/dakomura/tcga-ut",
+                    "classes": {"Adenocarcinoma": ["colon_sorted/adenocarcinoma"]}},
 }
 
 
@@ -131,6 +142,8 @@ def main(root, keys=None, sets=SETS, out_name="external_fresh.json"):
                       "internal_cancer_auc": round(float(m["test_cancer_auc"]), 4)})
         else:
             r["tumour_detected"] = round(float((risk >= thr)[cancer].mean()), 4)
+        if spec.get("note"):
+            r["note"] = spec["note"]
         out[key] = r
         print(key, json.dumps(r), flush=True)
     out_path.write_text(json.dumps(out, indent=1))
@@ -144,5 +157,7 @@ if __name__ == "__main__":
         main(args[1], args[2:] or None, SETS3, "external_fresh3.json")
     elif args and args[0] == "--round12":
         main(args[1], args[2:] or None, SETS4, "external_fresh4.json")
+    elif args and args[0] == "--round13":
+        main(args[1], args[2:] or None, SETS5, "external_fresh5.json")
     else:
         main(args[0] if args else "/home/user/ext_data/new", args[1:] or None)

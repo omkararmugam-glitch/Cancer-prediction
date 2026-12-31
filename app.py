@@ -121,7 +121,7 @@ def confusion_chart(classes, cm):
 
 
 def history_chart(hist):
-    df = pd.DataFrame(hist).melt("epoch", ["val_acc", "val_f1"], "Metric", "Score")
+    df = pd.DataFrame(hist); df = df.melt("epoch", [c for c in ("val_acc", "val_f1") if c in df], "Metric", "Score")
     df["Metric"] = df["Metric"].map({"val_acc": "Validation accuracy", "val_f1": "Validation macro-F1"})
     return alt.Chart(df).mark_line(point=alt.OverlayMarkDef(size=60), strokeWidth=2).encode(
         x=alt.X("epoch:Q", title="Epoch", axis=alt.Axis(tickMinStep=1, grid=False)),
@@ -178,11 +178,11 @@ def performance_extras():
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
     for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key), report("external_fresh3.json").get(key),
-                  report("external_fresh4.json").get(key)):
+                  report("external_fresh4.json").get(key), report("external_fresh5.json").get(key)):
         if not fresh:
             continue
         st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")
-        st.caption(f"[{fresh['dataset']}]({fresh['url']}), {fresh['images']} images, never used for training or any choice. "
+        st.caption(f"[{fresh['dataset']}]({fresh['url']}), {fresh['images']} images. {fresh.get('note') or 'Never used for training or any choice.'} "
                    "A big drop means the model only works on images like its training data (same scanner, sequence, stain or camera).")
         c = st.columns(4)
         c[0].metric("Accuracy there", pct(fresh["accuracy"]), f"{fresh['accuracy'] - fresh['internal_test_accuracy']:+.1%} vs our test", delta_color="normal")
@@ -453,6 +453,7 @@ with tab_an:
         if zoom is not None:
             mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, mal[0])
             lump_view = boxes[0] if boxes else None
+            other = zoom.view(mal[0]) if hasattr(zoom, "view") else None  # lung CT: the network that handled this display setting
         probs, unsure, why = trust.decide(member_probs, meta)
         i = int(probs.argmax()); pred = classes[i]
         risk = float(sum(probs[classes.index(c)] for c in positive))
@@ -463,7 +464,7 @@ with tab_an:
 
         a, b, c = st.columns([1, 1, 1.2])
         a.image(img, caption="Input", width="stretch")
-        cam_model, cam_tf = members[0]
+        cam_model, cam_tf = (other if zoom is not None and other else members[0])
         cam_img = None
         if show_cam:
             x = cam_tf(img).unsqueeze(0)

@@ -5,15 +5,15 @@ Eight computer-vision models, one Streamlit app:
 | Module | Input | Classes | Dataset |
 |---|---|---|---|
 | 🧠 Brain tumor | MRI slice | Glioma, Meningioma, Pituitary, No tumor | Brain Tumor Classification (MRI), S. Bhuvaji et al. |
-| 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset, Fitzpatrick17k, BCN20000 (Barcelona), MILK10k |
+| 🩹 Skin cancer | Dermoscopy / lesion photo | Benign, Malignant | ISIC archive subset, Fitzpatrick17k, BCN20000 (Barcelona), MILK10k, PAD-UFES-20 (Brazil, phone photos) |
 | 🎗️ Breast cancer | Ultrasound | Normal, Benign, Malignant | Whole scan: BUSI (Al-Dhabyani et al., 2020, Egypt), BUS-BRA (Gómez-Flores et al., 2024, Brazil), BUS-UCLM (Spain), BCMID (Egypt). Zoomed-in lump: the same plus BUS-CoT (ultrasoundcases.info and case-report scans) and US3M (Harbin, China) |
-| 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD (Iraq) + Chest CT-Scan images (cancer vs normal) |
-| 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022, Dhaka), 1,000/class + KiTS (US surgical patients) |
-| 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class + LungHist700 (Spain) + WSSS4LUAD (Guangdong, China) |
+| 🫁 Lung cancer | Chest CT slice | Normal, Benign, Malignant | IQ-OTH/NCCD (Iraq) + Chest CT-Scan images + Lung-PET-CT-Dx (China) + NSCLC-Radiomics (Netherlands) + LNDb (Portugal) + MSD lung (USA) |
+| 🫘 Kidney tumor | Abdominal CT slice | Tumor, Cyst, Stone, Normal | CT KIDNEY DATASET (Islam et al., 2022, Dhaka), 1,000/class + KiTS19 and KiTS23 (US surgical patients) |
+| 🔬 Lung cancer | H&E histopathology | Adenocarcinoma, Squamous cell carcinoma, Benign | LC25000, 1,000/class + LungHist700 (Spain) + WSSS4LUAD (Guangdong, China) + TCGA-UT (US and other hospitals) |
 | 🧫 Colon cancer | H&E histopathology | Adenocarcinoma, Benign | LC25000, 1,000/class |
 | 👄 Oral cancer | Mouth photo | Oral cancer, Pre-cancer, Benign ulcer, Normal | Shaz-5/oral-cancer-classification + lips/tongue photos (Zenodo) + oral mucosal disease photos (Yu et al., China) + PhotoMOCI (Italy, CC BY-ND) + OralTriD (CC BY) |
 
-Each model is an **EfficientNet** (B0, or B2/B0+B2 ensembles for brain, breast and lung CT) pretrained on ImageNet and fine-tuned on its dataset
+Each model is an **EfficientNet** (B0; lung CT and the kidney zoom add a decoder that outlines the tumour, `outline.py`) pretrained on ImageNet and fine-tuned on its dataset
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
 The app shows the predicted class, a combined *cancer probability* with an adjustable alert
 threshold, a **Grad-CAM** heatmap, optional test-time augmentation, image upload (multi-file drag-and-drop incl. DICOM, camera, or built-in samples) with CSV export,
@@ -46,11 +46,11 @@ So this project now evaluates the way a clinic would see it:
 | Module | Model | Old random split | Old model, leak-free part of old test | **New group split** | 95% CI (group bootstrap) | Cancer AUC | Sensitivity | Specificity | Alert threshold | Test images (groups) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brain tumor (MRI) | B0 | 97.0% | 96.1% (n=232) | **93.7%** | 91.2%–96.2% | 0.996 | 98.5% | 97.2% | 0.50 | 431 (375) |
-| Skin cancer (dermoscopy, clinical photo) | B0 (256 px) | 90.3% | 89.7% (n=311) | **80.4%** (much harder test since round 12) | 78.5%–82.3% | 0.879 | 91.9% | 57.9% | 0.20 | 2443 (1512) |
+| Skin cancer (dermoscopy, clinical photo) | B0 + B0 (256 px) | 90.3% | 89.7% (n=311) | **80.4%** (harder test since round 12) | 78.5%–82.2% | 0.875 | 91.6% | 56.5% | 0.20 | 2672 (1650) |
 | Breast cancer (ultrasound) | 3 × B0 on the whole scan + lump finder + 2 × B0 zoomed in | 91.1% | 91.1% (n=56) | **78.6%** | 73.0%–83.3% | 0.900 | 86.4% | 79.8% | 0.20 | 420 (193) |
-| Lung cancer (CT) | B2 + B0 | 96.3% | 83.3% (n=6) | **91.6%** | 82.0%–98.7% | 0.991 | 95.5% | 100.0% | 0.50 | 190 (96) |
-| Kidney tumor (CT) | B0 (288 px) + tumour finder | 99.8% | 100.0% (n=16) | **84.0%** (US patients added in round 12) | 78.0%–91.1% | 0.934 | 86.4% | 72.7% | 0.20 | 576 (59) |
-| Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **91.7%** (Spain and Guangdong added in round 12) | 84.6%–97.1% | 0.999 | 97.3% | 99.4% | 0.50 | 617 (82) |
+| Lung cancer (CT) | 2 × B0 with tumour outline, chosen by display setting | 96.3% | 83.3% (n=6) | **81.8%** (four new hospital sets in the test since round 13) | 78.0%–85.4% | 0.903 | 92.5% | 68.0% | 0.20 | 1311 (152) |
+| Kidney tumor (CT) | B0 (288 px) + kidney finder + zoomed B0 | 99.8% | 100.0% (n=16) | **81.1%** (279 more US patients since round 13) | 76.8%–84.9% | 0.933 | 92.4% | 71.4% | 0.20 | 965 (93) |
+| Lung cancer (histopathology) | B0 | 99.7% | 100.0% (n=12) | **86.2%** (TCGA hospitals added in round 13) | 82.1%–90.0% | 1.000 | 99.4% | 98.2% | 0.50 | 1185 (224) |
 | Colon cancer (histopathology) | B0 | 100.0% | 100.0% (n=11) | **99.2%** | 98.2%–100.0% | 1.000 | 100.0% | 98.5% | 0.50 | 398 (248) |
 | Oral cancer (mouth photo) | B0 + B0 | 75.0% | 74.4% (n=43) | **83.9%** | 75.9%–89.7% | 0.983 | 91.5% | 95.1% | 0.50 | 304 (101) |
 
@@ -59,11 +59,11 @@ So this project now evaluates the way a clinic would see it:
 | Module | Images | Near-copy groups | Old test images with a near-copy in training | Calibration error before → after | Answers given | Accuracy when answering |
 |---|---|---|---|---|---|---|
 | Brain tumor (MRI) | 4302 | 3733 | 23.3% | 0.041 → 0.050 | 74.5% | 96.9% |
-| Skin cancer (dermoscopy) | 24431 | 15119 | 5.8% | 0.029 → 0.021 | 69.2% | 87.2% |
+| Skin cancer (dermoscopy) | 26729 | 16492 | 5.8% | 0.032 → 0.027 | 69.3% | 86.9% |
 | Breast cancer (ultrasound) | 4196 | 1979 | 29.1% | 0.054 → 0.046 | 72.4% | 87.8% |
-| Lung cancer (CT) | 1901 | 954 | 94.4% | 0.204 → 0.104 | 83.7% | 97.5% |
-| Kidney tumor (CT) | 5642 | 740 | 96.0% | 0.059 → 0.052 | 64.9% | 94.4% |
-| Lung cancer (histopathology) | 6166 | 810 | 96.0% | 0.065 → 0.049 | 92.1% | 94.9% |
+| Lung cancer (CT) | 10646 | 1418 | 94.4% | 0.038 → 0.033 | 73.5% | 90.1% |
+| Kidney tumor (CT) | 8721 | 1019 | 96.0% | 0.033 → 0.042 | 79.0% | 88.7% |
+| Lung cancer (histopathology) | 15490 | 1681 | 96.0% | 0.038 → 0.043 | 73.8% | 93.4% |
 | Colon cancer (histopathology) | 3980 | 2488 | 94.5% | 0.029 → 0.006 | 99.5% | 99.5% |
 | Oral cancer (mouth photo) | 3331 | 991 | 10.4% | 0.076 → 0.060 | 75.0% | 93.9% |
 
@@ -402,13 +402,54 @@ Then the models were retrained with new patients and choices were made on valida
 BCN20000, MILK10k (CC BY-NC) and KiTS (CC BY-NC-SA) allow non-commercial use only, and the licences of LungHist700 and WSSS4LUAD copies are unclear, so none of
 their images are in this repo or the app. Never-seen scores: `python tools/fresh_external.py --round12 ROOT` (`models/external_fresh4.json`).
 
+### Round 13: new patients from eight more sources (Dec 31, 2026)
+
+The round 12 models were first scored on patients they had never seen. **Brain and colon held up. Kidney, skin phone photos, lung tissue type and lung CT did not.**
+Those four were then trained with new patients. Patients never cross between training and test, for lung tissue whole hospitals are kept apart, and choices were made on validation.
+
+| Module | Where | Before | Now | How independent is the "now" score? |
+|---|---|---|---|---|
+| Brain MRI | Bangladesh ([PMRAM](https://www.kaggle.com/datasets/orvile/pmram-bangladeshi-brain-cancer-mri-dataset)), 1,052 scans | – | **97.2%** (99.6% on the 78% it answers), AUC 0.997 | never-seen hospitals; not retrained |
+| Colon tissue | TCGA, 544 tiles, 272 patients, cancer only | – | **93.0%** (96.1% on the 85% it answers) | never-seen hospitals; not retrained |
+| Kidney CT | US, KiTS23, 389 slices of new patients | 59.6% | **73.8%** (82.4% on the 76% it answers) | new patients, hospitals in training |
+| Kidney CT | US, KiTS19, 180 slices | 75.0% | **77.2%** | new patients, hospitals in training |
+| Kidney CT | Dhaka, 396 slices | 88.1% | **90.2%** (96.5% on the 80% it answers) | new scans, hospital in training |
+| Skin | Brazil, phone photos (PAD-UFES-20), 229 | 62.4% | **78.2%** | new patients, hospital in training |
+| Skin | Argentina (HIBA), 1,545 photos | 84.7% | 84.7% (93.8% on the 71% it answers) | never trained on, but used to veto a candidate (below) |
+| Lung tissue | TCGA, 568 tiles from hospitals kept out of training | 57.6% | **79.4%** (cancer itself is found in 99% of tiles) | never-seen hospitals, same collection as training |
+| Lung tissue | Spain / Guangdong / LC25000 | 71.2 / 98.0 / 96.8% | 72.7 / 98.0 / 97.9% | new patients, hospital in training |
+| Lung CT | China (Lung-PET-CT-Dx), 329 slices | 41.0% | **86.6%** | new patients, hospital in training |
+| Lung CT | Netherlands (NSCLC-Radiomics), 457 | 50.3% | **75.7%** | new patients, hospital in training |
+| Lung CT | Portugal (LNDb), 80 | 0% | **88.8%** | new patients, hospital in training |
+| Lung CT | USA (MSD), 255 | 47.8% | **77.6%** | new patients, hospital in training |
+| Lung CT | Iraq (IQ-OTH/NCCD), 102 / Chest CT-Scan images, 88 | 84.3% / 100% | 82.4% / 100% | new scans, hospital in training |
+| Lung CT | Chennai, India, 327 | 28.1% | **46.8%** (cancer yes/no 38.5% → 69.1%) | never-seen hospital |
+| Lung CT | "Iran" set, 313 | 55.0% | 68.4% (but AUC 0.86 → 0.74) | not independent, see below |
+
+- **A correction to round 12.** Its "75% on US patients" for kidney holds only for the 2019 KiTS patients. On 279 patients added in 2023 the same model was right on about 60% of slices.
+- **Copies removed.** 433 of the 1,505 Bangladeshi brain scans copy scans in our training data. They were dropped before scoring.
+- **Kidney:** `KidneyZoom` in `lump.py` finds each kidney, zooms in, and a second network judges it at full detail. A small network fitted on validation patients weighs this against the
+  whole-slice opinion (`tools/kidney_training/kz*.py`).
+- **Skin:** the average of the old model and one retrained with the Brazilian photos. Alone, the retrained one scored best on validation, but it lost 7 points on Argentina's clinic
+  photos, so the average was shipped. Argentina therefore took part in one choice and is no longer a fully untouched test.
+- **Lung tissue:** retrained with 584 TCGA patients. Telling adenocarcinoma from squamous carcinoma on one small tile stays hard: averaging four tiles of a patient gives 84.5%.
+- **Lung CT:** one network now outlines the tumour and names the class together (`outline.py`), trained on patients with expert outlines. Hospitals save slices either in a
+  lung display or in a soft-tissue display (lungs black). The first network fell from 80% to 61% on the second kind, so a second one was trained on both, and a small
+  brightness check (99.8% right on validation) picks the network for each scan (`DisplayRouter` in `lump.py`, training code in `tools/outline_training/`).
+- **The "Iran" set is not a separate hospital.** 51 of its 364 scans copy scans from the Dutch set (matches up to 0.999), so its cancers were probably collected from public data. They were
+  removed for the score above, but more slices of the same patients may remain. The display problem was also found by looking at this set.
+
+**The 95% goal is met at new hospitals by brain MRI only.** Colon is close (93.0%, or 96.1% when it answers). Kidney, skin, lung tissue type and above all lung CT are not there yet.
+All new training images are free to download, but most allow non-commercial use only. None of those are in this repo or the app; only PAD-UFES-20 photos (CC BY 4.0) may appear
+among the similar cases.
+Re-score the never-seen sets with `python tools/fresh_external.py --round13 ROOT` (`models/external_fresh5.json`).
+
 ## Trust features in the app
 
 - **Wrong-image check** (`tools/build_gate.py`, `trust.Gate`): a frozen ImageNet EfficientNet-B0 plus a
-  logistic regression and a Mahalanobis distance. It tells the 8 image types apart (99.3% on held-out
-  images), accepts 99% of real test images, and refuses 10 of 14 everyday photos tried (cat, astronaut,
-  coffee, text page…). It was stricter before the varied phone photos of mouths joined; a rocket, the moon,
-  a retina and a stained tissue slide now get through. A wrong image is refused with a pointer to the right module.
+  logistic regression and a Mahalanobis distance. It tells the 8 image types apart (99.0% on held-out
+  images), accepts 99% of real test images, and refuses 13 of 14 everyday photos tried (cat, astronaut,
+  coffee, text page…); a retina photo still gets through. A wrong image is refused with a pointer to the right module.
 - **Calibrated confidence and "not sure"** (`tools/calibrate.py`): temperature scaling fitted on validation,
   then the app abstains when confidence is below a validation-chosen cut-off or the B0/B2 ensemble disagrees.
   It halves validation errors while answering at least 70% of images; where that is not possible (skin, kidney), it uses the strictest cut-off that still answers 70%. Calibration carried over to test for
@@ -426,20 +467,20 @@ their images are in this repo or the app. Never-seen scores: `python tools/fresh
 | Module | Shortcut probe (20 image statistics), balanced accuracy | CNN balanced accuracy | Chance | Grad-CAM rank correlation after randomising last layers |
 |---|---|---|---|---|
 | Brain tumor (MRI) | 63% (is_png, entropy, width) | 94% | 25% | -0.12 |
-| Skin cancer (dermoscopy) | 67% (r_std, g_std, p75) | 80% | 50% | -0.07 |
+| Skin cancer (dermoscopy) | 65% (black border, p75, r_std) | 81% | 50% | 0.04 |
 | Breast cancer (ultrasound) | 52% (height, p75, b_std) | 80% | 33% | -0.10 |
-| Lung cancer (CT) | 84% (file_kb, p50, p25) | 66% | 33% | 0.36 |
-| Kidney tumor (CT) | 57% (entropy, is_png, height) | 82% | 25% | -0.06 |
-| Lung cancer (histopathology) | 89% (r_mean, r_std, b_mean) | 94% | 33% | -0.08 |
+| Lung cancer (CT) | 65% (is_png, p1, p25) | 80% | 33% | 0.12 |
+| Kidney tumor (CT) | 43% (entropy, is_png, r_mean) | 79% | 25% | -0.10 |
+| Lung cancer (histopathology) | 77% (is_png, width, r_mean) | 89% | 33% | -0.03 |
 | Colon cancer (histopathology) | 85% (p1, entropy, p75) | 99% | 50% | 0.04 |
 | Oral cancer (mouth photo) | 62% (file_kb, is_png, aspect) | 85% | 25% | -0.11 |
 
 A high shortcut probe means the classes differ in how the images were made (size, compression, brightness), not
-only in anatomy. Lung CT is the clearest case: the probe beats the CNN. Oral photos show it in part (62% vs 85%): shape and size of the photo alone say a lot about the class, because healthy mouths are often photographed from further away. The brain probe's top feature, PNG files, marks the Pakistani T2 scans (converted from BMP). On the tissue slides the probe is also
+only in anatomy. On lung CT the probe used to beat the CNN; since round 13 (more hospitals, tumour outlines) the CNN is well ahead. Oral photos show it in part (62% vs 85%): shape and size of the photo alone say a lot about the class, because healthy mouths are often photographed from further away. The brain probe's top feature, PNG files, marks the Pakistani T2 scans (converted from BMP). On the tissue slides the probe is also
 high because stain colour and texture genuinely differ between tissue types. All Grad-CAM maps change a lot
-when the last layers are randomised (rank correlation 0.36 or lower), so they do reflect what the network learned
-([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). On lung CT, 16% of the heat falls inside
-an automatic lung mask that covers 11% of the image: better than chance, but most attention is
+when the last layers are randomised (rank correlation 0.12 or lower), so they do reflect what the network learned
+([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). On lung CT, 21% of the heat falls inside
+an automatic lung mask that covers 12% of the image: better than chance, but most attention is
 still outside the lungs.
 
 ## Run the app
@@ -545,19 +586,17 @@ then run `prepare_data.py` and `train.py <key>`. The app picks it up automatical
 - **Research/education demo, not a medical device.** Do not use for diagnosis.
 - The datasets have no patient IDs, so the group split is built from image similarity (plus published group lists
   for LC25000 and kidney CT). A few same-patient images may still cross the split.
-- **Dataset shortcuts.** On lung CT, 20 plain image statistics (file size, brightness) predict the class better
-  than the CNN does, and on skin the colour statistics alone reach high accuracy. Lung CT scores also move by
-  several points when the images are merely re-saved at a smaller size. Adding a second lung CT source helped
-  (75.5% → 90.5%) but the probe still beats the CNN (73% vs 66% balanced accuracy); real progress needs
-  patient-level multi-site data (LIDC-IDRI, full ISIC 2019/2020).
+- **Dataset shortcuts.** Plain image statistics (file type, brightness, colour) still predict part of the answer in every module, most of all on
+  tissue slides (77–85%) and skin (65%, two classes). Lung CT had the worst case; since round 13 the CNN is well ahead of the probe (80% vs 65%).
 - Public datasets are small and from few sites. The outside-hospital tests show the expected drop
   (brain MRI AUC 1.00 → 0.91 on Br35H; before merging, lung CT 1.00 → 0.81 on a second chest CT set and
   breast 0.97 → 0.71 on BUS-BRA). Lung CT and breast now train on both sources.
-- Kidney CT is right on 75% of slices from US patients it never saw. The alert threshold is now 0.20: it catches more tumours (86%), but it also
-  flags about a quarter of slices without one.
-- Lung CT is still only proven on its own two sources. At new hospitals it is unreliable (28% in Chennai, 60% in Iran); do not trust it on scans from elsewhere.
+- Kidney CT is right on 74–77% of slices from US patients it never saw. The alert threshold is 0.20: it catches 88–91% of their tumours, but it also
+  flags 30–39% of their slices without one.
+- Lung CT is right on 76–89% of slices from new patients at hospitals in its training data. At a hospital it never trained on (Chennai, India) it is right on only 47%:
+  do not trust it on scans from elsewhere.
 - The oral "normal" photos look like stock images, unlike the clinical cancer photos, so the model separates
   them easily. Its real challenge, pre-cancer vs cancer, is still hard: 17 of 61 cancers in the test split are called
   pre-cancer (both raise the alert).
 - LC25000 tissue tiles are easy even without leakage (97–100%), so a high score there says little. On real slides from Spain the lung tissue model
-  finds cancer well (AUC 0.99) but names the right cancer type or grade of tissue on only 71% of tiles.
+  finds cancer well (AUC 0.99) but names the right type of tissue on only 73% of tiles (79% on TCGA hospitals kept out of training).

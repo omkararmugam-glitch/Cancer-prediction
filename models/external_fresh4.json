@@ -2,51 +2,53 @@
  "skin": {
   "dataset": "Hospital Italiano de Buenos Aires (Argentina), dermoscopy and clinical photos",
   "url": "https://www.kaggle.com/datasets/sani84/hiba-skin-lesion",
-  "images": 1546,
-  "removed_as_near_copies_of_ours": 7,
-  "accuracy": 0.8467,
+  "images": 1545,
+  "removed_as_near_copies_of_ours": 8,
+  "accuracy": 0.8472,
   "per_class": {
    "Benign": {
-    "images": 796,
-    "correct": 0.8731
+    "images": 795,
+    "correct": 0.8931
    },
    "Malignant": {
     "images": 750,
-    "correct": 0.8187
+    "correct": 0.7987
    }
   },
-  "answered": 0.7038,
-  "accuracy_when_answered": 0.9384,
-  "gate_accepts": 0.9198,
-  "internal_test_accuracy": 0.8035,
-  "cancer_auc": 0.9288,
-  "sensitivity": 0.964,
-  "specificity": 0.6457,
-  "internal_cancer_auc": 0.879
+  "answered": 0.7094,
+  "accuracy_when_answered": 0.938,
+  "gate_accepts": 0.9197,
+  "internal_test_accuracy": 0.8039,
+  "cancer_auc": 0.9286,
+  "sensitivity": 0.9573,
+  "specificity": 0.6642,
+  "internal_cancer_auc": 0.8748,
+  "note": "Never trained on, but in round 13 it was used to reject one candidate model, so it is no longer a fully untouched test."
  },
  "lung": {
   "dataset": "Chest CT slices from Iran (cancer vs non-cancer)",
   "url": "https://www.kaggle.com/datasets/orvile/ct-scan-images",
-  "images": 364,
-  "removed_as_near_copies_of_ours": 0,
-  "accuracy": 0.5962,
+  "images": 313,
+  "removed_as_near_copies_of_ours": 51,
+  "accuracy": 0.6837,
   "per_class": {
    "Malignant": {
-    "images": 238,
-    "correct": 0.3824
+    "images": 187,
+    "correct": 0.615
    },
    "Normal": {
     "images": 126,
-    "correct": 1.0
+    "correct": 0.7857
    }
   },
-  "answered": 0.4505,
-  "accuracy_when_answered": 0.7256,
-  "gate_accepts": 0.978,
-  "internal_test_accuracy": 0.9158,
-  "cancer_auc": 0.8915,
-  "sensitivity": 0.3403,
-  "specificity": 1.0,
-  "internal_cancer_auc": 0.9912
+  "answered": 0.5176,
+  "accuracy_when_answered": 0.7284,
+  "gate_accepts": 0.9936,
+  "internal_test_accuracy": 0.8177,
+  "cancer_auc": 0.7421,
+  "sensitivity": 0.8289,
+  "specificity": 0.3492,
+  "internal_cancer_auc": 0.9031,
+  "note": "Not an independent hospital: 51 scans copied from the Dutch training set were removed first, and more slices of the same patients may remain."
  }
 }

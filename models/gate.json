@@ -1,8 +1,8 @@
 {
- "modality_accuracy_val": 0.9908,
- "modality_accuracy_test": 0.9883,
- "distance_cutoff": 64.195,
- "test_images_accepted": 0.9892,
+ "modality_accuracy_val": 0.9883,
+ "modality_accuracy_test": 0.99,
+ "distance_cutoff": 63.339,
+ "test_images_accepted": 0.99,
  "everyday_photos_refused": 0.9286,
  "everyday_photos": {
   "astronaut": true,

@@ -149,6 +149,41 @@ class KidneyZoom:
         return out
 
 
+class DisplayRouter:
+    """Chest CT: hospitals save slices in a lung display or in a soft-tissue display (lungs black).
+
+    A 24-bin histogram of the slice tells which one it is. Lung displays keep the answer of the module's own network, soft-tissue
+    displays go to a second network that was trained on both. Fitted on training patients (tools/outline_training/lgroute.py)."""
+
+    def __init__(self, spec):
+        from common import build_model, make_eval_tf
+        self.net = build_model(spec["classes"], arch="outline1"); self.net.load_state_dict(torch.load(MODELS / spec["soft"], map_location="cpu"))
+        self.net.eval().to(memory_format=torch.channels_last); self.tf = make_eval_tf(spec["img"], "body"); self.size = spec["img"]
+        self.coef = np.array(spec["coef"]); self.intercept = spec["intercept"]
+
+    def _soft(self, im):
+        """Probability that the slice is saved in a soft-tissue display."""
+        from common import BodyCrop
+        g = np.asarray(BodyCrop()(im.convert("RGB")).convert("L").resize((self.size, self.size), Image.BILINEAR))
+        k = round(self.size * 0.1); c = g[k:self.size - k, k:self.size - k]
+        h = np.sqrt(np.bincount(c.ravel() // 11, minlength=24) / c.size)
+        return 1 / (1 + np.exp(-(h @ self.coef + self.intercept)))
+
+    @torch.no_grad()
+    def read(self, imgs):
+        """For each slice: share given to the second network, and that network's class probabilities; no boxes."""
+        w = np.array([self._soft(im) for im in imgs])
+        p = self.net(torch.stack([self.tf(im.convert("RGB")) for im in imgs]).to(memory_format=torch.channels_last)).softmax(1).numpy()
+        return np.c_[w, p], None
+
+    def blend(self, full, seen):
+        return (1 - seen[..., :1]) * full + seen[..., :1] * seen[..., 1:]
+
+    def view(self, seen):
+        """The network whose tumour map the app should show, or None for the module's own."""
+        return (self.net, self.tf) if seen[0] > 0.5 else None
+
+
 def second_look(spec):
     """The second step named in a module's json under "zoom"."""
-    return (KidneyZoom if spec.get("kind") == "kidney" else Zoom)(spec)
+    return {"kidney": KidneyZoom, "lung": DisplayRouter}.get(spec.get("kind"), Zoom)(spec)
