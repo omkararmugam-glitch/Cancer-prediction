@@ -1,6 +1,33 @@
-# OncoVision: multi-organ cancer detection (Streamlit + PyTorch)
+# OncoVision: hospital system with AI cancer detection (Streamlit + PyTorch)
 
-Eight computer-vision models, one Streamlit app:
+Register patients, let eight computer-vision models read their scans, and have a doctor check and sign every result.
+**Research demo, not a medical device:** real clinical use would need approval as a medical device and testing in that hospital.
+
+![Dashboard of the demo hospital](docs/dashboard.jpg)
+![A lung CT waiting for the doctor's decision](docs/review.jpg)
+
+All patients in the pictures are made up; the scans are held-out images from public data sets.
+
+## The hospital app
+
+| Section | Pages |
+|---|---|
+| Hospital | **Dashboard** (what waits, today's appointments, activity), **Patients** (register, search, record), **Appointments** |
+| Diagnosis | **New scan** (patient, test, images, AI answer), **Review list** (suspicious first; the doctor agrees, disagrees or orders tests, and signs), **Reports** (PDF, CSV export), **Assistant** |
+| System | **Model quality**, **Settings** (hospital header, staff, activity log, backup), **Help** |
+
+- **Two ways in.** *Demo hospital*: 16 made-up patients, private to the visitor, in memory only, deleted after 12 hours without use. *Staff sign-in*: the first person creates the
+  administrator; records are kept in one SQLite file, `records/oncovision.db`, on the computer that runs the app. `ONCO_RECORDS` (environment or Streamlit secrets) changes the folder or, set to
+  `off`, hides staff sign-in. On Streamlit Community Cloud only the demo is offered, because its disk is wiped on every restart.
+- **Roles.** Reception sees no medical results, technicians can't sign, only doctors sign, administrators manage staff and settings. Passwords are stored as salted scrypt hashes, five wrong ones
+  lock the account for five minutes, and staff are signed out after 30 minutes without a click.
+- **Safety in the workflow.** Every report is a *draft* until a doctor signs. Saving needs the patient's agreement to AI reading. A DICOM file with another patient's name raises a warning.
+  When the doctor disagrees with the AI, the patient text about the AI's answer is left out of the PDF.
+- **Not included:** encryption of the records file, connections to hospital systems (HL7, FHIR, PACS), billing. Put the app behind HTTPS before using it over a network.
+- **Code.** `app.py` (menu), `hospital/pages/` (one file per page), `hospital/engine.py` (AI reading), `hospital/store.py` (records), `hospital/report.py` (PDF), `tools/make_demo_records.py` (demo patients).
+  `python tests/hospital_app.py` walks through every page for every role, a scan, a signature, the PDF and staff accounts.
+
+## The eight tests
 
 | Module | Input | Classes | Dataset |
 |---|---|---|---|
@@ -17,7 +44,7 @@ Each model is an **EfficientNet** (B0; lung CT and the kidney zoom add a decoder
 (AdamW, one-cycle LR, class-weighted loss with label smoothing, flips/rotations/crops/colour jitter).
 The app shows the predicted class, a combined *cancer probability* with an adjustable alert
 threshold, a **Grad-CAM** heatmap, optional test-time augmentation, image upload (multi-file drag-and-drop incl. DICOM, camera, or built-in samples), one combined answer for several images of a patient, with CSV export,
-and a performance tab (confusion matrix, training curve, per-class report, leakage report card, calibration,
+and a model quality page (confusion matrix, training curve, per-class report, leakage report card, calibration,
 outside-hospital test and sanity checks). It refuses wrong image types and says "not sure" when it should.
 
 ## Results: honest, leakage-free evaluation (Dec 2026)
@@ -524,7 +551,7 @@ Because it was pre-trained on TCGA images, its TCGA score is not fully independe
 - **Similar training cases** (`tools/build_cases.py`): the three closest confirmed training images in the
   model's own feature space, with their labels; a near-perfect match is flagged as "the model may simply
   recognise it".
-- **Leakage report card, calibration plots, outside-hospital score and sanity checks** in the *Model performance* tab.
+- **Leakage report card, calibration plots, outside-hospital score and sanity checks** on the *Model quality* page.
 - **Assistant answer checking** (`rag.check_answer`): every sentence of an LLM answer is checked against the
   passages it cited; unsupported sentences and citations to passages it never saw are listed under the answer.
 
@@ -555,12 +582,12 @@ still outside the lungs.
 pip install -r requirements.txt
 streamlit run app.py
 ```
-Trained weights are in `models/` and sample test images in `samples/`, so the app runs straight away.
+Trained weights are in `models/` and sample test images in `samples/`, so the app runs straight away. Click **Open the demo hospital** to look around.
 
 ## AI health assistant (RAG)
 After each prediction the app explains the result: **what it means, why it happens (causes and risk
 factors), symptoms to watch for, recommended next steps, how to take care, and which specialist to consult**.
-An **Ask the assistant** tab answers follow-up questions in a chat.
+The **Assistant** page answers follow-up questions in a chat.
 
 - **Knowledge base:** `knowledge/*.md`, one curated file per cancer type, written from NCI, American Cancer
   Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
@@ -590,7 +617,7 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   The free Gemini quota ran out during the test (24 of 80 requests got no answer, counting the uncovered questions). "Right" means the key fact is there and nothing contradicts it: Groq also added
   background that is true but not in our sources, and one unsupported remark ("only a minority require chemotherapy"), so AI answers are now told to
   be short. Llama 3.2 made two misleading mistakes ("most solid kidney tumors are benign", "there is no test without the camera"): prefer Gemini or Groq.
-- **Answer engines** (pick one in the sidebar):
+- **Answer engines** (pick one on the Assistant or Settings page):
 
   | Engine | Cost | Setup |
   |---|---|---|
@@ -600,7 +627,7 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   | Ollama | Free, runs locally | Install from https://ollama.com, run `ollama pull llama3.2`, keep Ollama open, then run the app on the same computer. Does not work on Streamlit Cloud. |
   | Claude (Anthropic) | Paid | Key from https://console.anthropic.com. |
 
-  Paste the key into the sidebar, or store it so you don't have to: on Streamlit Cloud open your app's
+  Paste the key on the Assistant or Settings page, or store it so you don't have to: on Streamlit Cloud open your app's
   **Settings → Secrets** and add `GEMINI_API_KEY = "..."` (or `GROQ_API_KEY`, `ANTHROPIC_API_KEY`); locally,
   put the same line in `.streamlit/secrets.toml` (never commit that file). The app then picks that engine by
   default. Optional overrides: `GEMINI_MODEL`, `GROQ_MODEL`, `OLLAMA_MODEL`, `OLLAMA_HOST`.
@@ -624,20 +651,19 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
 Not medical advice: the assistant gives general information and always points to a specialist.
 
 ## Deploy a public link (Streamlit Community Cloud, free)
-1. Go to https://share.streamlit.io and click **Continue with GitHub**; allow Streamlit to see your repositories.
-2. Click **Create app** (top right) → **Deploy a public app from GitHub**.
-3. Repository `omkararmugam-glitch/cancer-prediction`, branch `main`, main file path `app.py`.
-   Optionally pick a short app URL, e.g. `oncovision`.
-4. Open **Advanced settings**: choose **Python 3.12**. In the **Secrets** box paste your free Gemini key
-   (get one at https://aistudio.google.com/apikey → *Create API key*):
+1. Open the [deploy page with this project filled in](https://share.streamlit.io/deploy?repository=omkararmugam-glitch/Cancer-prediction&branch=main&mainModule=app.py) and sign in with GitHub.
+   If the form is empty: repository `omkararmugam-glitch/Cancer-prediction`, branch `main`, main file `app.py`.
+2. Optionally pick a short **App URL**, e.g. `oncovision-ai`.
+3. Open **Advanced settings**: choose **Python 3.12**. In **Secrets** paste a free [Groq key](https://console.groq.com/keys) (or `GEMINI_API_KEY` with a
+   [Gemini key](https://aistudio.google.com/apikey)):
    ```toml
-   GEMINI_API_KEY = "paste-your-key-here"
+   GROQ_API_KEY = "paste-your-key-here"
    ```
-   Click **Save**, then **Deploy**. The first build installs PyTorch and takes about 5–10 minutes.
+4. Click **Save**, then deploy. The first start installs PyTorch and takes several minutes.
 5. Later changes: every push to `main` redeploys automatically. To change the key, open the app's
    **⋮ → Settings → Secrets**. If a build fails, **Manage app** (bottom right) shows the log.
 
-The app loads only the models of the module you open and caches them, which keeps memory low on the free tier.
+The app keeps the networks of the last five tests in memory: about 2.1 GB after all eight were used, below the 2.7 GB limit of the free hosting.
 
 ## Retrain
 

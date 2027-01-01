@@ -3,7 +3,7 @@
 torch>=2.2
 torchvision>=0.17
 timm>=1.0
-streamlit>=1.46
+streamlit>=1.68
 altair>=5
 scikit-learn>=1.4
 scipy>=1.11

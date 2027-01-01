@@ -344,8 +344,8 @@ class KnowledgeBase:
         if self._plain_aspect(query) not in (ASPECTS[0][0], ASPECTS[1][0]) or DISTRESS.search(query):
             return None
         names = [cls.lower() for (m, cls) in CLASS_TAGS if m == module and cls not in ("Normal", "No tumor", "Benign tissue")]
-        return ("I don't know yet what \"this\" is, because no image has been analyzed here. Analyze one in the first tab, or name the condition in your "
-                f"question. This module knows about: {', '.join(names)}.")
+        return ("I don't know yet what \"this\" is, because this question is not about one scan. Open a scan and press Ask the assistant, or name the "
+                f"condition in your question. This topic knows about: {', '.join(names)}.")
 
     CLEAR = {"No tumor", "Normal", "Benign", "Benign tissue", "Benign ulcer"}  # results without cancer or pre-cancer
 

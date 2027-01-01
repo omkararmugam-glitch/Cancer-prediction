@@ -5,3 +5,4 @@ models/*cvtmp*
 paper/*.aux
 paper/*.log
 paper/*.out
+records/

@@ -2,15 +2,13 @@
 
 usage: python tests/evaluate_test_images.py [--no-tta] [--csv results.csv]
 """
-import argparse, ast, csv, io, json, sys
+import argparse, csv, json, sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-import numpy as np  # noqa: E402
 import torch  # noqa: E402
-from PIL import Image, ImageOps  # noqa: E402
 
 from common import build_model, make_eval_tf  # noqa: E402
 from config import MODELS, MODULES  # noqa: E402
@@ -20,13 +18,7 @@ FOLDER_TO_MODULE = {"brain_mri": "brain", "skin_lesion": "skin", "breast_ultraso
                     "kidney_ct": "kidney", "lung_histopathology": "lung_histo",
                     "colon_histopathology": "colon_histo", "oral_photo": "oral"}
 
-# reuse the app's exact upload + prediction code (without starting Streamlit)
-_src = (ROOT / "app.py").read_text()
-_fns = [n for n in ast.parse(_src).body if (isinstance(n, ast.FunctionDef) and n.name in
-        ("to_rgb", "read_dicom", "read_upload", "predict")) or
-        (isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "MAX_SIDE")]
-APP = {"io": io, "np": np, "Image": Image, "ImageOps": ImageOps, "torch": torch}
-exec(compile(ast.Module(_fns, []), "app.py", "exec"), APP)
+from hospital.imaging import predict, read_upload  # noqa: E402  (the app's own upload and prediction code)
 
 
 class Upload:
@@ -67,7 +59,7 @@ def main():
         for cdir in sorted(p for p in folder.iterdir() if p.is_dir()):
             true = by_name[cdir.name]
             for f in sorted(cdir.iterdir()):
-                img = APP["read_upload"](Upload(f)); mp = APP["predict"](members, img, not a.no_tta)
+                img = read_upload(Upload(f)); mp = predict(members, img, not a.no_tta)
                 if zoom is not None:  # breast: same lump-finder step as the app
                     mp = zoom.blend(mp, zoom.read([img])[0][0])
                 probs = trust.decide(mp, meta)[0]
