@@ -23,7 +23,7 @@ MENU = {  # section: (page, name, title, icon, what the role must be allowed to 
                  (visits.show, "visits", "Appointments", "calendar_month", "visits")],
     "Diagnosis": [(scan.show, "scan", "New scan", "add_photo_alternate", "scan"), (review.show, "review", f"Review list ({waiting})" if waiting else "Review list", "fact_check", "results"),
                   (reports.show, "reports", "Reports", "description", "reports"), (assistant.show, "assistant", "Assistant", "chat", "assistant")],
-    "System": [(quality.show, "quality", "Model quality", "monitoring", "quality"), (settings.show, "settings", "Settings", "settings", "assistant"), (about.show, "help", "Help", "help", None)],
+    "System": [(quality.show, "quality", "Model quality", "monitoring", "quality"), (settings.show, "settings", "Settings", "settings", "settings"), (about.show, "help", "Help", "help", None)],
 }
 pages = {section: [st.Page(f, title=title, icon=f":material/{icon}:", url_path=name, default=name == "dashboard") for f, name, title, icon, what in items if not what or may(what)]
          for section, items in MENU.items()}

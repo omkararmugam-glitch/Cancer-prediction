@@ -8,6 +8,7 @@ sources:
   - Mayo Clinic – Leukoplakia: https://www.mayoclinic.org/diseases-conditions/leukoplakia/symptoms-causes/syc-20354405
   - National Cancer Institute – Oral cavity cancer prevention: https://www.cancer.gov/types/head-and-neck/patient/oral-prevention-pdq
   - American Cancer Society – Oral cavity and oropharyngeal cancer: https://www.cancer.org/cancer/types/oral-cavity-and-oropharyngeal-cancer.html
+  - National Cancer Institute, SEER – Oral cavity and pharynx cancer survival: https://seer.cancer.gov/statfacts/html/oralcav.html
 ---
 ## Oral cancer: what it means
 Tags: oral cancer malignant
@@ -29,8 +30,12 @@ See a doctor or dentist if any of these last more than 2–3 weeks: a mouth ulce
 Tags: oral cancer pre-cancer recommendation next steps diagnosis treatment
 Have the lesion examined by a dentist, an oral medicine specialist or an ENT doctor. Suspicious lesions are biopsied. If cancer is confirmed, imaging (CT/MRI/PET) is done for staging and treatment usually involves surgery, sometimes with radiotherapy and chemotherapy. Pre-cancerous lesions are monitored closely and may be removed; quitting tobacco and areca nut is essential and can make some lesions shrink.
 
+## Oral cancer: outlook and chance of cure
+Tags: oral cancer malignant cure survival outlook prognosis
+Mouth cancer can be treated, and the results are best when it is found early. For cancers of the mouth and throat, the 5-year relative survival is 88.7% when the cancer has not spread, 69.7% when it has spread to nearby lymph nodes and 36% when it has spread to distant organs; 69.9% for all stages together (people diagnosed 2016–2022). Treatment usually involves surgery, sometimes with radiotherapy and chemotherapy. These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
+
 ## Oral health: self-care
-Tags: oral cancer pre-cancer normal care lifestyle quit tobacco
+Tags: oral cancer pre-cancer normal care lifestyle quit tobacco prevention
 Stop all tobacco and areca nut / paan / gutka use (ask about cessation support and quit lines), limit alcohol, eat plenty of fruit and vegetables, use lip balm with SPF outdoors, keep good oral hygiene, have sharp teeth or poorly fitting dentures fixed, and get regular dental check-ups. Look inside your mouth with a mirror once a month for new patches, ulcers or lumps.
 
 ## Oral: which specialist to consult

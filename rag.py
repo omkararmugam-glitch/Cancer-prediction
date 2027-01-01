@@ -123,6 +123,13 @@ URGENT = re.compile(r"(first|just had an?|having an?|another) (seizure|fit)|conv
                     r"heavy (rectal )?bleeding|can'?t (pass urine|swallow)|cannot (pass urine|swallow)", re.I)
 
 
+OUTLOOK = re.compile(r"\bcur(e|ed|able|ing)\b|surviv|outlook|prognos|life expectanc|\bdie\b|dying|\bfatal|\bdeadly|\bterminal\b|"
+                     r"how (long|many (months|years)).{0,25}\b(live|left|have|has|got)\b|chances? of (recover|getting better|living|beating)|recover(y|ed)? (rate|chance|fully|completely)", re.I)
+
+COST = re.compile(r"\b(costs?|prices?|expens\w+|afford\w*|insurance|ayushman|pm-?jay|money|bills?|charges|fees?)\b", re.I)
+PREVENT = re.compile(r"\bprevent|\bavoid (getting )?(\w+ )?cancer|(lower|reduce|cut)\w* (my |the |your )?(risk|chance)|protect (myself|against|from)", re.I)
+
+
 def _parse(path: Path) -> list[Chunk]:
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
@@ -192,7 +199,8 @@ class KnowledgeBase:
     GENERIC = {"team", "good", "best", "tell", "recommend", "recommended", "time", "day", "days", "week", "year",
                "years", "make", "help", "people", "life", "home", "work", "way", "new", "use", "used", "long", "high",
                "low", "small", "large", "big", "old", "young", "number", "list", "write", "play", "find", "know",
-               "cook", "india", "history", "phone", "country", "minute", "hour", "today", "buy", "person", "thing"}
+               "cook", "india", "history", "phone", "country", "minute", "hour", "today", "buy", "person", "thing",
+               "price", "prices", "cost", "costs", "money", "pay", "paid", "free", "list", "scheme", "government", "insurance", "desk", "family", "app", "question", "trust", "talk", "write", "letter"}
     DENSE_MIN = 0.22    # corrective grade: a passage must be at least this similar in meaning...
     DENSE_STRONG = 0.40  # ...or this similar on its own, without sharing words with the question
 
@@ -295,7 +303,8 @@ class KnowledgeBase:
         ch = [self.chunks[i] for i, _ in cands]; idx = [i for i, _ in cands]
         score = self.reader.score(query, [f"{c.heading}. {c.text}" for c in ch]); best_read = score.max(); best_mean = 1.0
         if self.emb is not None:
-            qv = self._embed([query])[0]; mean = np.maximum(self.E_head[idx] @ qv, self.E_body[idx] @ qv); best_mean = mean.max()
+            qv = self._embed([query])[0]; mean = np.maximum(self.E_head[idx] @ qv, self.E_body[idx] @ qv)
+            best_mean = max(m - 0.08 * ("cost" in c.tags) for m, c in zip(mean, ch))  # any question about money is a bit like the text on costs
             score = score + self.MEANING * mean
         urgent = URGENT.search(query) and any(c.heading == "When to seek urgent care" for c in ch)
         medical = any(t in self.vocab and t not in self.GENERIC and not t.isdigit() for t in tokenize(self._expand(query)))
@@ -306,6 +315,12 @@ class KnowledgeBase:
         for j, (c, (_, own)) in enumerate(zip(ch, cands)):
             asp = max([2.0 if label == "Who to consult" else 1.0 for label, h_re, q_re in ASPECTS
                        if re.search(q_re, query, re.I) and re.search(h_re, c.heading, re.I)], default=0.0)
+            if c.heading.endswith("chance of cure") and OUTLOOK.search(query):
+                asp = max(asp, 1.0)
+            if "cost" in c.tags and COST.search(query):
+                asp = max(asp, 4.0)
+            if PREVENT.search(query) and re.search(r"protection|care$|prevented", c.heading):
+                asp = max(asp, 2.5)
             score[j] += self.OWN * own + self.ASPECT * asp - self.GENERAL * ("all" in c.modules)
             if urgent and c.heading == "When to seek urgent care":  # danger signs: the urgent-care passage always comes first
                 score[j] = 99.0
@@ -314,10 +329,10 @@ class KnowledgeBase:
         return [(ch[j], float(x)) for j, x in zip(order, w) if x >= 0.6]
 
     def context(self, query, module, cls=None):
-        """For the AI engines: the passages found by search() first, then the rest of the module and the general advice.
-        The whole module is only about 1,000 words, so the engine can read all of it."""
+        """For the AI engines: the passages found by search() first, then the rest of the module and the advice on AI results.
+        That is only about 1,000 words, so the engine can read all of it. Other general text (costs, biopsy, ...) comes only when search() finds it."""
         hits = self.search(query, module, cls, k=4); seen = {id(c) for c, _ in hits}
-        rest = [c for c in self.chunks if self._allowed(c, module) and id(c) not in seen]
+        rest = [c for c in self.chunks if (module in c.modules or "disclaimer" in c.tags or c.heading.startswith(("What to do after", "When to seek"))) and id(c) not in seen]
         return hits + [(c, 0.0) for c in sorted(rest, key=lambda c: "all" in c.modules)]
 
     @staticmethod
@@ -328,7 +343,7 @@ class KnowledgeBase:
     # words a question may hold and still be about "this result" in general: "Why does this happen?", "How should I take care?"
     PLAIN = set(tokenize("does did happen happened happening reason caused cause causes risk factors symptoms symptom signs sign watch look mean means meaning result results "
                          "next step steps care caring prevent prevention doctor doctors specialist consult see visit should must need want best good right now take "
-                         "taking recommend recommended recommendation treat treatment treated scan image picture photo report finding shown tell explain know kind type"))
+                         "taking recommend recommended recommendation treat treatment treated scan image picture photo report finding shown tell explain know kind type dangerous serious bad"))
 
     def _plain_aspect(self, query):
         """Label of the one aspect a general question asks for, or None when it names anything specific."""
@@ -391,6 +406,7 @@ full explanation, use short headings (Why this happens, Recommendations, How to 
 - Do not give medicine doses or tell anyone to start or stop a treatment.
 - If the user describes emergency symptoms (seizure, severe bleeding, trouble breathing, sudden weakness), \
 tell them to seek emergency care now.
+- Write in simple English.
 - End with one line: "Not medical advice. Please consult a qualified clinician."
 """
 

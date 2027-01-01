@@ -5,6 +5,7 @@ Register patients, let eight computer-vision models read their scans, and have a
 
 ![Dashboard of the demo hospital](docs/dashboard.jpg)
 ![A lung CT waiting for the doctor's decision](docs/review.jpg)
+![The Assistant answering from the records and from the medical text](docs/assistant.jpg)
 
 All patients in the pictures are made up; the scans are held-out images from public data sets.
 
@@ -19,6 +20,7 @@ All patients in the pictures are made up; the scans are held-out images from pub
 - **Two ways in.** *Demo hospital*: 16 made-up patients, private to the visitor, in memory only, deleted after 12 hours without use. *Staff sign-in*: the first person creates the
   administrator; records are kept in one SQLite file, `records/oncovision.db`, on the computer that runs the app. `ONCO_RECORDS` (environment or Streamlit secrets) changes the folder or, set to
   `off`, hides staff sign-in. On Streamlit Community Cloud only the demo is offered, because its disk is wiped on every restart.
+- **Assistant.** Answers from the hospital's records ("who should I see first?", "summarise Imran Shaikh"), explains how to do things in the app, and answers medical questions with sources. See [below](#ai-health-assistant-rag).
 - **Roles.** Reception sees no medical results, technicians can't sign, only doctors sign, administrators manage staff and settings. Passwords are stored as salted scrypt hashes, five wrong ones
   lock the account for five minutes, and staff are signed out after 30 minutes without a click.
 - **Safety in the workflow.** Every report is a *draft* until a doctor signs. Saving needs the patient's agreement to AI reading. A DICOM file with another patient's name raises a warning.
@@ -587,10 +589,24 @@ Trained weights are in `models/` and sample test images in `samples/`, so the ap
 ## AI health assistant (RAG)
 After each prediction the app explains the result: **what it means, why it happens (causes and risk
 factors), symptoms to watch for, recommended next steps, how to take care, and which specialist to consult**.
-The **Assistant** page answers follow-up questions in a chat.
+The **Assistant** page is a chat for the whole hospital. It understands follow-up questions ("and the symptoms?", "when is her appointment?") and simple Hindi in English letters ("aaj kaun aayega?").
+
+| You ask | It answers from |
+|---|---|
+| "How many scans are waiting?", "Who is coming today?", "Show Imran Shaikh", "What did the doctor decide?" | The records, by fixed rules (`hospital/desk.py`). No AI writes these answers, nothing leaves the computer, and each role sees only what it may see. |
+| "How do I sign a report?", "Where do I book a visit?" | A built-in guide, with a button that opens the right page. |
+| "What are the symptoms of lung cancer?", "Can it be cured?", "What does a biopsy feel like?", "How much does treatment cost?" | The checked medical text in `knowledge/`, quoted or put into words by the AI service you choose (`hospital/medical.py`). |
+
+- **Privacy:** before a medical question goes to an AI service, registered names, patient and scan numbers, phone numbers and e-mail addresses are taken out. Record answers are never sent.
+  Questions in other scripts are not sent at all, because names in them can't be recognised.
+- **Free wording:** a small classifier (`hospital/intents.py`, examples in `hospital/intents.json`) recognises what is asked when no fixed rule fits. When it is not sure, the chat offers questions to choose from.
+- **Test** (`python tests/assistant_chat.py`, about 40 seconds): facts are compared with the records, reception sees no medical result, names are taken out. On 164 messages written by Llama 3.2 that were not used
+  to build it, the first run understood **94 of 122** questions about records and the app (77%) and sent **40 of 42** medical questions to the medical text. After the mistakes were corrected: 105 of 122 and 42 of 42.
+
+How the medical answers work:
 
 - **Knowledge base:** `knowledge/*.md`, one curated file per cancer type, written from NCI, American Cancer
-  Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
+  Society, Mayo Clinic, NIDDK, AAD and NHS pages, plus biopsy, stages, side effects, coping, and paying for treatment in India (listed at the top of each file and shown with every answer).
 - **Retrieval**, all free, offline and on CPU:
   1. *Reading model*: a small cross-encoder ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2), 45 MB,
      Apache-2.0, run by `reranker.py` in plain PyTorch) reads the question together with every passage of the module and scores how well the
@@ -601,7 +617,7 @@ The **Assistant** page answers follow-up questions in a chat.
      Off-topic questions are refused.
   3. `python tests/rag_eval.py --all` scores retrieval on 30 tuning questions and on two held-out sets that
      were never used for tuning (15, plus 30 written in Dec 2026): hit@1, Recall@3, MRR, off-topic refusal and
-     answer support. Results are saved in `models/rag_eval.json`: tuning: hit@1 97%, Recall@3 100%, MRR 0.98; held-out (15): hit@1 93%, Recall@3 100%, MRR 0.97; held-out 2 (30): hit@1 77%, Recall@3 97%, MRR 0.86; off-topic questions refused 100%.
+     answer support. Results are saved in `models/rag_eval.json`: tuning: hit@1 97%, Recall@3 100%, MRR 0.98; held-out (15): hit@1 93%, Recall@3 100%, MRR 0.97; held-out 2 (30): hit@1 73%, Recall@3 97%, MRR 0.84; off-topic questions refused 100%.
   4. *Answer checking*: each sentence of an AI-written answer is compared with the passages (word overlap, WordLlama similarity, and every number must
      stand in the passages); sentences that are not backed are listed under the answer. It caught 19 of 20 invented claims, but it cannot see a sentence
      that turns a passage around ("most are benign" instead of "some are benign").
@@ -609,7 +625,7 @@ The **Assistant** page answers follow-up questions in a chat.
 
   | Engine | 80 questions (every 2nd one for Gemini and Groq) | 40 kept aside until after the fixes (every 2nd one for Gemini and Groq) | Declined when the text does not cover it |
   |---|---|---|---|
-  | Free, knowledge base only | 60 before, **74 of 80** now | 19 before, **34 of 40** on the first run (36 after one more fix) | shows the closest passage |
+  | Free, knowledge base only | 60 before, **75 of 80** now | 19 before, **34 of 40** on the first run (36 after one more fix, 34 since more topics were added) | shows the closest passage |
   | Groq, GPT-OSS 120B | **40 of 40** | **19 of 20** | 20 of 20 |
   | Google Gemini, mostly 3.1 Flash-Lite | **37 of 37** answered | **10 of 10** answered | 9 of 9 answered |
   | Ollama, Llama 3.2 (3B) | **75 of 80** | not run | 10 of 10 |
@@ -642,7 +658,7 @@ The **Assistant** page answers follow-up questions in a chat.
   the right section came first for 18 of 26 and was in the top 3 for 25 of 26; 3 of 5 off-topic questions were
   refused. Two fixes followed (everyday words like "eat" or "work" no longer count as a medical match; urgent
   phrases such as "just had a seizure" or "can't breathe" put the urgent-care section first). After them: 20/26
-  first, 25/26 top 3, 5/5 refused, with no loss on the older test sets; with the reading model of Jan 2027: 25/26 first, 26/26 top 3, 5/5 refused. This set shaped those fixes, so it is no
+  first, 25/26 top 3, 5/5 refused, with no loss on the older test sets; with the reading model of Jan 2027: 25/26 first, 25/26 top 3, 5/5 refused. This set shaped those fixes, so it is no
   longer an unseen test.
 - **Medical review.** Each file has a `reviewed_by:` line. Until a doctor fills it in (e.g.
   `reviewed_by: "Dr A. Kumar (oncologist), 2027-01-10"`), the app says under every answer that the text was checked

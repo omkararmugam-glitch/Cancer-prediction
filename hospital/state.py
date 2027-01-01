@@ -13,10 +13,10 @@ from hospital.store import Store
 
 S = st.session_state
 MAY = {  # what each role can open or do
-    "Doctor": {"patients", "results", "scan", "sign", "visits", "reports", "assistant", "quality"},
-    "Technician": {"patients", "results", "scan", "reports", "quality"},
-    "Reception": {"patients", "visits"},  # no medical results
-    "Administrator": {"patients", "results", "scan", "visits", "reports", "assistant", "quality", "admin"},
+    "Doctor": {"patients", "results", "scan", "sign", "visits", "reports", "assistant", "quality", "settings"},
+    "Technician": {"patients", "results", "scan", "reports", "assistant", "quality"},
+    "Reception": {"patients", "visits", "assistant"},  # no medical results, in the assistant neither
+    "Administrator": {"patients", "results", "scan", "visits", "reports", "assistant", "quality", "settings", "admin"},
 }
 DEMO_STAFF = {"Doctor": "Dr. Asha Menon", "Technician": "Sana Qureshi", "Reception": "Neha Patil", "Administrator": "Amit Desai"}
 IDLE = 30 * 60  # staff are signed out after 30 minutes without a click

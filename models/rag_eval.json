@@ -22,9 +22,9 @@
   {
    "set": "held-out 2 (30)",
    "questions": 30,
-   "hit_at_1": 0.7667,
+   "hit_at_1": 0.7333,
    "recall_at_3": 0.9667,
-   "mrr": 0.8556,
+   "mrr": 0.8389,
    "off_topic_refused": 1.0,
    "answer_sentences_supported": 1.0
   }

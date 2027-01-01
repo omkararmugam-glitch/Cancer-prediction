@@ -9,6 +9,7 @@ sources:
   - Mayo Clinic – Suspicious breast lumps: https://www.mayoclinic.org/diseases-conditions/suspicious-breast-lumps/symptoms-causes/syc-20352786
   - US Preventive Services Task Force – Breast cancer screening (2024): https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening
   - American Cancer Society – Understanding your mammogram report: https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms/understanding-your-mammogram-report.html
+  - National Cancer Institute, SEER – Female breast cancer survival: https://seer.cancer.gov/statfacts/html/breast.html
 ---
 ## Malignant breast mass: what it means
 Tags: malignant breast cancer
@@ -34,8 +35,12 @@ See a doctor for: a lump or swelling in the breast, chest or armpit; a change in
 Tags: malignant benign recommendation next steps diagnosis treatment
 See a doctor promptly for a clinical breast exam. Expect a full diagnostic workup: diagnostic mammogram plus ultrasound read by a breast radiologist, and a core needle biopsy if the finding is suspicious. Benign-looking lumps are often re-checked with ultrasound in 6 months. If cancer is confirmed, treatment is planned by a team and may include surgery (lumpectomy or mastectomy), radiotherapy, chemotherapy, hormone therapy or targeted therapy depending on the tumor's stage and receptor status (ER, PR, HER2). Ask about genetic counselling if you have a strong family history.
 
+## Breast cancer: outlook and chance of cure
+Tags: malignant cure survival outlook prognosis
+Breast cancer can be treated, and the outlook is best when it is found early. The 5-year relative survival is 100% when the cancer has not left the breast, 87.5% when it has spread to nearby lymph nodes and 33.8% when it has spread to distant organs; 91.9% for all stages together (women diagnosed 2016–2022). These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
+
 ## Breast health: self-care
-Tags: malignant benign normal care lifestyle
+Tags: malignant benign normal care lifestyle prevention
 Know how your breasts normally look and feel and report changes early. Limit alcohol, stay physically active (about 150 minutes of moderate activity a week), keep a healthy weight, and discuss the risks of hormone therapy with your doctor. Breastfeeding lowers risk slightly. During treatment, keep all appointments, ask about managing side effects, and consider support groups.
 
 ## Breast: which specialist to consult

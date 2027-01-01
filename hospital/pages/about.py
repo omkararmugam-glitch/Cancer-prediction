@@ -15,16 +15,18 @@ def show():
 2. **Take a new scan** (technician). Choose the patient and the test, add the images, and save the result. Upload 6 to 20 slices of a CT scan.
 3. **Check the review list** (doctor). Suspicious scans come first. Write the diagnosis and sign. Until then the report says *draft*.
 4. **Give the report** to the patient as a PDF and **book the next appointment**.
+5. **Ask the assistant** anything in between: "who should I see first?", "summarise Imran Shaikh", "how do I sign a report?", "what are the symptoms of lung cancer?"
 
 | Role | Can open |
 |---|---|
-| Reception | Patients and appointments, no medical results |
-| Technician | Patients, new scans, reports, model quality |
+| Reception | Patients, appointments and the assistant, no medical results |
+| Technician | Patients, new scans, reports, the assistant, model quality |
 | Doctor | Everything medical, and is the only one who can sign |
 | Administrator | Everything except signing, plus hospital details, staff, activity and backup |
 
 **Where is the data?** The demo hospital lives in memory, only you can open it, and it is deleted after 12 hours without use. With staff sign-in, records are one file on the computer
-that runs the app. The app reads the images itself and never sends them to another service. If you choose Groq, Gemini or Claude for the assistant, your question and the AI result go to that service, but not the patient's name.
+that runs the app. The app reads the images itself and never sends them to another service. The assistant looks up patients, scans and appointments on this computer. If you choose Groq, Gemini or Claude to write its medical answers,
+only the medical question and the AI result go to that service; registered names, patient numbers, phone numbers and e-mail addresses are taken out first.
 """)
     with how:
         st.markdown("""

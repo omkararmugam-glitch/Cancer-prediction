@@ -7,6 +7,8 @@ sources:
   - National Cancer Institute – Screening tests to detect colorectal cancer and polyps: https://www.cancer.gov/types/colorectal/screening-fact-sheet
   - National Cancer Institute – Colorectal cancer prevention: https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq
   - Mayo Clinic – Colon cancer: https://www.mayoclinic.org/diseases-conditions/colon-cancer/symptoms-causes/syc-20353669
+  - National Cancer Institute – Colon cancer treatment: https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq
+  - National Cancer Institute, SEER – Colorectal cancer survival: https://seer.cancer.gov/statfacts/html/colorect.html
 ---
 ## Colon adenocarcinoma: what it means
 Tags: adenocarcinoma colon cancer
@@ -27,6 +29,10 @@ See a doctor for: blood in the stool or rectal bleeding, a lasting change in bow
 ## Colorectal cancer: recommended next steps
 Tags: adenocarcinoma recommendation next steps diagnosis treatment
 A cancer result must be confirmed by a pathologist on the actual biopsy. If confirmed, the usual steps are a full colonoscopy, a CT scan of the chest, abdomen and pelvis for staging, blood tests including CEA, and testing of the tumor for mismatch repair / MSI status. Treatment is usually surgery to remove the affected bowel segment and lymph nodes, with chemotherapy for higher stages; rectal cancers often also receive radiotherapy. Close relatives may need earlier screening.
+
+## Colorectal cancer: outlook and chance of cure
+Tags: adenocarcinoma cure survival outlook prognosis
+Colon cancer is highly treatable and often curable when it has not left the bowel. Surgery is the main treatment. The 5-year relative survival is 91.3% when the cancer has not left the bowel, 75.2% when it has spread to nearby lymph nodes and 16.9% when it has spread to distant organs; 65.4% for all stages together (people diagnosed 2016–2022). These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
 
 ## Colon health: prevention and self-care
 Tags: adenocarcinoma benign normal care lifestyle screening
