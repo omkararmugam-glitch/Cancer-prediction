@@ -9,7 +9,11 @@ A frozen ImageNet EfficientNet-B0 turns every image into a 1,280-number feature 
 Training images only fit the gate; validation images set the cut-off; test images and a handful of
 everyday photos from scikit-image are used once to report how well it works.
 
-usage: python tools/build_gate.py      -> models/gate.npz, models/imagenet_b0.pt, models/gate.json
+Mouth and skin photos vary more than scans. Each module therefore also gets its own cut-off (99% of up to 300 validation images,
+never below the shared one), used only when the modality is at least 99% certain; the app then analyses the image with a caution.
+
+usage: python tools/build_gate.py                  -> models/gate.npz, models/imagenet_b0.pt, models/gate.json
+       python tools/build_gate.py --own-cuts       -> only the modules' own cut-offs, for an existing gate
 """
 from __future__ import annotations
 
@@ -44,6 +48,27 @@ def embed(net, images, bs=32):
     for i in range(0, len(images), bs):
         out.append(net(torch.stack([tf(im) for im in images[i:i + bs]])))
     return torch.cat(out).numpy().astype(np.float64)
+
+
+def own_cuts():
+    """Adds own_cuts to models/gate.npz and the share of real images turned away, before and after, to models/gate.json."""
+    import trust
+    z = dict(np.load(MODELS / "gate.npz")); z["own_cuts"] = np.full(len(z["keys"]), z["cut"], np.float32); np.savez_compressed(MODELS / "gate.npz", **z)
+    g = trust.Gate(); rng = np.random.default_rng(1); report = json.loads((MODELS / "gate.json").read_text()); res = {}
+    for s in ("val", "test"):  # the cut-offs come from validation images only; test images are counted once
+        for j, key in enumerate(g.keys):
+            rows = split_rows(key, s); pick = rng.choice(len(rows), min(300, len(rows)), replace=False)
+            c = [g.check(load_image(rows[i][0])) for i in pick]
+            if s == "val":
+                d = [x["distance"] for x in c if x["module"] == key]; z["own_cuts"][j] = max(float(z["cut"]), float(np.quantile(d, 0.99)))
+            else:
+                other = np.array([x["module"] != key and x["module_prob"] >= 0.8 for x in c]); far = np.array([x["distance"] > float(z["cut"]) for x in c])
+                fine = np.array([x["module"] == key and x["module_prob"] >= 0.99 and x["distance"] <= z["own_cuts"][j] for x in c])
+                res[key] = {"images": len(c), "refused_shared_cutoff": round(float((far | other).mean()), 4),
+                            "refused_now": round(float((far & ~fine | other).mean()), 4), "own_cutoff": round(float(z["own_cuts"][j]), 2)}
+                print(key, res[key], flush=True)
+    np.savez_compressed(MODELS / "gate.npz", **z); report["test_images_refused_by_module"] = res
+    (MODELS / "gate.json").write_text(json.dumps(report, indent=1))
 
 
 def main():
@@ -102,8 +127,8 @@ def main():
               "everyday_photos_refused": round(float(np.mean(list(refused.values()))), 4) if refused else None,
               "everyday_photos": refused, "per_module_images": PER_MODULE}
     (MODELS / "gate.json").write_text(json.dumps(report, indent=1))
-    print(json.dumps(report, indent=1))
+    print(json.dumps(report, indent=1)); own_cuts()
 
 
 if __name__ == "__main__":
-    main()
+    own_cuts() if "--own-cuts" in sys.argv else main()

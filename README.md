@@ -514,6 +514,8 @@ Because it was pre-trained on TCGA images, its TCGA score is not fully independe
   logistic regression and a Mahalanobis distance. It tells the 8 image types apart (99.0% on held-out
   images), accepts 99% of real test images, and refuses 13 of 14 everyday photos tried (cat, astronaut,
   coffee, text page…); a retina photo still gets through. A wrong image is refused with a pointer to the right module.
+  Mouth and skin photos vary more than scans, and the shared cut-off turned away 6.3% and 3.3% of real test photos. Since Jan 2, 2027 each module has its own cut-off, chosen on validation
+  and used only when the image type is at least 99% certain. Now 1.3% are turned away in both, the same 13 of 14 everyday photos are refused, and the app adds a caution to unusual photos.
 - **Calibrated confidence and "not sure"** (`tools/calibrate.py`): temperature scaling fitted on validation,
   then the app abstains when confidence is below a validation-chosen cut-off or the B0/B2 ensemble disagrees.
   It halves validation errors while answering at least 70% of images; where that is not possible (skin, kidney), it uses the strictest cut-off that still answers 70%. Calibration carried over to test for
