@@ -63,7 +63,8 @@ def shortcut(key):
 def randomised(net):
     r = copy.deepcopy(net)
     torch.manual_seed(0)
-    for mod in [r.blocks[-1], r.conv_head, r.bn2, r.classifier]:
+    last = [r.u.enc.blocks[-1], r.u.up, r.u.head, r.sp, r.fc] if hasattr(r, "outline") else [r.blocks[-1], r.conv_head, r.bn2, r.classifier]
+    for mod in last:
         for p in mod.modules():
             if hasattr(p, "reset_parameters"):
                 p.reset_parameters()

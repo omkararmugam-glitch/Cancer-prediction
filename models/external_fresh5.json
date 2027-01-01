@@ -1,0 +1,53 @@
+{
+ "colon_histo": {
+  "dataset": "TCGA colon cancer tiles (US and other hospitals)",
+  "url": "https://huggingface.co/datasets/dakomura/tcga-ut",
+  "images": 544,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.9301,
+  "per_class": {
+   "Adenocarcinoma": {
+    "images": 544,
+    "correct": 0.9301
+   }
+  },
+  "answered": 0.8511,
+  "accuracy_when_answered": 0.9611,
+  "gate_accepts": 0.8971,
+  "internal_test_accuracy": 0.9925,
+  "tumour_detected": 0.9301
+ },
+ "brain": {
+  "dataset": "PMRAM brain MRI (hospitals in Bangladesh)",
+  "url": "https://www.kaggle.com/datasets/orvile/pmram-bangladeshi-brain-cancer-mri-dataset",
+  "images": 1052,
+  "removed_as_near_copies_of_ours": 20,
+  "accuracy": 0.9715,
+  "per_class": {
+   "Glioma": {
+    "images": 317,
+    "correct": 0.9748
+   },
+   "Meningioma": {
+    "images": 350,
+    "correct": 0.9486
+   },
+   "No tumor": {
+    "images": 234,
+    "correct": 0.9829
+   },
+   "Pituitary": {
+    "images": 151,
+    "correct": 1.0
+   }
+  },
+  "answered": 0.7766,
+  "accuracy_when_answered": 0.9963,
+  "gate_accepts": 0.9933,
+  "internal_test_accuracy": 0.9374,
+  "cancer_auc": 0.9973,
+  "sensitivity": 0.9963,
+  "specificity": 0.9829,
+  "internal_cancer_auc": 0.996
+ }
+}

@@ -278,19 +278,19 @@
    "cancer_auc": 0.965
   },
   "added_after_random_split": 21135,
-  "images": 24431,
-  "groups": 15119,
+  "images": 26729,
+  "groups": 16492,
   "largest_group": 14,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": "lesion ids (BCN20000, MILK10k)",
+  "published_groups": "lesion ids (BCN20000, MILK10k), patient ids (PAD-UFES)",
   "old_test_with_near_copy_in_train": 0.0545,
   "old_test_sharing_group_with_train": 0.0576,
-  "new_test_with_near_copy_in_train": 0.1392,
+  "new_test_with_near_copy_in_train": 0.1276,
   "split_sizes": {
-   "train": 19545,
-   "val": 2443,
-   "test": 2443
+   "train": 21365,
+   "val": 2692,
+   "test": 2672
   },
   "old_test_clean": [
    "skin_raw/Project Code/data/train/benign/89.jpg",
@@ -707,19 +707,19 @@
    "cancer_auc": 1.0
   },
   "added_after_random_split": 847,
-  "images": 1901,
-  "groups": 954,
-  "largest_group": 39,
+  "images": 10646,
+  "groups": 1418,
+  "largest_group": 44,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
-  "published_groups": null,
+  "published_groups": "patient ids (China, Netherlands, Portugal, MSD)",
   "old_test_with_near_copy_in_train": 0.9252,
   "old_test_sharing_group_with_train": 0.9439,
-  "new_test_with_near_copy_in_train": 0.0,
+  "new_test_with_near_copy_in_train": 0.0145,
   "split_sizes": {
-   "train": 1521,
-   "val": 190,
-   "test": 190
+   "train": 8096,
+   "val": 1239,
+   "test": 1311
   },
   "old_test_clean": [
    "lung_raw/Bengin cases/Bengin case (89).jpg",
@@ -744,19 +744,19 @@
    "cancer_auc": null
   },
   "added_after_random_split": 801,
-  "images": 5642,
-  "groups": 740,
+  "images": 8721,
+  "groups": 1019,
   "largest_group": 119,
   "threshold_ncc": 0.95,
   "rotations_checked": false,
   "published_groups": "published list",
   "old_test_with_near_copy_in_train": 0.851,
   "old_test_sharing_group_with_train": 0.9596,
-  "new_test_with_near_copy_in_train": 0.0,
+  "new_test_with_near_copy_in_train": 0.001,
   "split_sizes": {
-   "train": 4503,
-   "val": 563,
-   "test": 576
+   "train": 6829,
+   "val": 927,
+   "test": 965
   },
   "old_test_clean": [
    "kidney_raw/px/processed_images/Cyst/Cyst- (2415).jpg",
@@ -791,8 +791,8 @@
    "cancer_auc": 1.0
   },
   "added_after_random_split": 3203,
-  "images": 6166,
-  "groups": 810,
+  "images": 15490,
+  "groups": 1681,
   "largest_group": 80,
   "threshold_ncc": 0.95,
   "rotations_checked": true,
@@ -801,9 +801,9 @@
   "old_test_sharing_group_with_train": 0.9597,
   "new_test_with_near_copy_in_train": 0.0,
   "split_sizes": {
-   "train": 4932,
-   "val": 617,
-   "test": 617
+   "train": 13108,
+   "val": 1197,
+   "test": 1185
   },
   "old_test_clean": [
    "lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca/lungaca4210.jpeg",

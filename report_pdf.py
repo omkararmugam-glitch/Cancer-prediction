@@ -47,7 +47,7 @@ class _PDF(FPDF):
 
 
 def build(*, module_title, modality, image_name, image, cam, classes, probs, pred, unsure, why, risk, threshold,
-          positive, sections, cases=(), meta=None) -> bytes:
+          positive, sections, cases=(), meta=None, note=None) -> bytes:
     """Returns the PDF as bytes. sections: [(label, Chunk)] from rag.KnowledgeBase.explain;
     cases: [(PIL thumbnail, class name, similarity)]."""
     meta = meta or {}
@@ -72,7 +72,10 @@ def build(*, module_title, modality, image_name, image, cam, classes, probs, pre
     else:
         pdf.cell(0, 6, latin(f"Predicted class: {pred}  ({probs[classes.index(pred)]:.1%} calibrated confidence)"),
                  new_x="LMARGIN", new_y="NEXT")
-    pdf.set_text_color(0, 0, 0); pdf.ln(1)
+    pdf.set_text_color(0, 0, 0)
+    if note:  # several images of one patient, or a photo plus the patient's answers
+        pdf.set_font("Helvetica", "I", 9); pdf.para(W, 4.5, latin(note))
+    pdf.ln(1)
 
     # probabilities as small bars
     pdf.set_font("Helvetica", "", 9)

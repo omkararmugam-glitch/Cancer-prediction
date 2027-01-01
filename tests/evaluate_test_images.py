@@ -69,7 +69,7 @@ def main():
             for f in sorted(cdir.iterdir()):
                 img = APP["read_upload"](Upload(f)); mp = APP["predict"](members, img, not a.no_tta)
                 if zoom is not None:  # breast: same lump-finder step as the app
-                    mp = zoom.blend(mp, float(zoom.read([img])[0][0]))
+                    mp = zoom.blend(mp, zoom.read([img])[0][0])
                 probs = trust.decide(mp, meta)[0]
                 pred = classes[int(probs.argmax())]
                 risk = float(sum(probs[classes.index(c)] for c in positive))

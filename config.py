@@ -31,11 +31,11 @@ MODULES = {
         "modality": "Dermoscopic or clinical close-up skin lesion photo",
         "dirs": {
             # second source: Fitzpatrick17k clinical photos, all skin tones ("Fitz Selected", zenodo 17470940, CC BY 4.0)
-            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign", "fitz_raw/nv", "fitz_raw/bkl", "fitz_raw/df", "bcn_raw/benign", "milk_raw/benign"],
-            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant", "fitz_raw/mel", "fitz_raw/bcc", "fitz_raw/scc", "bcn_raw/malignant", "milk_raw/malignant"],
+            "Benign": ["skin_raw/Project Code/data/train/benign", "skin_raw/Project Code/data/test/benign", "fitz_raw/nv", "fitz_raw/bkl", "fitz_raw/df", "bcn_raw/benign", "milk_raw/benign", "pad_raw/benign"],
+            "Malignant": ["skin_raw/Project Code/data/train/malignant", "skin_raw/Project Code/data/test/malignant", "fitz_raw/mel", "fitz_raw/bcc", "fitz_raw/scc", "bcn_raw/malignant", "milk_raw/malignant", "pad_raw/malignant"],
         },
         "positive": ["Malignant"],
-        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL, plus Fitzpatrick17k clinical photos (Fitz Selected, CC BY 4.0), via https://zenodo.org/records/17470940, plus BCN20000 (Hospital Clínic Barcelona, CC BY-NC 4.0) and MILK10k (ISIC, CC BY-NC 4.0), training only",
+        "source": "ISIC archive subset (Kaggle 'Skin Cancer: Malignant vs. Benign'), via https://github.com/yashmudgal05/Skin-Lesion-Analysis-Towards-Melanoma-Detection-Using-ML-and-DL, plus Fitzpatrick17k clinical photos (Fitz Selected, CC BY 4.0), via https://zenodo.org/records/17470940, plus BCN20000 (Hospital Clínic Barcelona, CC BY-NC 4.0) and MILK10k (ISIC, CC BY-NC 4.0), training only, and PAD-UFES-20 phone photos (Espírito Santo, Brazil, CC BY 4.0), via https://data.mendeley.com/datasets/zr7vgbcyr2/1",
         "about": "Classifies a skin lesion image as benign or malignant (melanoma and other malignant lesions).",
     },
     "breast": {
@@ -58,18 +58,20 @@ MODULES = {
         "icon": "🫁",
         "modality": "Chest CT slice",
         "dirs": {
-            "Benign": ["lung_raw/Bengin cases"],
+            "Benign": ["lung_raw/Bengin cases", "lndb_raw/benign"],
             # second hospital/source: "Chest CT-Scan images" (cancer and normal only, no benign class)
             "Malignant": ["lung_raw/Malignant cases"] + [f"chestct_raw/{s}/{c}" for s in ("train", "valid", "test") for c in (
                 "adenocarcinoma", "large.cell.carcinoma", "squamous.cell.carcinoma",
                 "adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib", "large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa",
-                "squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa")],
-            "Normal": ["lung_raw/Normal cases"] + [f"chestct_raw/{s}/normal" for s in ("train", "valid", "test")],
+                "squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa")] + ["dx_raw/malignant", "nsclc_raw/malignant", "msd_raw/malignant", "lndb_raw/malignant"],
+            "Normal": ["lung_raw/Normal cases"] + [f"chestct_raw/{s}/normal" for s in ("train", "valid", "test")] + ["dx_raw/normal", "nsclc_raw/normal", "msd_raw/normal"],
         },
         "positive": ["Malignant"],
         "source": "IQ-OTH/NCCD lung cancer dataset (Iraq), via https://github.com/hamdalla93/The-IQ-OTHNCCD-lung-cancer-dataset, "
                   "plus the 'Chest CT-Scan images' set (a second source; cancer and normal), via "
-                  "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning",
+                  "https://github.com/hallowshaw/Lung-Cancer-Prediction-using-CNN-and-Transfer-Learning, "
+                  "plus, for training only, Lung-PET-CT-Dx (China), NSCLC-Radiomics (Netherlands, CC BY-NC 3.0), LNDb (Portugal, CC BY-NC-ND 4.0) "
+                  "and the Medical Segmentation Decathlon lung task (USA, CC BY-SA 4.0)",
         "about": "Classifies a chest CT slice as normal, benign nodule or malignant nodule.",
     },
     "kidney": {
@@ -77,13 +79,13 @@ MODULES = {
         "icon": "🫘",
         "modality": "Abdominal CT slice",
         "dirs": {
-            "Cyst": ["kidney_raw/px/processed_images/Cyst"],
-            "Normal": ["kidney_raw/px/processed_images/Normal", "kits_raw/Normal"],
+            "Cyst": ["kidney_raw/px/processed_images/Cyst", "kits23_raw/Cyst"],
+            "Normal": ["kidney_raw/px/processed_images/Normal", "kits_raw/Normal", "kits23_raw/Normal"],
             "Stone": ["kidney_raw/px/processed_images/Stone"],
-            "Tumor": ["kidney_raw/px/processed_images/Tumor", "kits_raw/Tumor"],
+            "Tumor": ["kidney_raw/px/processed_images/Tumor", "kits_raw/Tumor", "kits23_raw/Tumor"],
         },
         "positive": ["Tumor"],
-        "source": "CT KIDNEY DATASET: Normal-Cyst-Tumor-Stone (Islam et al., 2022), 1,000 random images per class, via https://github.com/aaronzeinali/kidneyCT, plus KiTS (US surgical patients with expert tumour outlines, CC BY-NC-SA 4.0), training only",
+        "source": "CT KIDNEY DATASET: Normal-Cyst-Tumor-Stone (Islam et al., 2022), 1,000 random images per class, via https://github.com/aaronzeinali/kidneyCT, plus KiTS19 and KiTS23 (US surgical patients with expert tumour outlines, CC BY-NC-SA 4.0), training only",
         "about": "Classifies an abdominal CT slice as kidney tumor, cyst, stone or normal.",
     },
     "lung_histo": {
@@ -91,12 +93,12 @@ MODULES = {
         "icon": "🔬",
         "modality": "H&E-stained lung tissue slide patch",
         "dirs": {
-            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca", "lunghist_raw/aca", "wsss_raw/aca"],
+            "Adenocarcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_aca", "lunghist_raw/aca", "wsss_raw/aca", "tcga_raw/aca"],
             "Benign tissue": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_n", "lunghist_raw/nor", "wsss_raw/nor"],
-            "Squamous cell carcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc", "lunghist_raw/scc"],
+            "Squamous cell carcinoma": ["lc25000_raw/lung_colon_image_set/lung_image_sets/lung_scc", "lunghist_raw/scc", "tcga_raw/scc"],
         },
         "positive": ["Adenocarcinoma", "Squamous cell carcinoma"],
-        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification, plus LungHist700 (Spain) and WSSS4LUAD (Guangdong, China), training only",
+        "source": "LC25000 (Borkowski et al., 2019), 1,000 random images per class, via https://github.com/akrlowicz/lung-cancer-tissue-classification, plus LungHist700 (Spain) and WSSS4LUAD (Guangdong, China), training only, and TCGA-UT tiles (about 870 patients from US and other hospitals, CC BY-NC-SA 4.0), via https://huggingface.co/datasets/dakomura/tcga-ut",
         "about": "Classifies a lung tissue histopathology image as adenocarcinoma, squamous cell carcinoma or benign.",
     },
     "colon_histo": {
@@ -135,4 +137,4 @@ MODULES = {
 
 # Training-only sources: their images are never copied into the app (demo images, similar-case thumbnails), because the
 # licence is unstated or forbids changed copies, or hospital numbers are printed on the scan.
-NO_REDISTRIBUTE = ("photomoci_raw", "uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw", "buet_raw", "kits_raw", "bcn_raw", "milk_raw", "lunghist_raw", "wsss_raw")
+NO_REDISTRIBUTE = ("photomoci_raw", "uscases_raw", "buscotweb_raw", "tuhd_raw", "us3m_raw", "buet_raw", "kits_raw", "bcn_raw", "milk_raw", "lunghist_raw", "wsss_raw", "tcga_raw", "dx_raw", "nsclc_raw", "lndb_raw", "msd_raw", "kits23_raw")

@@ -85,6 +85,9 @@ def train_tf(key, size=IMG_SIZE, prep=None, strong=False):
 
 
 def build_model(num_classes, pretrained_path=None, arch=ARCH):
+    if (arch or ARCH).startswith("outline"):  # outline1 / outline2: number of maps (lung: tumour; kidney: kidney + tumour)
+        from outline import OutlineNet
+        return OutlineNet(num_classes, int(arch[len("outline"):]))
     m = timm.create_model(arch, pretrained=False, num_classes=1000)
     if pretrained_path:
         m.load_state_dict(torch.load(pretrained_path, map_location="cpu"))

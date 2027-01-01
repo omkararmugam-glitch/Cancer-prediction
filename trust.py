@@ -38,6 +38,51 @@ def decide(member_probs: np.ndarray, meta: dict):
     return p, bool(reasons), " and ".join(reasons)
 
 
+def _logit(p):
+    return np.log(np.clip(p, 1e-3, 1 - 1e-3) / (1 - np.clip(p, 1e-3, 1 - 1e-3)))
+
+
+def combine(P: np.ndarray, rule: dict, pos):
+    """One answer from several images of the same patient (or of the same lesion).
+
+    P: (n_images, n_classes) calibrated probabilities; rule: the module's entry in models/patients.json, chosen on validation
+    patients by tools/patient_level.py; pos: indices of the cancer classes.
+    A tumour shows on a few slices only, so a plain average would hide it. "k" averages the k most suspicious images (0 = all,
+    used for photos that all show the same spot). CT modules also carry a small fitted formula ("risk") that turns the three most
+    suspicious slices and the average slice into the patient's cancer probability; whole scans and small sets have their own."""
+    P = np.asarray(P, dtype=float); r = P[:, pos].sum(1); k = rule.get("k") or len(P)
+    if rule.get("per_class"):  # CT: a cyst or stone also shows on some slices only; "normal" must hold on the least normal ones
+        q = np.sort(P, 0)[::-1][:k].mean(0); nor = rule["normal"]; q[nor] = np.sort(P[:, nor])[:k].mean()
+    elif rule.get("geometric"):
+        q = np.exp(np.log(np.clip(P[np.argsort(-r)[:k]], 1e-4, 1)).mean(0))
+    else:
+        q = P[np.argsort(-r)[:k]].mean(0)
+    q = q / q.sum()
+    if rule.get("risk"):
+        f = rule["risk"]["scan" if len(P) >= rule["scan_from"] else "few"]; z = np.sort(_logit(r))[::-1]
+        risk = 1 / (1 + np.exp(-(f["coef"][0] * z[:3].mean() + f["coef"][1] * z.mean() + f["intercept"])))
+        c = np.zeros(len(q), bool); c[pos] = True
+        q = np.where(c, q / max(q[c].sum(), 1e-9) * risk, q / max(q[~c].sum(), 1e-9) * (1 - risk))
+    return q
+
+
+def decide_patient(P, rule, pos):
+    """Combined probabilities, whether the app should say "not sure", and the reason."""
+    q = combine(P, rule, pos); cut = rule.get("abstain_below", 0.0)
+    return q, bool(q.max() < cut), f"confidence {q.max():.0%} is below the {cut:.0%} cut-off for several images" if q.max() < cut else ""
+
+
+def with_answers(p, answers: dict, spec: dict):
+    """Skin only: photo probability plus the patient's own answers (models/skin.json "questions", tools/skin_questions.py).
+
+    answers: {question: True/False, "age": number or None, "site": name or None}. Anything not answered counts as "no" or as the
+    average patient, never as a signal of its own."""
+    z = spec["intercept"] + sum(w for q, w in spec["yes"].items() if answers.get(q))
+    z += spec["age"] * ((answers.get("age") or spec["mean_age"]) / 50) + spec["site"].get(answers.get("site") or "", spec["mean_site"])
+    m = spec["mix"]; malignant = 1 / (1 + np.exp(-(m["photo"] * _logit(p[1]) + m["answers"] * z + m["intercept"])))
+    return np.array([1 - malignant, malignant])
+
+
 def json_or_empty(name):
     f = MODELS / name
     return json.loads(f.read_text()) if f.exists() else {}
