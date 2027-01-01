@@ -91,6 +91,12 @@ SETS5 = {
                     "classes": {"Adenocarcinoma": ["colon_sorted/adenocarcinoma"]}},
 }
 
+# The only lung CT set that is clean and never seen: one or two slices per person, so it can't test whole-patient answers.
+SETS6 = {
+    "lung": {"name": "Chest CT slices from Chennai, India (BIR lung dataset)", "url": "https://www.kaggle.com/datasets/prashanthidiary/bir-lung-dataset",
+             "classes": {"Benign": ["birlung_raw/benign"], "Malignant": ["birlung_raw/malignant"], "Normal": ["birlung_raw/normal"]}},
+}
+
 
 def files(root, d):
     p = root / d
@@ -159,5 +165,7 @@ if __name__ == "__main__":
         main(args[1], args[2:] or None, SETS4, "external_fresh4.json")
     elif args and args[0] == "--round13":
         main(args[1], args[2:] or None, SETS5, "external_fresh5.json")
+    elif args and args[0] == "--round14":
+        main(args[1], args[2:] or None, SETS6, "external_fresh6.json")
     else:
         main(args[0] if args else "/home/user/ext_data/new", args[1:] or None)

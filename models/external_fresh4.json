@@ -30,25 +30,25 @@
   "url": "https://www.kaggle.com/datasets/orvile/ct-scan-images",
   "images": 313,
   "removed_as_near_copies_of_ours": 51,
-  "accuracy": 0.6837,
+  "accuracy": 0.6709,
   "per_class": {
    "Malignant": {
     "images": 187,
-    "correct": 0.615
+    "correct": 0.6043
    },
    "Normal": {
     "images": 126,
-    "correct": 0.7857
+    "correct": 0.7698
    }
   },
-  "answered": 0.5176,
-  "accuracy_when_answered": 0.7284,
+  "answered": 0.492,
+  "accuracy_when_answered": 0.7208,
   "gate_accepts": 0.9936,
-  "internal_test_accuracy": 0.8177,
-  "cancer_auc": 0.7421,
-  "sensitivity": 0.8289,
-  "specificity": 0.3492,
-  "internal_cancer_auc": 0.9031,
+  "internal_test_accuracy": 0.8352,
+  "cancer_auc": 0.7176,
+  "sensitivity": 0.8182,
+  "specificity": 0.3016,
+  "internal_cancer_auc": 0.9091,
   "note": "Not an independent hospital: 51 scans copied from the Dutch training set were removed first, and more slices of the same patients may remain."
  }
 }

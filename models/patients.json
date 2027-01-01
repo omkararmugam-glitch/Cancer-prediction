@@ -1,0 +1,1011 @@
+{
+ "brain": {
+  "rule": {
+   "k": 2,
+   "alert": 0.2,
+   "abstain_below": 0.9
+  },
+  "validation": {
+   "cancer": 29,
+   "cancer_free": 5,
+   "cancer_found": 0.931,
+   "cancer_found_95ci": [
+    0.8276,
+    1.0
+   ],
+   "cancer_free_cleared": 1.0,
+   "cancer_free_cleared_95ci": [
+    1.0,
+    1.0
+   ],
+   "found_at_half": 0.931,
+   "cleared_at_half": 1.0,
+   "auc": 0.9724,
+   "right_class": 0.8824,
+   "right_class_95ci": [
+    0.764,
+    0.9706
+   ],
+   "answered": 0.8235,
+   "right_when_answering": 0.9286
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 80,
+     "cancer_free": 10,
+     "cancer_found": 0.95,
+     "cancer_found_95ci": [
+      0.9,
+      0.9875
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 0.95,
+     "cleared_at_half": 1.0,
+     "auc": 0.9825,
+     "right_class": 0.9333,
+     "right_class_95ci": [
+      0.8778,
+      0.9778
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.9333
+    },
+    "together": {
+     "cancer": 29,
+     "cancer_free": 5,
+     "cancer_found": 0.931,
+     "cancer_found_95ci": [
+      0.8276,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 0.931,
+     "cleared_at_half": 1.0,
+     "auc": 0.9724,
+     "right_class": 0.9118,
+     "right_class_95ci": [
+      0.8235,
+      1.0
+     ],
+     "answered": 0.6765,
+     "right_when_answering": 0.913
+    },
+    "images_median": 2.0
+   }
+  }
+ },
+ "skin": {
+  "rule": {
+   "k": 0,
+   "alert": 0.2,
+   "abstain_below": 0.71
+  },
+  "validation": {
+   "cancer": 604,
+   "cancer_free": 387,
+   "cancer_found": 0.957,
+   "cancer_found_95ci": [
+    0.9404,
+    0.9735
+   ],
+   "cancer_free_cleared": 0.5142,
+   "cancer_free_cleared_95ci": [
+    0.4651,
+    0.5659
+   ],
+   "found_at_half": 0.8477,
+   "cleared_at_half": 0.7778,
+   "auc": 0.8898,
+   "right_class": 0.8204,
+   "right_class_95ci": [
+    0.7952,
+    0.8436
+   ],
+   "answered": 0.7185,
+   "right_when_answering": 0.8919
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 1195,
+     "cancer_free": 805,
+     "cancer_found": 0.9146,
+     "cancer_found_95ci": [
+      0.8979,
+      0.9314
+     ],
+     "cancer_free_cleared": 0.5329,
+     "cancer_free_cleared_95ci": [
+      0.4994,
+      0.5653
+     ],
+     "found_at_half": 0.805,
+     "cleared_at_half": 0.7913,
+     "auc": 0.8635,
+     "right_class": 0.7995,
+     "right_class_95ci": [
+      0.782,
+      0.817
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.7995
+    },
+    "together": {
+     "cancer": 589,
+     "cancer_free": 389,
+     "cancer_found": 0.9304,
+     "cancer_found_95ci": [
+      0.91,
+      0.9491
+     ],
+     "cancer_free_cleared": 0.5167,
+     "cancer_free_cleared_95ci": [
+      0.473,
+      0.5656
+     ],
+     "found_at_half": 0.8251,
+     "cleared_at_half": 0.7995,
+     "auc": 0.8811,
+     "right_class": 0.8149,
+     "right_class_95ci": [
+      0.7934,
+      0.8374
+     ],
+     "answered": 0.7352,
+     "right_when_answering": 0.8734
+    },
+    "images_median": 2.0
+   }
+  }
+ },
+ "breast": {
+  "rule": {
+   "k": 2,
+   "alert": 0.2,
+   "abstain_below": 0.72
+  },
+  "validation": {
+   "cancer": 36,
+   "cancer_free": 84,
+   "cancer_found": 0.9444,
+   "cancer_found_95ci": [
+    0.8611,
+    1.0
+   ],
+   "cancer_free_cleared": 0.6905,
+   "cancer_free_cleared_95ci": [
+    0.5952,
+    0.7857
+   ],
+   "found_at_half": 0.75,
+   "cleared_at_half": 0.9167,
+   "auc": 0.9256,
+   "right_class": 0.825,
+   "right_class_95ci": [
+    0.7583,
+    0.8917
+   ],
+   "answered": 0.7,
+   "right_when_answering": 0.9167
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 92,
+     "cancer_free": 248,
+     "cancer_found": 0.837,
+     "cancer_found_95ci": [
+      0.75,
+      0.913
+     ],
+     "cancer_free_cleared": 0.8185,
+     "cancer_free_cleared_95ci": [
+      0.7702,
+      0.863
+     ],
+     "found_at_half": 0.6522,
+     "cleared_at_half": 0.9274,
+     "auc": 0.8891,
+     "right_class": 0.7824,
+     "right_class_95ci": [
+      0.7412,
+      0.8294
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.7824
+    },
+    "together": {
+     "cancer": 35,
+     "cancer_free": 78,
+     "cancer_found": 0.8857,
+     "cancer_found_95ci": [
+      0.7714,
+      0.9714
+     ],
+     "cancer_free_cleared": 0.7051,
+     "cancer_free_cleared_95ci": [
+      0.5897,
+      0.7949
+     ],
+     "found_at_half": 0.7714,
+     "cleared_at_half": 0.9231,
+     "auc": 0.9223,
+     "right_class": 0.8407,
+     "right_class_95ci": [
+      0.7699,
+      0.9027
+     ],
+     "answered": 0.6991,
+     "right_when_answering": 0.9114
+    },
+    "images_median": 2.0
+   }
+  }
+ },
+ "lung": {
+  "rule": {
+   "k": 3,
+   "per_class": true,
+   "normal": 2,
+   "scan_from": 6,
+   "risk": {
+    "scan": {
+     "coef": [
+      1.4347,
+      -0.2085
+     ],
+     "intercept": -1.7548
+    },
+    "few": {
+     "coef": [
+      0.6592,
+      0.2357
+     ],
+     "intercept": 0.5245
+    }
+   },
+   "alert": 0.2,
+   "abstain_below": 0.71
+  },
+  "validation": {
+   "cancer": 53,
+   "cancer_free": 56,
+   "cancer_found": 0.9434,
+   "cancer_found_95ci": [
+    0.8679,
+    1.0
+   ],
+   "cancer_free_cleared": 0.6429,
+   "cancer_free_cleared_95ci": [
+    0.5179,
+    0.7679
+   ],
+   "found_at_half": 0.8679,
+   "cleared_at_half": 0.8571,
+   "auc": 0.9245,
+   "right_class": 0.8257,
+   "right_class_95ci": [
+    0.7431,
+    0.8991
+   ],
+   "answered": 0.7064,
+   "right_when_answering": 0.9091
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 575,
+     "cancer_free": 1179,
+     "cancer_found": 0.9357,
+     "cancer_found_95ci": [
+      0.9148,
+      0.9548
+     ],
+     "cancer_free_cleared": 0.6378,
+     "cancer_free_cleared_95ci": [
+      0.6098,
+      0.6641
+     ],
+     "found_at_half": 0.7878,
+     "cleared_at_half": 0.8575,
+     "auc": 0.9026,
+     "right_class": 0.8301,
+     "right_class_95ci": [
+      0.8113,
+      0.8478
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.8301
+    },
+    "together": {
+     "cancer": 54,
+     "cancer_free": 56,
+     "cancer_found": 0.963,
+     "cancer_found_95ci": [
+      0.9074,
+      1.0
+     ],
+     "cancer_free_cleared": 0.6607,
+     "cancer_free_cleared_95ci": [
+      0.5357,
+      0.7857
+     ],
+     "found_at_half": 0.8889,
+     "cleared_at_half": 0.875,
+     "auc": 0.9428,
+     "right_class": 0.8545,
+     "right_class_95ci": [
+      0.7907,
+      0.9091
+     ],
+     "answered": 0.7636,
+     "right_when_answering": 0.9167
+    },
+    "images_median": 15.0
+   },
+   "few": {
+    "one_image": {
+     "cancer": 1057,
+     "cancer_free": 2951,
+     "cancer_found": 0.9253,
+     "cancer_found_95ci": [
+      0.9101,
+      0.9404
+     ],
+     "cancer_free_cleared": 0.6296,
+     "cancer_free_cleared_95ci": [
+      0.6113,
+      0.6459
+     ],
+     "found_at_half": 0.7654,
+     "cleared_at_half": 0.859,
+     "auc": 0.8931,
+     "right_class": 0.8271,
+     "right_class_95ci": [
+      0.8146,
+      0.8381
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.8271
+    },
+    "together": {
+     "cancer": 492,
+     "cancer_free": 513,
+     "cancer_found": 0.9776,
+     "cancer_found_95ci": [
+      0.9634,
+      0.9898
+     ],
+     "cancer_free_cleared": 0.271,
+     "cancer_free_cleared_95ci": [
+      0.2339,
+      0.3119
+     ],
+     "found_at_half": 0.7744,
+     "cleared_at_half": 0.7895,
+     "auc": 0.8601,
+     "right_class": 0.7692,
+     "right_class_95ci": [
+      0.7423,
+      0.795
+     ],
+     "answered": 0.4677,
+     "right_when_answering": 0.8894
+    },
+    "images_median": 4.0
+   },
+   "by_source": {
+    "dx_raw": {
+     "cancer": 10,
+     "cancer_free": 10,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 0.4,
+     "cancer_free_cleared_95ci": [
+      0.7,
+      0.7
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 0.6,
+     "auc": 0.91,
+     "right_class": 0.8,
+     "right_class_95ci": [
+      0.75,
+      0.75
+     ],
+     "answered": 0.9,
+     "right_when_answering": 0.8333
+    },
+    "lndb_raw": {
+     "cancer": 2,
+     "cancer_free": 3,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 0.6667,
+     "cancer_free_cleared_95ci": [
+      0.3333,
+      0.3333
+     ],
+     "found_at_half": 0.5,
+     "cleared_at_half": 0.6667,
+     "auc": 0.8333,
+     "right_class": 0.6,
+     "right_class_95ci": [
+      0.8,
+      0.8
+     ],
+     "answered": 0.8,
+     "right_when_answering": 0.75
+    },
+    "lung_raw": {
+     "cancer": 2,
+     "cancer_free": 4,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 0.8333,
+     "right_class_95ci": [
+      0.6667,
+      0.6667
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.8333
+    },
+    "msd_raw": {
+     "cancer": 9,
+     "cancer_free": 9,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 0.6667,
+     "cancer_free_cleared_95ci": [
+      0.4444,
+      0.4444
+     ],
+     "found_at_half": 0.8889,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 0.8333,
+     "right_class_95ci": [
+      0.7222,
+      0.7222
+     ],
+     "answered": 0.6111,
+     "right_when_answering": 1.0
+    },
+    "nsclc_raw": {
+     "cancer": 31,
+     "cancer_free": 30,
+     "cancer_found": 0.9355,
+     "cancer_found_95ci": [
+      0.9355,
+      0.9355
+     ],
+     "cancer_free_cleared": 0.7,
+     "cancer_free_cleared_95ci": [
+      0.6667,
+      0.6667
+     ],
+     "found_at_half": 0.871,
+     "cleared_at_half": 0.9333,
+     "auc": 0.9602,
+     "right_class": 0.9016,
+     "right_class_95ci": [
+      0.8525,
+      0.8525
+     ],
+     "answered": 0.7377,
+     "right_when_answering": 0.9556
+    }
+   }
+  }
+ },
+ "kidney": {
+  "rule": {
+   "k": 3,
+   "per_class": true,
+   "normal": 1,
+   "scan_from": 6,
+   "risk": {
+    "scan": {
+     "coef": [
+      1.0177,
+      0.1959
+     ],
+     "intercept": -0.3364
+    },
+    "few": {
+     "coef": [
+      1.0385,
+      0.1079
+     ],
+     "intercept": 1.0829
+    }
+   },
+   "alert": 0.3,
+   "abstain_below": 0.58
+  },
+  "validation": {
+   "cancer": 52,
+   "cancer_free": 29,
+   "cancer_found": 0.9615,
+   "cancer_found_95ci": [
+    0.9038,
+    1.0
+   ],
+   "cancer_free_cleared": 0.7586,
+   "cancer_free_cleared_95ci": [
+    0.5862,
+    0.8966
+   ],
+   "found_at_half": 0.8462,
+   "cleared_at_half": 0.8966,
+   "auc": 0.9536,
+   "right_class": 0.8025,
+   "right_class_95ci": [
+    0.716,
+    0.8889
+   ],
+   "answered": 0.8272,
+   "right_when_answering": 0.9104
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 366,
+     "cancer_free": 634,
+     "cancer_found": 0.9235,
+     "cancer_found_95ci": [
+      0.8962,
+      0.9481
+     ],
+     "cancer_free_cleared": 0.6814,
+     "cancer_free_cleared_95ci": [
+      0.6451,
+      0.7146
+     ],
+     "found_at_half": 0.8279,
+     "cleared_at_half": 0.8691,
+     "auc": 0.926,
+     "right_class": 0.792,
+     "right_class_95ci": [
+      0.767,
+      0.817
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.792
+    },
+    "together": {
+     "cancer": 57,
+     "cancer_free": 26,
+     "cancer_found": 0.9825,
+     "cancer_found_95ci": [
+      0.9474,
+      1.0
+     ],
+     "cancer_free_cleared": 0.6923,
+     "cancer_free_cleared_95ci": [
+      0.5,
+      0.8462
+     ],
+     "found_at_half": 0.9474,
+     "cleared_at_half": 0.8462,
+     "auc": 0.971,
+     "right_class": 0.8554,
+     "right_class_95ci": [
+      0.7711,
+      0.9277
+     ],
+     "answered": 0.8434,
+     "right_when_answering": 0.9143
+    },
+    "images_median": 10.0
+   },
+   "few": {
+    "one_image": {
+     "cancer": 1179,
+     "cancer_free": 2526,
+     "cancer_found": 0.9109,
+     "cancer_found_95ci": [
+      0.8957,
+      0.9271
+     ],
+     "cancer_free_cleared": 0.6837,
+     "cancer_free_cleared_95ci": [
+      0.6667,
+      0.7015
+     ],
+     "found_at_half": 0.799,
+     "cleared_at_half": 0.8306,
+     "auc": 0.9082,
+     "right_class": 0.7682,
+     "right_class_95ci": [
+      0.7549,
+      0.7822
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.7682
+    },
+    "together": {
+     "cancer": 534,
+     "cancer_free": 423,
+     "cancer_found": 0.9288,
+     "cancer_found_95ci": [
+      0.9082,
+      0.9494
+     ],
+     "cancer_free_cleared": 0.5674,
+     "cancer_free_cleared_95ci": [
+      0.5201,
+      0.61
+     ],
+     "found_at_half": 0.8184,
+     "cleared_at_half": 0.7589,
+     "auc": 0.8906,
+     "right_class": 0.7231,
+     "right_class_95ci": [
+      0.6949,
+      0.7513
+     ],
+     "answered": 0.8339,
+     "right_when_answering": 0.792
+    },
+    "images_median": 4.0
+   },
+   "by_source": {
+    "kidney_raw": {
+     "cancer": 4,
+     "cancer_free": 12,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 0.9167,
+     "cancer_free_cleared_95ci": [
+      0.9167,
+      0.9167
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 0.9167,
+     "auc": 1.0,
+     "right_class": 0.9375,
+     "right_class_95ci": [
+      0.8125,
+      0.8125
+     ],
+     "answered": 0.875,
+     "right_when_answering": 0.9286
+    },
+    "kits23_raw": {
+     "cancer": 34,
+     "cancer_free": 12,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 0.5,
+     "cancer_free_cleared_95ci": [
+      0.5,
+      0.5
+     ],
+     "found_at_half": 0.9412,
+     "cleared_at_half": 0.75,
+     "auc": 0.9608,
+     "right_class": 0.7826,
+     "right_class_95ci": [
+      0.7826,
+      0.7826
+     ],
+     "answered": 0.7826,
+     "right_when_answering": 0.8889
+    },
+    "kits_raw": {
+     "cancer": 19,
+     "cancer_free": 2,
+     "cancer_found": 0.9474,
+     "cancer_found_95ci": [
+      0.8947,
+      0.8947
+     ],
+     "cancer_free_cleared": 0.5,
+     "cancer_free_cleared_95ci": [
+      0.5,
+      0.5
+     ],
+     "found_at_half": 0.9474,
+     "cleared_at_half": 1.0,
+     "auc": 0.9737,
+     "right_class": 0.9524,
+     "right_class_95ci": [
+      0.9524,
+      0.9524
+     ],
+     "answered": 0.9524,
+     "right_when_answering": 0.95
+    }
+   }
+  }
+ },
+ "lung_histo": {
+  "rule": {
+   "k": 2,
+   "alert": 0.5,
+   "abstain_below": 0.74
+  },
+  "validation": {
+   "cancer": 198,
+   "cancer_free": 23,
+   "cancer_found": 1.0,
+   "cancer_found_95ci": [
+    1.0,
+    1.0
+   ],
+   "cancer_free_cleared": 1.0,
+   "cancer_free_cleared_95ci": [
+    1.0,
+    1.0
+   ],
+   "found_at_half": 1.0,
+   "cleared_at_half": 1.0,
+   "auc": 1.0,
+   "right_class": 0.8235,
+   "right_class_95ci": [
+    0.7738,
+    0.8734
+   ],
+   "answered": 0.7285,
+   "right_when_answering": 0.913
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 1010,
+     "cancer_free": 168,
+     "cancer_found": 0.998,
+     "cancer_found_95ci": [
+      0.995,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 0.998,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 0.8786,
+     "right_class_95ci": [
+      0.8599,
+      0.8973
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.8786
+    },
+    "together": {
+     "cancer": 194,
+     "cancer_free": 23,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 0.8756,
+     "right_class_95ci": [
+      0.8295,
+      0.9217
+     ],
+     "answered": 0.7189,
+     "right_when_answering": 0.9615
+    },
+    "images_median": 4.0
+   }
+  }
+ },
+ "colon_histo": {
+  "rule": {
+   "k": 2,
+   "alert": 0.5,
+   "abstain_below": 0.0
+  },
+  "validation": {
+   "cancer": 24,
+   "cancer_free": 22,
+   "cancer_found": 1.0,
+   "cancer_found_95ci": [
+    1.0,
+    1.0
+   ],
+   "cancer_free_cleared": 1.0,
+   "cancer_free_cleared_95ci": [
+    1.0,
+    1.0
+   ],
+   "found_at_half": 1.0,
+   "cleared_at_half": 1.0,
+   "auc": 1.0,
+   "right_class": 1.0,
+   "right_class_95ci": [
+    1.0,
+    1.0
+   ],
+   "answered": 1.0,
+   "right_when_answering": 1.0
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 98,
+     "cancer_free": 98,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 1.0,
+     "right_class_95ci": [
+      1.0,
+      1.0
+     ],
+     "answered": 1.0,
+     "right_when_answering": 1.0
+    },
+    "together": {
+     "cancer": 23,
+     "cancer_free": 23,
+     "cancer_found": 1.0,
+     "cancer_found_95ci": [
+      1.0,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 1.0,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 1.0,
+     "right_class_95ci": [
+      1.0,
+      1.0
+     ],
+     "answered": 1.0,
+     "right_when_answering": 1.0
+    },
+    "images_median": 4.0
+   }
+  }
+ },
+ "oral": {
+  "rule": {
+   "k": 0,
+   "geometric": true,
+   "alert": 0.5,
+   "abstain_below": 0.81
+  },
+  "validation": {
+   "cancer": 21,
+   "cancer_free": 7,
+   "cancer_found": 1.0,
+   "cancer_found_95ci": [
+    1.0,
+    1.0
+   ],
+   "cancer_free_cleared": 1.0,
+   "cancer_free_cleared_95ci": [
+    1.0,
+    1.0
+   ],
+   "found_at_half": 1.0,
+   "cleared_at_half": 1.0,
+   "auc": 1.0,
+   "right_class": 0.9286,
+   "right_class_95ci": [
+    0.8214,
+    1.0
+   ],
+   "answered": 0.7143,
+   "right_when_answering": 0.95
+  },
+  "test": {
+   "scan": {
+    "one_image": {
+     "cancer": 167,
+     "cancer_free": 63,
+     "cancer_found": 0.9102,
+     "cancer_found_95ci": [
+      0.8683,
+      0.9461
+     ],
+     "cancer_free_cleared": 0.9524,
+     "cancer_free_cleared_95ci": [
+      0.8889,
+      1.0
+     ],
+     "found_at_half": 0.9102,
+     "cleared_at_half": 0.9524,
+     "auc": 0.9815,
+     "right_class": 0.8565,
+     "right_class_95ci": [
+      0.8087,
+      0.8957
+     ],
+     "answered": 1.0,
+     "right_when_answering": 0.8565
+    },
+    "together": {
+     "cancer": 15,
+     "cancer_free": 12,
+     "cancer_found": 0.8667,
+     "cancer_found_95ci": [
+      0.6667,
+      1.0
+     ],
+     "cancer_free_cleared": 1.0,
+     "cancer_free_cleared_95ci": [
+      1.0,
+      1.0
+     ],
+     "found_at_half": 0.8667,
+     "cleared_at_half": 1.0,
+     "auc": 1.0,
+     "right_class": 0.9259,
+     "right_class_95ci": [
+      0.8148,
+      1.0
+     ],
+     "answered": 0.8148,
+     "right_when_answering": 0.9545
+    },
+    "images_median": 10.0
+   }
+  }
+ }
+}

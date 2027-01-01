@@ -1,0 +1,31 @@
+{
+ "lung": {
+  "dataset": "Chest CT slices from Chennai, India (BIR lung dataset)",
+  "url": "https://www.kaggle.com/datasets/prashanthidiary/bir-lung-dataset",
+  "images": 327,
+  "removed_as_near_copies_of_ours": 0,
+  "accuracy": 0.5199,
+  "per_class": {
+   "Benign": {
+    "images": 117,
+    "correct": 0.0085
+   },
+   "Malignant": {
+    "images": 100,
+    "correct": 0.85
+   },
+   "Normal": {
+    "images": 110,
+    "correct": 0.7636
+   }
+  },
+  "answered": 0.581,
+  "accuracy_when_answered": 0.6053,
+  "gate_accepts": 0.9388,
+  "internal_test_accuracy": 0.8352,
+  "cancer_auc": 0.8363,
+  "sensitivity": 0.98,
+  "specificity": 0.4537,
+  "internal_cancer_auc": 0.9091
+ }
+}

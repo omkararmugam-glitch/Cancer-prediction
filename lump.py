@@ -43,6 +43,19 @@ def _norm(x):
     return ((x - 0.449) / 0.226).expand(-1, 3, -1, -1).contiguous(memory_format=torch.channels_last)
 
 
+def _logit(p):
+    return np.log(np.clip(p, 1e-3, 1 - 1e-3) / (1 - np.clip(p, 1e-3, 1 - 1e-3)))
+
+
+def _vote(nets, v):
+    """Average class probabilities of the small networks (one hidden layer) that weigh several opinions; fitted on validation patients."""
+    out = 0
+    for n in nets:
+        h = np.maximum(((v - n["mean"]) / n["scale"]) @ np.array(n["w"][0]) + n["b"][0], 0) @ np.array(n["w"][1]) + n["b"][1]
+        e = np.exp(h - h.max(-1, keepdims=True)); out = out + e / e.sum(-1, keepdims=True) / len(nets)
+    return out
+
+
 def _box(p, w, h):
     """Centre, size and peak probability of the strongest blob, in original pixels."""
     peak = float(p.max()); lab, n = ndimage.label(p >= 0.5 * peak)
@@ -140,13 +153,8 @@ class KidneyZoom:
 
     def blend(self, full, seen):
         """full: (..., 4) whole-slice probabilities in the order Cyst, Normal, Stone, Tumor; seen: the numbers from read."""
-        logit = lambda p: np.log(np.clip(p, 1e-3, 1 - 1e-3) / (1 - np.clip(p, 1e-3, 1 - 1e-3)))  # noqa: E731
         seen = np.broadcast_to(seen, (*full.shape[:-1], 6))
-        v = np.concatenate([logit(full), logit(seen[..., :4]), seen[..., 4:5], logit(seen[..., 5:])], -1); out = 0
-        for n in self.nets:
-            h = np.maximum(((v - n["mean"]) / n["scale"]) @ np.array(n["w"][0]) + n["b"][0], 0) @ np.array(n["w"][1]) + n["b"][1]
-            e = np.exp(h - h.max(-1, keepdims=True)); out = out + e / e.sum(-1, keepdims=True) / len(self.nets)
-        return out
+        return _vote(self.nets, np.concatenate([_logit(full), _logit(seen[..., :4]), seen[..., 4:5], _logit(seen[..., 5:])], -1))
 
 
 class DisplayRouter:
@@ -184,6 +192,95 @@ class DisplayRouter:
         return (self.net, self.tf) if seen[0] > 0.5 else None
 
 
+def lung_boxes(g):
+    """Centre and size (fractions of the side) of a square round each lung in a body-cropped grey slice. Each box is widened with the
+    mirror image of the other one, so that a tumour which hides part of a lung stays inside."""
+    a = np.asarray(Image.fromarray(g).resize((192, 192), Image.BILINEAR)).astype("float32")
+    h = np.bincount(a.astype("uint8").ravel(), minlength=256).astype(float); c, mu = h.cumsum(), (h * np.arange(256)).cumsum(); w = c / c[-1]
+    b = ndimage.binary_closing(a > np.argmax((mu[-1] / c[-1] * w - mu / c[-1]) ** 2 / (w * (1 - w) + 1e-9)), iterations=2)  # Otsu threshold
+    air = ndimage.binary_opening(ndimage.binary_fill_holes(b) & ~b, iterations=2); o = [None, None]
+    for side in (0, 1):
+        k = np.zeros_like(air); k[:, 96 * side:96 * side + 96] = air[:, 96 * side:96 * side + 96]
+        if k.sum() > 250:
+            y, x = np.where(k); y0, y1 = np.percentile(y, [1, 99]); x0, x1 = np.percentile(x, [1, 99]); o[side] = [x0, y0, x1, y1]
+    mirror = lambda q: [191 - q[2], q[1], 191 - q[0], q[3]]  # noqa: E731
+    if o[0] is None and o[1] is None:
+        o = [[18, 30, 94, 150], [97, 30, 173, 150]]
+    o = [mirror(o[1]) if o[0] is None else o[0], mirror(o[0]) if o[1] is None else o[1]]
+    both = [[min(p, q) if i < 2 else max(p, q) for i, (p, q) in enumerate(zip(s, mirror(r)))] for s, r in ((o[0], o[1]), (o[1], o[0]))]
+    return [((q[0] + q[2] + 1) / 384, (q[1] + q[3] + 1) / 384, min(0.72, max(0.3, 1.12 * max(q[2] - q[0], q[3] - q[1]) / 192))) for q in both]
+
+
+class LungZoom(DisplayRouter):
+    """Chest CT, third step: cut out each lung at full detail, so that a small tumour covers several times more pixels.
+
+    The zoom network (outline.OutlineNet with one map) says tumour yes/no for each lung and outlines it. Its opinion moves the cancer
+    probability only (average in log-odds, share chosen on validation, tools/outline_training/lzmix.py); benign vs normal stays with
+    the whole-slice networks, because the zoom network never learned that difference."""
+    VIEW = 0.92
+
+    def __init__(self, spec):
+        from outline import OutlineNet
+        super().__init__(spec); self.share = spec["share"]
+        self.zoom = OutlineNet(2, maps=1); self.zoom.load_state_dict(torch.load(MODELS / spec["zoom"], map_location="cpu")); self.zoom.eval().to(memory_format=torch.channels_last)
+
+    def _lungs(self, im, flip=True):
+        """Boxes, tumour probability and outline (128 x 128) of both lungs."""
+        from common import BodyCrop
+        g = np.asarray(BodyCrop()(im.convert("RGB")).convert("L")); s = g.shape[0]; boxes = lung_boxes(g); crops = []
+        for cx, cy, d in boxes:
+            r = d * s / 2
+            crops.append(np.asarray(Image.fromarray(g).crop((round(cx * s - r), round(cy * s - r), round(cx * s + r), round(cy * s + r))).resize((300, 300), Image.BICUBIC)))
+        x = torch.from_numpy(np.stack(crops))[:, None].float() / 255; th = torch.tensor([[self.VIEW, 0, 0], [0, self.VIEW, 0]]).expand(2, -1, -1)
+        x = F.grid_sample(x, F.affine_grid(th, (2, 1, 256, 256), align_corners=False), align_corners=False); p = m = 0; views = (x, x.flip(3)) if flip else (x,)
+        for k, v in enumerate(views):
+            o, c = self.zoom.raw(_norm(v)); o = o.sigmoid()
+            p = p + c.softmax(1)[:, 1] / len(views); m = m + (o.flip(3) if k else o)[:, 0] / len(views)
+        return boxes, p.numpy(), m.numpy()
+
+    @torch.no_grad()
+    def read(self, imgs):
+        """The router's four numbers plus the tumour probability of the more suspicious lung; no boxes."""
+        return np.c_[super().read(imgs)[0], [self._lungs(im)[1].max() for im in imgs]], None
+
+    def blend(self, full, seen):
+        """full: (..., 3) whole-slice probabilities in the order Benign, Malignant, Normal."""
+        q = super().blend(full, seen[..., :4]); r = 1 / (1 + np.exp(-((1 - self.share) * _logit(q[..., 1]) + self.share * _logit(seen[..., 4]))))
+        rest = q[..., [0, 2]] / np.maximum(q[..., [0, 2]].sum(-1, keepdims=True), 1e-12) * (1 - r)[..., None]
+        return np.stack([rest[..., 0], r, rest[..., 1]], -1)
+
+    @torch.no_grad()
+    def spots(self, im, seen, whole):
+        """Tumour map for the app: the whole-slice map, with the detailed outline of each lung laid over it where the zoom network sees tumour."""
+        boxes, p, m = self._lungs(im); n = whole.shape[0]; out = whole.copy()
+        for (cx, cy, d), q, o in zip(boxes, p, m):
+            r = max(2, round(self.VIEW * d * n)); a = np.asarray(Image.fromarray((o * q).astype("float32")).resize((r, r), Image.BILINEAR)); x0, y0 = round(cx * n - r / 2), round(cy * n - r / 2)
+            xa, xb, ya, yb = max(0, x0), min(n, x0 + r), max(0, y0), min(n, y0 + r)
+            out[ya:yb, xa:xb] = np.maximum(out[ya:yb, xa:xb], a[ya - y0:yb - y0, xa - x0:xb - x0])
+        return out
+
+
+class TissuePair:
+    """Lung tissue: a pathology network (Kaiko ViT-S/8, frozen, plus our linear head) votes next to the module's own network.
+
+    The share of its vote was chosen on validation tiles (tools/tissue_second_network.py). Weights: licenses/KAIKO_LICENSE.txt."""
+
+    def __init__(self, spec):
+        d = torch.load(MODELS / spec["file"], map_location="cpu"); self.share = spec["share"]
+        self.net = timm.create_model(spec["arch"], num_classes=0); self.net.load_state_dict({k: v.float() for k, v in d["net"].items()}); self.net.eval()
+        self.mean, self.scale, self.coef, self.intercept = (d[k] for k in ("mean", "scale", "coef", "intercept"))
+
+    @torch.no_grad()
+    def read(self, imgs):
+        """The second network's class probabilities; no boxes."""
+        x = torch.from_numpy(np.stack([np.asarray(im.convert("RGB").resize((224, 224), Image.BICUBIC)) for im in imgs])).permute(0, 3, 1, 2)
+        t = self.net.forward_features((x.float() / 255 - 0.5) / 0.5); f = torch.cat([t[:, 0], t[:, 1:].mean(1)], 1)
+        return ((f - self.mean) / self.scale @ self.coef.T + self.intercept).softmax(1).numpy(), None
+
+    def blend(self, full, seen):
+        return (1 - self.share) * full + self.share * seen
+
+
 def second_look(spec):
     """The second step named in a module's json under "zoom"."""
-    return {"kidney": KidneyZoom, "lung": DisplayRouter}.get(spec.get("kind"), Zoom)(spec)
+    return {"kidney": KidneyZoom, "lung": DisplayRouter, "lungzoom": LungZoom, "tissue": TissuePair}.get(spec.get("kind"), Zoom)(spec)

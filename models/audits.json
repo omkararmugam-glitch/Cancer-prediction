@@ -50,7 +50,7 @@
  "lung": {
   "shortcut": {
    "probe_balanced_accuracy": 0.6488,
-   "model_balanced_accuracy": 0.8016,
+   "model_balanced_accuracy": 0.762,
    "chance": 0.3333,
    "top_features": [
     "is_png",
@@ -85,7 +85,7 @@
  "lung_histo": {
   "shortcut": {
    "probe_balanced_accuracy": 0.7714,
-   "model_balanced_accuracy": 0.8921,
+   "model_balanced_accuracy": 0.9029,
    "chance": 0.3333,
    "top_features": [
     "is_png",

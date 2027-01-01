@@ -2,7 +2,7 @@
 
 Run:  streamlit run app.py
 """
-import io, json
+import hashlib, io, json
 import altair as alt
 import numpy as np
 import pandas as pd
@@ -90,18 +90,47 @@ def predict(members, img, tta):
     return torch.stack(probs).numpy()
 
 
+@st.cache_data(show_spinner=False, max_entries=600)
+def read_image(key, digest, _img, tta, check):
+    """Everything the networks say about one image: the wrong-image check, each member's probabilities and the second look.
+    Cached by image content, so a click elsewhere in the app does not read a whole scan again."""
+    g = gate() if check else None
+    chk = g.check(_img) if g is not None else None
+    if chk and (chk["unfamiliar"] or chk["module"] != key and chk["module_prob"] >= 0.8):
+        return {"refused": chk}
+    mp, seen, box = predict(load(key)[0], _img, tta), None, None
+    zoom = zoom_reader(key)
+    if zoom is not None:
+        seen, boxes = zoom.read([_img]); mp = zoom.blend(mp, seen[0]); seen = seen[0]
+        box = boxes[0] if boxes else None
+    return {"refused": None, "members": mp, "seen": seen, "box": box}
+
+
+def heatmap(key, img, i, seen):
+    """Picture, caption and the network it came from: a tumour map for lung and kidney CT, Grad-CAM for the rest."""
+    zoom = zoom_reader(key); classes = load(key)[1]["classes"]
+    other = zoom.view(seen) if hasattr(zoom, "view") else None  # lung CT: the network that handled this display setting
+    net, tf = other or load(key)[0][0]
+    x = tf(img).unsqueeze(0)
+    shown = np.array(tf.transforms[0](img) if isinstance(tf.transforms[0], BodyCrop) else img)  # the view the model saw
+    if hasattr(net, "outline"):
+        spot = zoom.spots(img, seen, net.outline(x)[0]) if hasattr(zoom, "spots") else net.outline(x)[0]
+        return overlay(shown, spot), f"Where the model sees tumour (strongest spot {float(spot.max()):.0%})", (net, tf)
+    return overlay(shown, gradcam(net, x, i)), f"Grad-CAM for “{classes[i]}”", (net, tf)
+
+
 # ---------------------------------------------------------------- charts
 def prob_chart(classes, probs, pred):
     df = pd.DataFrame({"Class": classes, "Probability": probs, "Predicted": [c == pred for c in classes]})
     base = alt.Chart(df).encode(
-        y=alt.Y("Class:N", sort="-x", title=None),
+        y=alt.Y("Class:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False)),
         x=alt.X("Probability:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", grid=False), title=None),
         tooltip=[alt.Tooltip("Class:N"), alt.Tooltip("Probability:Q", format=".1%")],
     )
     bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
         color=alt.condition("datum.Predicted", alt.value(BLUE), alt.value(GRAY)))
     text = base.mark_text(align="left", dx=4).encode(text=alt.Text("Probability:Q", format=".1%"))
-    return (bars + text).properties(height=34 * len(classes))
+    return (bars + text).properties(height=34 * len(classes) + 36)
 
 
 def confusion_chart(classes, cm):
@@ -143,6 +172,11 @@ def line_chart(df, x, y, color, x_title, y_title, diagonal=False):
     return base.properties(height=240)
 
 
+def kind(m):
+    """Name of the image type inside a sentence, e.g. "chest CT slice"."""
+    return " ".join(w if w.isupper() else w.lower() for w in m["modality"].split())
+
+
 def pct(v):
     return "–" if v is None else f"{v:.1%}"
 
@@ -178,7 +212,7 @@ def performance_extras():
                                     "Sensitivity": pct(v["sensitivity"]), "Specificity": pct(v["specificity"])}
                                    for k, v in meta["test_by_source"].items()]), hide_index=True, width="stretch")
     for fresh in (report("external_fresh.json").get(key), report("external_fresh2.json").get(key), report("external_fresh3.json").get(key),
-                  report("external_fresh4.json").get(key), report("external_fresh5.json").get(key)):
+                  report("external_fresh4.json").get(key), report("external_fresh5.json").get(key), report("external_fresh6.json").get(key)):
         if not fresh:
             continue
         st.divider(); st.subheader("🌍 Stress test: a hospital it has never seen")
@@ -191,6 +225,29 @@ def performance_extras():
         c[3].metric("Passed the wrong-image check", pct(fresh["gate_accepts"]))
         st.dataframe(pd.DataFrame([{"Class": k, "Images": v["images"], "Correct": pct(v["correct"])}
                                    for k, v in fresh["per_class"].items()]), hide_index=True, width="stretch")
+    pat = report("patients.json").get(key)
+    if pat and pat["test"]["scan"]["together"]["right_class"] is not None:
+        st.divider(); st.subheader("👥 Several images of one patient")
+        st.caption("Held-out test patients. “One image” scores each picture on its own; “together” gives one answer per patient with the "
+                   "app's *These images are one patient* switch. The combining rule and its alert level were chosen on validation patients."
+                   + (" Cancer-free CT scans are partly the tumour-free slices of patients whose tumour lies elsewhere in the scan, because the "
+                      "hospital collections hold few healthy people." if key in ("lung", "kidney") else ""))
+        names = {"scan": "Whole scan (6 slices or more)" if key in ("lung", "kidney") else "All images of the patient", "few": "3 to 5 slices"}
+        st.dataframe(pd.DataFrame([{"Set": names[n], "Read": {"one_image": "One image", "together": "Together"}[w], "With cancer": v[w]["cancer"],
+                                    "Cancer found": pct(v[w]["cancer_found"]), "Cancer-free": v[w]["cancer_free"],
+                                    "Cancer-free cleared": pct(v[w]["cancer_free_cleared"]), "Cancer AUC": "–" if v[w]["auc"] is None else f"{v[w]['auc']:.3f}", "Right class": pct(v[w]["right_class"])}
+                                   for n in names if n in pat["test"] for v in [pat["test"][n]] for w in ("one_image", "together")]),
+                     hide_index=True, width="stretch")
+    qs = meta.get("questions")
+    if qs:
+        st.divider(); st.subheader("🙋 Photo plus the patient's answers")
+        st.caption("PAD-UFES phone photos (Brazil), held-out patients. Spots that were never biopsied were judged benign by a doctor's eye only, "
+                   "so the biopsy-confirmed row is the stricter test.")
+        st.dataframe(pd.DataFrame([{"Photos": {"all": "All", "biopsy_confirmed": "Biopsy-confirmed only"}[g], "Number": qs["test"][g]["patients_photos"],
+                                    "Read": {"photo": "Photo alone", "photo_and_answers": "Photo + answers"}[w], "Accuracy": pct(qs["test"][g][w]["accuracy"]),
+                                    "Cancer AUC": f"{qs['test'][g][w]['auc']:.3f}", "Cancer found": pct(qs["test"][g][w]["cancer_found"]),
+                                    "Benign cleared": pct(qs["test"][g][w]["cancer_free_cleared"])}
+                                   for g in ("all", "biopsy_confirmed") for w in ("photo", "photo_and_answers")]), hide_index=True, width="stretch")
     cal = meta.get("calibration")
     if cal:
         st.divider(); st.subheader("🎯 Calibration and “not sure” answers")
@@ -398,14 +455,179 @@ def read_upload(f):
         raise ValueError("not a supported image, or the file is damaged") from e
 
 
+def refusal(chk):
+    """(icon, text) when the wrong-image check turns an image down."""
+    other = MODULES[chk["module"]]
+    if chk["unfamiliar"]:
+        return "🚫", (f"**This doesn't look like a {kind(mod)}.** It is unlike every image the models were trained on, so any "
+                      "answer would be a guess. Please upload the original scan or photo.")
+    return "🔀", (f"**This looks like a {kind(other)}, not a {kind(mod)}** ({chk['module_prob']:.0%} sure). "
+                  f"Switch to {other['icon']} *{other['title']}* in the sidebar.")
+
+
+def verdict(probs, risk, limit, unsure, why):
+    """The coloured alert, the predicted class and the probability chart."""
+    i = int(probs.argmax()); pred = classes[i]
+    if risk >= limit:
+        st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
+    else:
+        st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
+    if unsure:
+        st.metric("Predicted class", "Not sure", f"leaning {pred}, {probs[i]:.1%}", delta_color="off")
+        st.warning(f"**The model is not sure** because {why}. Answering only above this cut-off "
+                   "makes far fewer mistakes on held-out images. Treat this as needing expert review.", icon="🤔")
+    else:
+        st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence (calibrated)", delta_color="off")
+    st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
+
+
+def similar_cases(net, img):
+    cs = cases(key)
+    if cs is None:
+        return []
+    near = cs.nearest(trust.Cases.embed(*net, img))
+    with st.expander("🗂️ Most similar training cases", expanded=False):
+        for col, (thumb, lab, sim) in zip(st.columns(len(near)), near):
+            col.image(thumb, caption=f"{classes[lab]} · similarity {sim:.2f}", width="stretch")
+        st.caption("⚠️ Almost identical to a training image: the model may simply recognise it, so its answer here says little."
+                   if near and near[0][2] >= 0.98 else
+                   "Confirmed training images that the model considers closest to this one, with their true labels.")
+    return near
+
+
+def finish(n, name, img, cam_img, near, probs, risk, limit, unsure, why, note=None):
+    """Explanation, PDF report and the memory used by the assistant tab."""
+    i = int(probs.argmax()); pred = classes[i]
+    show_explanation(pred, n, probs[i], unsure)
+    try:
+        pdf = report_pdf.build(
+            module_title=mod["title"], modality=mod["modality"], image_name=name, image=img, cam=cam_img,
+            classes=classes, probs=[float(x) for x in probs], pred=pred, unsure=unsure, why=why, risk=risk,
+            threshold=limit, positive=positive, sections=kb.explain(key, pred),
+            cases=[(t, classes[lab], sim) for t, lab, sim in near], meta=meta, note=note)
+        st.download_button("📄 Download PDF report", pdf, file_name=f"oncovision_{key}_{n + 1}.pdf",
+                           mime="application/pdf", key=f"pdf_{key}_{n}_{name}")
+    except Exception as e:  # never let the report break the analysis itself
+        st.caption(f"PDF report unavailable ({type(e).__name__}).")
+    st.session_state[f"last_pred_{key}"] = pred
+    st.session_state[f"last_detail_{key}"] = f"{pred} ({probs[i]:.0%} calibrated confidence{'; the model is NOT SURE' if unsure else ''})"
+
+
+def ask_patient(spec):
+    """Skin: optional questions. Returns the answers, or None when the person leaves them out."""
+    with st.expander("🙋 Optional: answer a few questions about the spot (phone or close-up photos)"):
+        st.caption("Tested on phone photos only. Leave this off for dermoscope images, or if you don't know the answers.")
+        if not st.toggle("Use my answers", key=f"ask_{key}"):
+            return None
+        cols = st.columns(3); out = {}
+        for j, (q, text) in enumerate(spec["ask"].items()):
+            out[q] = cols[j % 3].checkbox(f"It {text}", key=f"q_{key}_{q}")
+        cols = st.columns(2)
+        out["age"] = cols[0].number_input("Age (optional)", 0, 120, None, key=f"q_{key}_age")
+        site = cols[1].selectbox("Where is it? (optional)", ["Not given"] + [g.capitalize() for g in spec["site"]], key=f"q_{key}_site")
+        out["site"] = None if site == "Not given" else site.upper()
+    return out
+
+
+def show_one(name, img, n, answers):
+    """One image on its own. Returns its row of the batch table."""
+    st.divider(); st.markdown(f"#### {name}")
+    res = read_image(key, hashlib.md5(img.tobytes()).hexdigest(), img, tta, check_input)
+    if res["refused"]:
+        a, b = st.columns([1, 2.2]); a.image(img, caption="Input", width="stretch")
+        icon, text = refusal(res["refused"]); b.error(text, icon=icon)
+        b.caption("You can turn this check off in the sidebar (Wrong-image check) if you are sure the image is right.")
+        return {"Image": name, "Prediction": "Refused: wrong image type", "Confidence": None, "Cancer probability": None, "Flag": "🚫 Not analysed"}
+    probs, unsure, why = trust.decide(res["members"], meta); alone = probs; note = None
+    if answers is not None:
+        probs = trust.with_answers(probs, answers, meta["questions"]); cut = meta["calibration"]["abstain_below"]
+        unsure = bool(probs.max() < cut); why = f"confidence {probs.max():.0%} is below the {cut:.0%} cut-off" if unsure else ""
+        note = f"Photo plus the patient's answers. The photo alone gave a cancer probability of {alone[1]:.1%}."
+    i = int(probs.argmax()); pred = classes[i]; risk = float(sum(probs[classes.index(c)] for c in positive))
+    a, b, c = st.columns([1, 1, 1.2]); a.image(img, caption="Input", width="stretch")
+    cam_img, text, net = heatmap(key, img, i, res["seen"]) if show_cam else (None, "", members[0])
+    if show_cam:
+        b.image(cam_img, caption=text, width="stretch")
+    box = res["box"]
+    if box is not None and pred != "Normal" and box[3] >= 0.5:
+        cx, cy, r = box[0], box[1], 0.7 * box[2]
+        b.image(img.crop((max(0, round(cx - r)), max(0, round(cy - r)), min(img.width, round(cx + r)), min(img.height, round(cy + r)))),
+                caption="Lump the model found and zoomed in on. If this is the wrong spot, don't trust the answer.", width="stretch")
+    with c:
+        verdict(probs, risk, thresh, unsure, why)
+        if note:
+            st.caption(note)
+            if alone[1] >= thresh > risk:
+                st.warning("**The photo alone looked suspicious**, and the answers lowered the result. Some skin cancers cause no symptoms, "
+                           "so still show this spot to a doctor.", icon="👩‍⚕️")
+        if min(img.size) < 64:
+            st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
+    finish(n, name, img, cam_img, similar_cases(net, img), probs, risk, thresh, unsure, why, note)
+    return {"Image": name, "Prediction": f"Not sure (leaning {pred})" if unsure else pred, "Confidence": probs[i], "Cancer probability": risk,
+            "Flag": "⚠️ Suspicious" if risk >= thresh else "✅ Not flagged"}
+
+
+def show_patient(images, pat):
+    """All images belong to one patient: one combined answer, the slices behind it, and a table of every image."""
+    rule, ct = pat["rule"], "scan_from" in pat["rule"]; pos = [classes.index(c) for c in positive]
+    bar = st.progress(0.0, text="Reading the images…"); reads = []
+    for n, (name, img) in enumerate(images):
+        reads.append(read_image(key, hashlib.md5(img.tobytes()).hexdigest(), img, tta, check_input))
+        bar.progress((n + 1) / len(images), text=f"Reading the images… {n + 1} of {len(images)}")
+    bar.empty()
+    ok = [j for j, r in enumerate(reads) if not r["refused"]]
+    rows = [{"Image": name, "Prediction": "Refused: wrong image type", "Confidence": None, "Cancer probability": None, "Used": "🚫 Left out"} for name, _ in images]
+    if len(ok) < len(images):
+        st.warning(f"{len(images) - len(ok)} of {len(images)} images don't look like a {kind(mod)} and were left out.", icon="🚫")
+    if not ok:
+        st.error(refusal(reads[0]["refused"])[1], icon="🚫"); return
+    P = np.array([trust.decide(reads[j]["members"], meta)[0] for j in ok]); each = P[:, pos].sum(1)
+    probs, unsure, why = trust.decide_patient(P, rule, pos) if len(ok) > 1 else trust.decide(reads[ok[0]]["members"], meta)
+    risk = float(probs[pos].sum()); order = np.argsort(-each); few = ct and len(ok) < rule["scan_from"]
+    limit = thresh if thresh != float(meta.get("threshold", 0.5)) else rule["alert"]  # its own level, chosen on validation patients; a moved slider wins
+    st.divider(); st.markdown(f"#### One answer from {len(ok)} images")
+    if few:
+        st.warning(f"**Only {len(ok)} slices.** In our tests 2 to 5 slices were no more accurate than one. Add more: {rule['scan_from']} to 20 slices "
+                   "spread over the whole organ work best.", icon="➕")
+    a, b = st.columns([2, 1.2]); cams = {}
+    with a:
+        st.markdown("**Most suspicious images**" if risk >= limit else "**Images closest to suspicious**")
+        for col, j in zip(st.columns(min(3, len(ok))), order[:3]):
+            name, img = images[ok[j]]; top = pos[int(P[j][pos].argmax())] if risk >= limit else int(P[j].argmax())
+            cams[j] = heatmap(key, img, top, reads[ok[j]]["seen"]) if show_cam else (None, "", members[0])
+            col.image(cams[j][0] if show_cam else img, caption=f"{name}: cancer probability {each[j]:.0%}", width="stretch")
+        t = pat["test"]["few" if few else "scan"]["together"]
+        if t["cancer_found"] is not None and t["cancer_free_cleared"] is not None:
+            st.caption(f"How good is this? On held-out patients, reading {'3 to 5 slices' if few else 'all images'} together found {t['cancer_found']:.0%} of "
+                       f"{t['cancer']} {'sets' if few else 'patients'} with cancer and cleared {t['cancer_free_cleared']:.0%} of {t['cancer_free']} without.")
+    with b:
+        verdict(probs, risk, limit, unsure, why)
+    for j, q in zip(ok, P):
+        rows[j] = {"Image": images[j][0], "Prediction": classes[int(q.argmax())], "Confidence": float(q.max()), "Cancer probability": float(q[pos].sum()), "Used": "✅"}
+    with st.expander(f"📋 Every image on its own ({len(images)})"):
+        table(rows, f"{key}_one_patient.csv")
+    name, img = images[ok[order[0]]]; cam_img, _, net = cams[order[0]]
+    finish(0, f"{len(ok)} images of one patient; shown: {name}", img, cam_img, similar_cases(net, img), probs, risk, limit, unsure, why,
+           f"One answer from {len(ok)} images of the same patient. The picture shown is the most suspicious one.")
+
+
+def table(rows, filename):
+    df = pd.DataFrame(rows)
+    st.dataframe(df, hide_index=True, width="stretch", column_config={  # refused images have no scores
+        "Confidence": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
+        "Cancer probability": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1)})
+    st.download_button("Download CSV", df.to_csv(index=False), filename, "text/csv")
+
+
 with tab_an:
     st.subheader("📤 Upload an image")
-    source = st.radio("Image source", ["Upload files", "Camera", "Sample image"], horizontal=True,
+    sample_patients = sorted(p for p in (ROOT / "samples" / "patients").glob(f"{key}_*") if p.is_dir())
+    source = st.radio("Image source", ["Upload files", "Camera", "Sample image"] + ["Sample patient"] * bool(sample_patients), horizontal=True,
                       key=f"src_{key}", label_visibility="collapsed")
-    images = []
+    images, together = [], False; pat = report("patients.json").get(key)
     if source == "Upload files":
         files = st.file_uploader(
-            f"Drag and drop one or more {mod['modality'].lower()} images (JPG, PNG, BMP, TIFF or DICOM)",
+            f"Drag and drop one or more {kind(mod)} images (JPG, PNG, BMP, TIFF or DICOM)",
             type=["jpg", "jpeg", "png", "bmp", "tif", "tiff", "webp", "dcm"],
             accept_multiple_files=True, key=f"up_{key}")
         for f in files or []:
@@ -413,119 +635,41 @@ with tab_an:
                 images.append((f.name, read_upload(f)))
             except Exception as e:  # unreadable or corrupt file
                 st.error(f"Could not read **{f.name}**: {e}.")
+        if pat:
+            what = {"skin": "photos of one spot", "oral": "photos of one spot"}.get(key, "images of one patient")
+            together = st.toggle(f"👥 These are all {what}", key=f"one_{key}",
+                                 help="Gives one answer from all the images together instead of one answer per image. "
+                                      "Don't use it for images of different people.")
+            if together and len(images) < 2:
+                st.caption("Add at least two images to read them together." if key not in ("lung", "kidney") else
+                           "Add the slices of the scan: 6 to 20, spread over the whole organ.")
+            elif not images:
+                st.caption("A tumour shows on a few slices only. For a CT scan, upload 6 to 20 slices and switch this on: one answer for the whole "
+                           "scan is clearly more reliable than one slice." if key in ("lung", "kidney") else
+                           "Have several images? Switch this on to get one combined answer.")
     elif source == "Camera":
         shot = st.camera_input("Take a photo", key=f"cam_{key}")
         if shot:
             images.append(("camera photo", to_rgb(Image.open(shot))))
+    elif source == "Sample patient":
+        pick = st.selectbox("Held-out test patient (never seen in training)", [p.name.split("_", 1)[1].replace("_", " ") for p in sample_patients], key=f"sp_{key}")
+        folder = next(p for p in sample_patients if p.name == f"{key}_{pick.replace(' ', '_')}"); together = True
+        images = [(f.name, Image.open(f).convert("RGB")) for f in sorted(folder.iterdir())]
     else:
         samples = sorted((ROOT / "samples" / key).glob("*"))
         pick = st.selectbox("Held-out test image (never seen in training)", [p.name for p in samples], key=f"s_{key}")
         if pick:
             images.append((f"sample: {pick}", Image.open(ROOT / "samples" / key / pick).convert("RGB")))
     if not images:
-        st.info(f"Upload a {mod['modality'].lower()} to get a prediction. The model expects the same kind of image it was trained on.")
+        st.info(f"Upload a {kind(mod)} to get a prediction. The model expects the same kind of image it was trained on.")
+    answers = ask_patient(meta["questions"]) if images and meta.get("questions") and not (together and len(images) > 1) else None
 
-    summary = []
-    g = gate() if check_input else None
-    for name, img in images:
-        st.divider()
-        st.markdown(f"#### {name}")
-        if g is not None:
-            chk = g.check(img)
-            if chk["unfamiliar"] or chk["module"] != key and chk["module_prob"] >= 0.8:
-                other = MODULES[chk["module"]]
-                a, b = st.columns([1, 2.2])
-                a.image(img, caption="Input", width="stretch")
-                if chk["unfamiliar"]:
-                    b.error(f"**This doesn't look like a {mod['modality'].lower()}.** It is unlike every image the "
-                            f"models were trained on, so any answer would be a guess. Please upload the original scan or photo.",
-                            icon="🚫")
-                else:
-                    b.error(f"**This looks like a {other['modality'].lower()}, not a {mod['modality'].lower()}** "
-                            f"({chk['module_prob']:.0%} sure). Switch to {other['icon']} *{other['title']}* in the sidebar.",
-                            icon="🔀")
-                b.caption("You can turn this check off in the sidebar (Wrong-image check) if you are sure the image is right.")
-                summary.append({"Image": name, "Prediction": "Refused: wrong image type", "Confidence": None,
-                                "Cancer probability": None, "Flag": "🚫 Not analysed"})
-                continue
-        member_probs = predict(members, img, tta)
-        zoom = zoom_reader(key); lump_view = None
-        if zoom is not None:
-            mal, boxes = zoom.read([img]); member_probs = zoom.blend(member_probs, mal[0])
-            lump_view = boxes[0] if boxes else None
-            other = zoom.view(mal[0]) if hasattr(zoom, "view") else None  # lung CT: the network that handled this display setting
-        probs, unsure, why = trust.decide(member_probs, meta)
-        i = int(probs.argmax()); pred = classes[i]
-        risk = float(sum(probs[classes.index(c)] for c in positive))
-        flagged = risk >= thresh
-        summary.append({"Image": name, "Prediction": f"Not sure (leaning {pred})" if unsure else pred,
-                        "Confidence": probs[i], "Cancer probability": risk,
-                        "Flag": "⚠️ Suspicious" if flagged else "✅ Not flagged"})
-
-        a, b, c = st.columns([1, 1, 1.2])
-        a.image(img, caption="Input", width="stretch")
-        cam_model, cam_tf = (other if zoom is not None and other else members[0])
-        cam_img = None
-        if show_cam:
-            x = cam_tf(img).unsqueeze(0)
-            shown = cam_tf.transforms[0](img) if isinstance(cam_tf.transforms[0], BodyCrop) else img  # the view the model saw
-            if hasattr(cam_model, "outline"):  # lung and kidney CT: where the network sees tumour
-                spot = cam_model.outline(x)[0]; found = float(spot.max())
-                cam_img = overlay(np.array(shown), spot)
-                b.image(cam_img, caption=f"Where the model sees tumour (strongest spot {found:.0%})", width="stretch")
-            else:
-                cam_img = overlay(np.array(shown), gradcam(cam_model, x, i))
-                b.image(cam_img, caption=f"Grad-CAM for “{pred}”", width="stretch")
-        if lump_view is not None and pred != "Normal" and lump_view[3] >= 0.5:
-            cx, cy, s, _ = lump_view; r = 0.7 * s
-            b.image(img.crop((max(0, round(cx - r)), max(0, round(cy - r)), min(img.width, round(cx + r)), min(img.height, round(cy + r)))),
-                    caption="Lump the model found and zoomed in on. If this is the wrong spot, don't trust the answer.", width="stretch")
-        with c:
-            if flagged:
-                st.error(f"**Suspicious for cancer** — {risk:.1%} combined probability of {', '.join(positive)}", icon="⚠️")
-            else:
-                st.success(f"**Not flagged** — cancer probability {risk:.1%}", icon="✅")
-            if unsure:
-                st.metric("Predicted class", "Not sure", f"leaning {pred}, {probs[i]:.1%}", delta_color="off")
-                st.warning(f"**The model is not sure** because {why}. Answering only above this cut-off "
-                           "makes far fewer mistakes on held-out images. Treat this image as needing expert review.", icon="🤔")
-            else:
-                st.metric("Predicted class", pred, f"{probs[i]:.1%} confidence (calibrated)", delta_color="off")
-            if min(img.size) < 64:
-                st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
-            st.altair_chart(prob_chart(classes, probs, pred), width="stretch")
-        cs = cases(key)
-        near = cs.nearest(trust.Cases.embed(cam_model, cam_tf, img)) if cs is not None else []
-        if cs is not None:
-            with st.expander("🗂️ Most similar training cases", expanded=False):
-                cols = st.columns(len(near))
-                for col, (thumb, lab, sim) in zip(cols, near):
-                    col.image(thumb, caption=f"{classes[lab]} · similarity {sim:.2f}", width="stretch")
-                if near and near[0][2] >= 0.98:
-                    st.caption("⚠️ Almost identical to a training image: the model may simply recognise it, so its answer here says little.")
-                else:
-                    st.caption("Confirmed training images that the model considers closest to this one, with their true labels.")
-        show_explanation(pred, len(summary) - 1, probs[i], unsure)
-        try:
-            pdf = report_pdf.build(
-                module_title=mod["title"], modality=mod["modality"], image_name=name, image=img, cam=cam_img,
-                classes=classes, probs=[float(x) for x in probs], pred=pred, unsure=unsure, why=why, risk=risk,
-                threshold=thresh, positive=positive, sections=kb.explain(key, pred),
-                cases=[(t, classes[lab], sim) for t, lab, sim in near], meta=meta)
-            st.download_button("📄 Download PDF report", pdf, file_name=f"oncovision_{key}_{len(summary)}.pdf",
-                               mime="application/pdf", key=f"pdf_{key}_{len(summary)}_{name}")
-        except Exception as e:  # never let the report break the analysis itself
-            st.caption(f"PDF report unavailable ({type(e).__name__}).")
-        st.session_state[f"last_pred_{key}"] = pred
-        st.session_state[f"last_detail_{key}"] = f"{pred} ({probs[i]:.0%} calibrated confidence{'; the model is NOT SURE' if unsure else ''})"
-
-    if len(summary) > 1:
-        st.divider(); st.subheader("Batch summary")
-        df = pd.DataFrame(summary)
-        st.dataframe(df, hide_index=True, width="stretch", column_config={  # refused images have no scores
-            "Confidence": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
-            "Cancer probability": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1)})
-        st.download_button("Download CSV", df.to_csv(index=False), f"{key}_predictions.csv", "text/csv")
+    if together and pat and len(images) > 1:
+        show_patient(images, pat)
+    else:
+        summary = [show_one(name, img, n, answers) for n, (name, img) in enumerate(images)]
+        if len(summary) > 1:
+            st.divider(); st.subheader("Batch summary"); table(summary, f"{key}_predictions.csv")
 
 with tab_chat:
     last = st.session_state.get(f"last_pred_{key}")
@@ -612,11 +756,12 @@ with tab_about:
 
 **How it works**
 1. A wrong-image check (a frozen ImageNet EfficientNet-B0 plus a distance test) refuses images unlike any training image and points to the right module.
-2. The image is resized and normalised; an EfficientNet (B0, or a B0 + B2 ensemble) outputs a probability per class.
-3. The probabilities are calibrated with temperature scaling, so "80% confident" means right about 80% of the time on validation images.
-4. When confidence is below a cut-off chosen on validation images, or the ensemble disagrees, the app says **not sure** instead of guessing.
-5. The cancer classes are summed into a *cancer probability* and compared with the alert threshold.
-6. Grad-CAM shows where the network looked, and the closest confirmed training cases are shown for comparison.
+2. The image is resized and normalised; one or more EfficientNet networks output a probability per class. Breast, kidney and lung CT also get a second look: the lump, each kidney or each lung is cut out and judged at full detail. Lung tissue gets a second opinion from a pathology network.
+3. With several images of one patient, the app can give one combined answer: it looks at the most suspicious slices and at the scan as a whole.
+4. The probabilities are calibrated with temperature scaling, so "80% confident" means right about 80% of the time on validation images.
+5. When confidence is below a cut-off chosen on validation images, or the networks of a module disagree, the app says **not sure** instead of guessing.
+6. The cancer classes are summed into a *cancer probability* and compared with the alert threshold.
+7. A heatmap shows where the network looked, and the closest confirmed training cases are shown for comparison.
 
 **How it was tested**
 - Images were grouped into near-copies (same scan, patient or tissue tile) and split 80/10/10 **by group**, so no
@@ -632,6 +777,7 @@ with tab_about:
   images may still cross the split.
 - On lung CT and skin, simple image statistics (file size, brightness, colour) already predict the class well: the
   datasets contain shortcuts that a CNN can also exploit. See *Sanity checks* in the performance tab.
-- Small test sets (lung CT, breast, oral) make single scores swing widely; see the confidence intervals and the
+- The second network for lung tissue (Kaiko ViT-S/8 by Kaiko.ai) is licensed for non-commercial use only.
+- Small test sets (breast, oral) make single scores swing widely; see the confidence intervals and the
   5-fold cross-validation in the README.
 """)

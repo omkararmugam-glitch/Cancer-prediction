@@ -526,5 +526,95 @@
     "accuracy": 1.0
    }
   ]
+ },
+ "questions": {
+  "ask": {
+   "itch": "itches",
+   "grew": "has grown",
+   "hurt": "hurts",
+   "changed": "has changed",
+   "bleed": "has bled",
+   "elevation": "is raised above the skin"
+  },
+  "yes": {
+   "itch": 0.1931,
+   "grew": 0.1707,
+   "hurt": -0.1575,
+   "changed": 0.5297,
+   "bleed": 1.545,
+   "elevation": 1.1174
+  },
+  "age": 1.0812,
+  "mean_age": 60.4,
+  "site": {
+   "ABDOMEN": -0.1429,
+   "ARM": -0.2799,
+   "BACK": 0.375,
+   "CHEST": 0.6245,
+   "EAR": 0.1116,
+   "FACE": 0.6382,
+   "FOOT": -0.8956,
+   "FOREARM": -0.8494,
+   "HAND": -0.1746,
+   "LIP": 0.0398,
+   "NECK": 0.2795,
+   "NOSE": 0.7987,
+   "SCALP": -0.658,
+   "THIGH": -0.0872
+  },
+  "mean_site": 0.1547,
+  "intercept": -1.3699,
+  "mix": {
+   "photo": 1.1399,
+   "answers": 0.827,
+   "intercept": -1.5232
+  },
+  "test": {
+   "all": {
+    "patients_photos": 229,
+    "photo": {
+     "accuracy": 0.7817,
+     "auc": 0.8813,
+     "cancer_found": 0.931,
+     "cancer_free_cleared": 0.6901
+    },
+    "photo_and_answers": {
+     "accuracy": 0.8297,
+     "auc": 0.925,
+     "cancer_found": 0.908,
+     "cancer_free_cleared": 0.7817
+    }
+   },
+   "biopsy_confirmed": {
+    "patients_photos": 122,
+    "photo": {
+     "accuracy": 0.8197,
+     "auc": 0.8233,
+     "cancer_found": 0.931,
+     "cancer_free_cleared": 0.5429
+    },
+    "photo_and_answers": {
+     "accuracy": 0.8361,
+     "auc": 0.8693,
+     "cancer_found": 0.908,
+     "cancer_free_cleared": 0.6571
+    }
+   },
+   "not_biopsied": {
+    "patients_photos": 107,
+    "photo": {
+     "accuracy": 0.7383,
+     "auc": null,
+     "cancer_found": null,
+     "cancer_free_cleared": 0.7383
+    },
+    "photo_and_answers": {
+     "accuracy": 0.8224,
+     "auc": null,
+     "cancer_found": null,
+     "cancer_free_cleared": 0.8224
+    }
+   }
+  }
  }
 }
