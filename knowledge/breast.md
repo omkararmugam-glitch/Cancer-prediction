@@ -3,6 +3,7 @@ module: breast
 title: Breast masses on ultrasound (benign, malignant, normal)
 reviewed_by: ""  # a doctor fills this in after review, e.g. "Dr A. Kumar (oncologist), 2027-01-10"
 sources:
+  - NHS – Breast cancer in women, symptoms: https://www.nhs.uk/conditions/breast-cancer/symptoms/
   - National Cancer Institute – Benign and precancerous breast lumps and conditions: https://www.cancer.gov/types/breast/causes-risk-factors/benign-breast-lumps
   - American Cancer Society – Non-cancerous breast conditions: https://www.cancer.org/cancer/types/breast-cancer/non-cancerous-breast-conditions.html
   - Mayo Clinic – Suspicious breast lumps: https://www.mayoclinic.org/diseases-conditions/suspicious-breast-lumps/symptoms-causes/syc-20352786
@@ -24,6 +25,10 @@ Most breast lumps are not cancer. Common benign findings are fibroadenomas (smoo
 ## Normal breast ultrasound
 Tags: normal
 A "normal" result means no mass was detected in this image. Continue routine breast awareness and screening appropriate to your age and risk (the US Preventive Services Task Force, 2024, advises a mammogram every 2 years from age 40 to 74 for women at average risk; national programmes differ, so ask your doctor), and see a doctor about any new lump, skin dimpling, nipple change, discharge or persistent pain, even after a normal scan.
+
+## Breast cancer: symptoms to watch for
+Tags: malignant benign normal symptoms warning
+See a doctor for: a lump or swelling in the breast, chest or armpit; a change in the size or shape of a breast; dimpling of the skin (it may look like orange peel) or a change in its colour; a nipple that turns inwards, or a rash on or around it; or discharge from the nipple, sometimes with blood, when you are not pregnant or breastfeeding. Pain alone is not usually a symptom of breast cancer. These changes are often caused by something other than cancer, but only a check-up can tell.
 
 ## Breast mass: recommended next steps
 Tags: malignant benign recommendation next steps diagnosis treatment

@@ -564,29 +564,39 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
 
 - **Knowledge base:** `knowledge/*.md`, one curated file per cancer type, written from NCI, American Cancer
   Society, Mayo Clinic, NIDDK, AAD and NHS pages (listed at the top of each file and shown with every answer).
-- **Retrieval: hybrid + corrective RAG**, all free and on CPU:
-  1. *Hybrid search*: BM25 keyword search, semantic search with
-     [WordLlama](https://github.com/dleemiller/WordLlama) embeddings (a 16 MB model that ships inside the pip
-     package, so nothing is downloaded), and metadata ranking (predicted class, kind of question: causes, care,
-     doctor…). The three rankings are merged with reciprocal rank fusion (RRF).
-  2. *Corrective step*: every passage is graded for relevance (meaning similarity plus keyword overlap);
-     weak ones are dropped, and if nothing passes the assistant says the answer isn't in the knowledge base
-     instead of guessing. Passages written for a different class (e.g. "no tumor" when you ask about glioma)
-     are filtered out.
+- **Retrieval**, all free, offline and on CPU:
+  1. *Reading model*: a small cross-encoder ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2), 45 MB,
+     Apache-2.0, run by `reranker.py` in plain PyTorch) reads the question together with every passage of the module and scores how well the
+     passage answers it. The predicted class, the kind of question (causes, care, doctor…) and the similarity in meaning
+     ([WordLlama](https://github.com/dleemiller/WordLlama)) add to the score. Without the model file the app falls back to BM25 + WordLlama + metadata.
+  2. *Right text for the result*: passages written for a different class are left out, general questions such as "Why does this happen?" get the
+     same text as the panel under the result, and a harmless result never gets the causes or treatment of cancer as its explanation.
+     Off-topic questions are refused.
   3. `python tests/rag_eval.py --all` scores retrieval on 30 tuning questions and on two held-out sets that
      were never used for tuning (15, plus 30 written in Dec 2026): hit@1, Recall@3, MRR, off-topic refusal and
-     answer support. Results are saved in `models/rag_eval.json`: tuning: hit@1 100%, Recall@3 100%, MRR 1.00; held-out (15): hit@1 93%, Recall@3 100%, MRR 0.97; held-out 2 (30): hit@1 80%, Recall@3 97%, MRR 0.88; off-topic questions refused 100%.
-  4. *Answer checking*: each sentence of an AI-written answer is compared with the passages it cites (word
-     overlap or WordLlama similarity); unsupported sentences are listed under the answer. Passages are ordered
-     with the best first and the second-best last, because models read the middle of a prompt worst
-     ([MedRAG/MIRAGE](https://arxiv.org/html/2402.13178v2)).
+     answer support. Results are saved in `models/rag_eval.json`: tuning: hit@1 97%, Recall@3 100%, MRR 0.98; held-out (15): hit@1 93%, Recall@3 100%, MRR 0.97; held-out 2 (30): hit@1 77%, Recall@3 97%, MRR 0.86; off-topic questions refused 100%.
+  4. *Answer checking*: each sentence of an AI-written answer is compared with the passages (word overlap, WordLlama similarity, and every number must
+     stand in the passages); sentences that are not backed are listed under the answer. It caught 19 of 20 invented claims, but it cannot see a sentence
+     that turns a passage around ("most are benign" instead of "some are benign").
+- **Are the answers right?** (`tests/rag_answers.py`, Jan 2, 2027: questions in patients' words, each with the fact a right answer must contain; AI answers were also read)
+
+  | Engine | 80 questions (every 2nd one for Gemini and Groq) | 40 kept aside until after the fixes (every 2nd one for Gemini and Groq) | Declined when the text does not cover it |
+  |---|---|---|---|
+  | Free, knowledge base only | 60 before, **74 of 80** now | 19 before, **34 of 40** on the first run (36 after one more fix) | shows the closest passage |
+  | Groq, GPT-OSS 120B | **40 of 40** | **19 of 20** | 20 of 20 |
+  | Google Gemini, mostly 3.1 Flash-Lite | **37 of 37** answered | **10 of 10** answered | 9 of 9 answered |
+  | Ollama, Llama 3.2 (3B) | **75 of 80** | not run | 10 of 10 |
+
+  The free Gemini quota ran out during the test (24 of 80 requests got no answer, counting the uncovered questions). "Right" means the key fact is there and nothing contradicts it: Groq also added
+  background that is true but not in our sources, and one unsupported remark ("only a minority require chemotherapy"), so AI answers are now told to
+  be short. Llama 3.2 made two misleading mistakes ("most solid kidney tumors are benign", "there is no test without the camera"): prefer Gemini or Groq.
 - **Answer engines** (pick one in the sidebar):
 
   | Engine | Cost | Setup |
   |---|---|---|
   | Knowledge base only | Free, no key | Nothing. Shows the single best-matching passage, with sources. |
   | Google Gemini | Free API key | Sign in at https://aistudio.google.com/apikey with a Google account, click **Create API key**, copy it. |
-  | Groq (Llama 3.3 70B) | Free API key | Sign up at https://console.groq.com/keys, click **Create API Key**, copy it. |
+  | Groq (GPT-OSS 120B, open model) | Free API key | Sign up at https://console.groq.com/keys, click **Create API Key**, copy it. |
   | Ollama | Free, runs locally | Install from https://ollama.com, run `ollama pull llama3.2`, keep Ollama open, then run the app on the same computer. Does not work on Streamlit Cloud. |
   | Claude (Anthropic) | Paid | Key from https://console.anthropic.com. |
 
@@ -594,15 +604,19 @@ An **Ask the assistant** tab answers follow-up questions in a chat.
   **Settings → Secrets** and add `GEMINI_API_KEY = "..."` (or `GROQ_API_KEY`, `ANTHROPIC_API_KEY`); locally,
   put the same line in `.streamlit/secrets.toml` (never commit that file). The app then picks that engine by
   default. Optional overrides: `GEMINI_MODEL`, `GROQ_MODEL`, `OLLAMA_MODEL`, `OLLAMA_HOST`.
-  The AI engines answer only from the retrieved passages, with [n] citations; if one fails (bad key, rate
-  limit), the app falls back to the free knowledge-base answer. Free tiers have daily limits.
+  The AI engines read the whole text of the module (about 1,000 words), best passages first, and answer only from it, with [n] citations.
+  Services switch models off every few months, so the app asks Gemini and Groq which models the key can use and tries up to three
+  (`tests/rag_engines.py` replays wrong keys, retired models, busy services, used-up quotas and cut-off answers). If all fail, the
+  app falls back to the free knowledge-base answer. Free tiers have daily limits.
 - To extend it, edit or add Markdown files in `knowledge/` (keep the `module:`, `sources:` header and `Tags:` lines).
-- **Fresh question test** (`tests/rag_fresh_questions.py`, 31 new questions written in patients' words, 5 off-topic):
+- **Crisis and emergency messages:** words about suicide or self-harm get a fixed message with helplines (Tele-MANAS 14416 in India), never an AI text;
+  danger signs put the urgent-care passage first.
+- **Fresh question test of Dec 2026** (`tests/rag_fresh_questions.py`, 31 new questions written in patients' words, 5 off-topic):
   the right section came first for 18 of 26 and was in the top 3 for 25 of 26; 3 of 5 off-topic questions were
   refused. Two fixes followed (everyday words like "eat" or "work" no longer count as a medical match; urgent
   phrases such as "just had a seizure" or "can't breathe" put the urgent-care section first). After them: 20/26
-  first, 25/26 top 3, 5/5 refused, with no loss on the older test sets. This set shaped those fixes, so it is no
-  longer an unseen test. Remaining miss: "will I need my whole kidney removed".
+  first, 25/26 top 3, 5/5 refused, with no loss on the older test sets; with the reading model of Jan 2027: 25/26 first, 26/26 top 3, 5/5 refused. This set shaped those fixes, so it is no
+  longer an unseen test.
 - **Medical review.** Each file has a `reviewed_by:` line. Until a doctor fills it in (e.g.
   `reviewed_by: "Dr A. Kumar (oncologist), 2027-01-10"`), the app says under every answer that the text was checked
   against its sources but not yet signed off by a doctor. The project keeps a section-by-section review checklist for the doctor.
