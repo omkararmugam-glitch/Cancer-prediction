@@ -2,8 +2,8 @@
  "summary": {
   "questions": 31,
   "on_topic": 26,
-  "top1": 20,
-  "top3": 25,
+  "top1": 25,
+  "top3": 26,
   "off_topic": 5,
   "refused": 5
  },
@@ -20,16 +20,16 @@
    "module": "brain",
    "question": "my scan says glioma, will my children get it too?",
    "expected": "Glioma: causes and risk factors",
-   "top": "Glioma: what it is",
-   "top1": false,
+   "top": "Glioma: causes and risk factors",
+   "top1": true,
    "top3": true
   },
   {
    "module": "brain",
    "question": "can a pituitary tumour affect my eyesight",
    "expected": "Brain tumor symptoms",
-   "top": "Pituitary tumor: what it is and why it happens",
-   "top1": false,
+   "top": "Brain tumor symptoms to watch for",
+   "top1": true,
    "top3": true
   },
   {
@@ -44,8 +44,8 @@
    "module": "skin",
    "question": "how soon should I see a skin doctor",
    "expected": "Skin cancer: recommended next steps",
-   "top": "Skin cancer: which specialist to consult",
-   "top1": false,
+   "top": "Skin cancer: recommended next steps",
+   "top1": true,
    "top3": true
   },
   {
@@ -140,9 +140,9 @@
    "module": "kidney",
    "question": "will I need my whole kidney removed",
    "expected": "Kidney tumor: symptoms and next steps",
-   "top": "Kidney tumor: what it means",
+   "top": "Kidney: general care",
    "top1": false,
-   "top3": false
+   "top3": true
   },
   {
    "module": "colon_histo",
@@ -164,8 +164,8 @@
    "module": "lung_histo",
    "question": "is squamous lung cancer caused by smoking",
    "expected": "Squamous cell carcinoma of the lung",
-   "top": "Lung cancer: causes and risk factors",
-   "top1": false,
+   "top": "Squamous cell carcinoma of the lung",
+   "top1": true,
    "top3": true
   },
   {
@@ -180,8 +180,8 @@
    "module": "oral",
    "question": "I chew gutka, is that why I have a white patch",
    "expected": "Pre-cancerous oral lesions",
-   "top": "Oral cancer: causes and risk factors",
-   "top1": false,
+   "top": "Pre-cancerous oral lesions: what they are",
+   "top1": true,
    "top3": true
   },
   {

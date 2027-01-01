@@ -370,9 +370,9 @@ def show_explanation(pred, n, prob, unsure=False):
                 try:
                     ans = rag.generate(engine, q, used, f"{mod['title']}: {pred}", key=llm_key)
                     st.markdown(ans)
-                    support_note(ans, used)
+                    support_note(ans, used, q)
                 except Exception as e:
-                    st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). The knowledge base is shown below.")
+                    st.warning(f"{rag.why_failed(e)} The knowledge base is shown below.")
         for label, c in sections:
             st.markdown(f"**{label}**")
             st.markdown(c.text)
@@ -383,9 +383,9 @@ def show_explanation(pred, n, prob, unsure=False):
                        "Medical review: written from the sources above and checked against them, but not yet signed off by a doctor.")
         st.info(rag.DISCLAIMER, icon="ℹ️")
 
-def support_note(answer, hits):
+def support_note(answer, hits, asked=""):
     """Under an LLM answer: how much of it the cited passages back up (rag.check_answer)."""
-    chk = rag.check_answer(answer, hits, kb.emb)
+    chk = rag.check_answer(answer, hits, kb.emb, context=asked)
     weak = [x for x, ok in chk["sentences"] if not ok]
     if chk["bad_citations"]:
         weak.append(f"cites passage(s) {chk['bad_citations']} that were not given to it")
@@ -696,9 +696,9 @@ with tab_chat:
     if question:
         with st.chat_message("user"):
             st.markdown(question)
-        hits = kb.search(question, key, last)
+        hits = (kb.context if use_llm else kb.search)(question, key, last)  # an AI engine reads the whole module, best passages first
         with st.chat_message("assistant"):
-            answer = None
+            answer = None if last else kb.ask_which(question, key); hits = [] if answer else hits
             if use_llm and hits:
                 with st.spinner("Thinking… free AI tiers can take up to a minute."):
                     try:
@@ -706,14 +706,14 @@ with tab_chat:
                         answer = rag.generate(engine, question, hits, f"{mod['title']}: {detail}" if last else None,
                                               history, llm_key)
                     except Exception as e:
-                        st.warning(f"The AI engine is unavailable ({type(e).__name__}: {str(e)[:120]}). "
-                                   "Answering from the knowledge base.")
-            llm_answered = answer is not None
-            answer = answer or rag.extractive_answer(hits)
+                        st.warning(f"{rag.why_failed(e)} Answering from the knowledge base.")
+            distress = bool(rag.DISTRESS.search(question)); llm_answered = answer is not None and bool(hits) and not distress
+            if answer is None:
+                hits = kb.search(question, key, last); answer = rag.generate("", question, hits)
             st.markdown(answer)
             if llm_answered:
-                support_note(answer, hits)
-            src = rag.sources_md(hits)
+                support_note(answer, hits, question)
+            src = "" if distress else rag.sources_md(hits, answer)
             if src:
                 with st.expander("Sources", expanded=False):
                     st.markdown(src)
