@@ -24,5 +24,55 @@
   "train": 500,
   "val": 150,
   "test": 150
+ },
+ "test_images_refused_by_module": {
+  "brain": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0,
+   "refused_now": 0.0,
+   "own_cutoff": 63.34
+  },
+  "skin": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0333,
+   "refused_now": 0.0133,
+   "own_cutoff": 71.59
+  },
+  "breast": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0033,
+   "refused_now": 0.0033,
+   "own_cutoff": 63.34
+  },
+  "lung": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0,
+   "refused_now": 0.0,
+   "own_cutoff": 63.34
+  },
+  "kidney": {
+   "images": 300,
+   "refused_shared_cutoff": 0.01,
+   "refused_now": 0.01,
+   "own_cutoff": 63.34
+  },
+  "lung_histo": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0367,
+   "refused_now": 0.0367,
+   "own_cutoff": 63.34
+  },
+  "colon_histo": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0033,
+   "refused_now": 0.0033,
+   "own_cutoff": 63.34
+  },
+  "oral": {
+   "images": 300,
+   "refused_shared_cutoff": 0.0633,
+   "refused_now": 0.0133,
+   "own_cutoff": 75.55
+  }
  }
 }

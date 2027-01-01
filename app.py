@@ -103,7 +103,7 @@ def read_image(key, digest, _img, tta, check):
     if zoom is not None:
         seen, boxes = zoom.read([_img]); mp = zoom.blend(mp, seen[0]); seen = seen[0]
         box = boxes[0] if boxes else None
-    return {"refused": None, "members": mp, "seen": seen, "box": box}
+    return {"refused": None, "members": mp, "seen": seen, "box": box, "unusual": bool(chk and chk["unusual"])}
 
 
 def heatmap(key, img, i, seen):
@@ -560,6 +560,9 @@ def show_one(name, img, n, answers):
             if alone[1] >= thresh > risk:
                 st.warning("**The photo alone looked suspicious**, and the answers lowered the result. Some skin cancers cause no symptoms, "
                            "so still show this spot to a doctor.", icon="👩‍⚕️")
+        if res["unusual"]:
+            st.warning("This image is the right kind, but it looks different from most training images (light, angle or zoom). "
+                       "The answer is less reliable. A sharp close-up in good light works best.", icon="📷")
         if min(img.size) < 64:
             st.warning("This image is very small, so the prediction is unreliable. Upload the original scan or photo.", icon="🔍")
     finish(n, name, img, cam_img, similar_cases(net, img), probs, risk, thresh, unsure, why, note)

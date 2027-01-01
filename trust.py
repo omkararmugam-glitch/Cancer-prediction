@@ -106,9 +106,12 @@ class Gate:
         logits = self.coef @ z + self.intercept
         pr = np.exp(logits - logits.max()); pr /= pr.sum()
         d = np.sqrt(min(float((z - m) @ self.prec @ (z - m)) for m in self.means))
-        k = int(pr.argmax())
-        return {"module": self.keys[k], "module_prob": float(pr[k]), "distance": float(d), "cutoff": float(self.cut),
-                "unfamiliar": bool(d > float(self.cut))}
+        k = int(pr.argmax()); cut = float(self.cut)
+        # Mouth and skin photos vary far more than scans, so the shared cut-off turned 6-7% of real ones away. When the kind of image is
+        # beyond doubt, the module's own cut-off counts; such an image is analysed with a caution ("unusual").
+        unusual = bool(cut < d <= float(self.own_cuts[k]) and pr[k] >= 0.99)
+        return {"module": self.keys[k], "module_prob": float(pr[k]), "distance": float(d), "cutoff": cut,
+                "unfamiliar": bool(d > cut and not unusual), "unusual": unusual}
 
 
 class Cases:
