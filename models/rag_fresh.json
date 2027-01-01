@@ -3,7 +3,7 @@
   "questions": 31,
   "on_topic": 26,
   "top1": 25,
-  "top3": 26,
+  "top3": 25,
   "off_topic": 5,
   "refused": 5
  },
@@ -142,7 +142,7 @@
    "expected": "Kidney tumor: symptoms and next steps",
    "top": "Kidney: general care",
    "top1": false,
-   "top3": true
+   "top3": false
   },
   {
    "module": "colon_histo",

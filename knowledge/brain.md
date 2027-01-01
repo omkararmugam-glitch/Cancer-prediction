@@ -9,6 +9,7 @@ sources:
   - Mayo Clinic – Pituitary tumors: https://www.mayoclinic.org/diseases-conditions/pituitary-tumors/symptoms-causes/syc-20350548
   - American Cancer Society – Adult brain tumor causes and risk factors: https://www.cancer.org/cancer/types/brain-spinal-cord-tumors-adults/causes-risks-prevention.html
   - National Cancer Institute – Adult CNS tumors treatment: https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq
+  - National Cancer Institute, SEER – Brain and other nervous system cancer survival: https://seer.cancer.gov/statfacts/html/brain.html
 ---
 ## Glioma: what it is
 Tags: glioma
@@ -38,9 +39,17 @@ Symptoms depend on the tumor's size and location: new or worsening headaches (of
 Tags: glioma meningioma pituitary recommendation next steps diagnosis treatment
 An AI result on one MRI slice is not a diagnosis. Next steps usually include: a full review of all MRI sequences by a neuroradiologist, an MRI with contrast if not already done, a neurological exam and, for suspected pituitary tumors, blood tests of hormone levels and a vision (visual field) test. Gliomas usually need a biopsy or surgery to confirm the type. Treatment options depend on type and grade and include watchful waiting with repeat MRI (common for small meningiomas), surgery, radiotherapy, chemotherapy (for example temozolomide for some gliomas) and, for pituitary tumors, medicines (such as cabergoline for prolactinomas).
 
+## Brain tumor: outlook and chance of cure
+Tags: glioma meningioma pituitary cure survival outlook prognosis
+It depends on the type. Most meningiomas and almost all pituitary tumors are benign (not cancer), and a grade 1 meningioma may be removed completely by surgery. Gliomas range from slow-growing to fast-growing. The fastest, grade 4, usually cannot be removed completely; surgery then takes out as much as possible with the least damage to the healthy brain, and radiotherapy and chemotherapy may follow. For cancers of the brain and nervous system together, the 5-year relative survival is 32.9% (people diagnosed 2016–2022); this does not describe benign tumors. These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
+
 ## Brain tumor: self-care and living with it
 Tags: glioma meningioma pituitary care lifestyle
 Keep a symptom diary (headaches, seizures, vision changes) to share with your doctor. If you have had a seizure, do not drive until your doctor says it is safe, and avoid swimming or working at heights alone. Take anti-seizure or steroid medicines exactly as prescribed and do not stop them suddenly. Rest when tired, stay as active as you comfortably can, and ask about rehabilitation (physiotherapy, speech or occupational therapy) after treatment. Support groups and counselling help many patients and families.
+
+## Brain tumor: can it be prevented?
+Tags: glioma meningioma pituitary prevention
+There is no known way to prevent most brain tumors. Apart from radiation to the head, no lifestyle or environmental risk factors are known. Doctors therefore keep radiation to the head as low as they can and order X-rays and CT scans only when they are clearly needed.
 
 ## Brain tumor: which specialist to consult
 Tags: glioma meningioma pituitary specialist doctor consult

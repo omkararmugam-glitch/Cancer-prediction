@@ -158,7 +158,7 @@ def support_note(answer, hits, asked=""):
             for w in weak:
                 st.markdown(f"- {w}")
     elif chk["sentences"]:
-        st.caption(f":material/check: All {len(chk['sentences'])} statements are backed by the cited sources.")
+        st.caption(f":material/check: All {len(chk['sentences'])} statements are backed by our medical text.")
 
 
 def patient_information(r, key, expanded=False):

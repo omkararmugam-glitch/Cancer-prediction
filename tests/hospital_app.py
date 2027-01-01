@@ -58,7 +58,7 @@ for role in MAY:
     for page in pages:
         go(a, page); fine(a, f"{role}: {page}"); titles.add(a.title[0].value)
     check(f"{role}: every page has its own title", len(titles) == len(pages), titles)
-    check(f"{role}: menu fits the role", ("scan" in pages) == ("scan" in MAY[role]) and ("review" in pages) == ("results" in MAY[role]) and ("settings" in pages) == ("assistant" in MAY[role]), pages)
+    check(f"{role}: menu fits the role", ("scan" in pages) == ("scan" in MAY[role]) and ("review" in pages) == ("results" in MAY[role]) and ("settings" in pages) == ("settings" in MAY[role]), pages)
     if role == "Reception":
         go(a, "patients"); a.session_state["patient"] = 16; a.run(); check("reception sees no medical result", "Glioma" not in text(a) and "Suspicious" not in text(a), text(a)[:300])
 
@@ -73,6 +73,35 @@ sign().click().run(); check("signing needs a decision", "Choose a decision" in t
 [r for r in a.radio if r.key.startswith("dec_17")][0].set_value("Agree with the AI"); [t for t in a.text_input if t.key.startswith("dia_17")][0].set_value("Glioma *x* [a](http://b)")
 sign().click().run(); fine(a, "signed"); check("typed text is not turned into a link", "[a](http" not in text(a) and "\\[a\\]" in text(a))
 check("waiting list is shorter", "Review list (6)" in [p.title for p in menu(a).values()], [p.title for p in menu(a).values()])
+
+# ------------------------------------------------ assistant: one chat for records, help and medical questions
+import rag  # noqa: E402
+
+sent = []
+
+
+def fake_ai(question, hits, prediction, history=None, key=None):
+    sent.append(" ".join([question, prediction or "", *(m["content"] for m in history or [])])); return "Radiotherapy can cause fatigue [1]."
+
+
+def tell(a, words):
+    a.chat_input[0].set_value(words).run(); fine(a, f"assistant: {words}")
+    return a.session_state["chats"][(a.session_state["user"]["role"], a.session_state["about"] if "about" in a.session_state and a.session_state["user"]["role"] != "Reception" else None)]["log"][-1]
+
+
+rag.PROVIDERS["ollama"] = fake_ai; go(a, "assistant"); fine(a, "assistant opens"); button(a, "sugg_Who should I see first?").click().run(); fine(a, "assistant: a suggestion"); check("the most urgent patient", "Imran Shaikh" in text(a), text(a)[-300:])
+m = tell(a, "show meera nair"); check("patient card with buttons", [x[0] for x in m["links"]] == ["Open the scan", "Open patient", "Ask about this scan"], m)
+m = tell(a, "what are the symptoms"); check("the chat knows who was meant", "Breast cancer: symptoms" in m["content"], m["content"][:80]); m = tell(a, "and can it be cured?"); check("follow-up question", "outlook" in m["content"], m["content"][:80])
+m = tell(a, "how do i <b>register</b> [a](http://x) patient"); check("typed text is not turned into a link in the chat", "[a](http" not in text(a))
+button(a, f"link_{len(a.session_state['chats'][('Doctor', None)]['log']) - 1}_Open Patients").click().run(); check("a button opens the page", a.title[0].value == "Patients", a.title[0].value)
+a.session_state["about"] = 14; go(a, "assistant"); fine(a, "assistant about a scan"); m = tell(a, "is this cancer?"); check("about the scan on screen", "82.0%" in m["content"], m["content"][:120])
+engine_box = lambda: [s for s in a.selectbox if s.key == "w_engine_chat"][0]  # noqa: E731
+engine_box().select("Ollama (free, runs on your computer)").run(); m = tell(a, "does Imran lose his hair from radiotherapy, call 98765 43210"); check("an AI writes the answer", m.get("written") and sent, m)
+check("no name, number or record is sent to the AI", sent and not any(w in sent[-1] for w in ("Imran", "Shaikh", "98765", "82.0%", "Smoker")), sent[-1:]); check("the closing line is shown once, at the top", "Not medical advice" not in m["content"])
+rag.PROVIDERS["ollama"] = lambda *x, **k: 1 / 0; m = tell(a, "what are the side effects of chemotherapy"); check("a failing AI falls back to the medical text", m["error"] and "fatigue" in m["content"], m)
+engine_box().select(next(iter(rag.ENGINES))).run(); [s for s in a.selectbox if s.key == "demo_role"][0].select("Reception").run(); go(a, "assistant"); fine(a, "reception: assistant"); check("reception gets a fresh chat without the scan", "Imran" not in text(a) and "Malignant" not in text(a), text(a)[:300])
+m = tell(a, "show imran shaikh"); check("reception sees no result in the chat", "Chest medicine" in m["content"] and "Malignant" not in m["content"] and "Smoker" not in m["content"], m["content"])
+[s for s in a.selectbox if s.key == "demo_role"][0].select("Doctor").run()
 
 # ------------------------------------------------ PDF of a signed, an unsigned and a refuted scan
 import pypdfium2  # noqa: E402

@@ -1,0 +1,206 @@
+{
+"waiting": [
+"scans are still pending review by me today.",
+"How many scans are currently waiting for review by a medical professional?",
+"Are there any scans that need to be reviewed by a specialist before they can be released to the patient?",
+"Can the system provide a list of all pending scans, including those waiting for a doctor's signature?",
+"How many scans are overdue for review, according to our hospital's policy?",
+"Are there any scans that have been flagged for review by the radiology department?",
+"Can the system generate a report on the number of scans that require a doctor's signature"
+],
+"first": [
+"Can you tell me which scan needs to be checked first?",
+"Which patient is waiting for a scan and needs my attention?",
+"What's the most urgent case that needs my help today?",
+"Can you let me know who needs to be seen first?",
+"Which waiting scan do I need to prioritize?",
+"Do you know who is waiting for a scan and needs help?",
+"Which case needs my attention ASAP?"
+],
+"visits": [
+"Can you tell me the appointments booked for today?",
+"What appointments are scheduled for this morning?",
+"How many appointments are booked for the rest of the week?",
+"What are the appointments for the day after tomorrow?",
+"Can you show me the appointments for tomorrow, please?",
+"Are there any appointments scheduled for Thursday this week?",
+"How many appointments do we have for the entire week?",
+"How many patients are due for follow-up appointments today?"
+],
+"totals": [
+"How many patients are currently registered?",
+"Can you tell me how many patients were admitted today?",
+"What is the total number of patients seen this week?",
+"Can you tell me how many scans were done yesterday?",
+"Can you give me a breakdown of today's admissions?"
+],
+"suspicious": [
+"Can you provide a list of all scans that were marked as suspicious for cancer by the AI system?",
+"Were there any scans that were flagged as suspicious but ultimately did not require further investigation?"
+],
+"howto_patient": [
+"Where is the patient registration button in the software?",
+"Can you tell me how to start the new patient process?",
+"How do I access the registration section of the software?",
+"What's the procedure for adding a new patient record?",
+"Where do I find the patient info section to fill out?",
+"Can you show me the exact steps to register a patient?"
+],
+"howto_scan": [
+"Where do I upload MRI images for the AI assistant?",
+"Can you point me to the correct folder for CT scans?",
+"I need to upload a photo of a medical device.",
+"What's the procedure for uploading DICOM files to the system?",
+"Where should I store medical images for the AI analysis?",
+"Can you show me where to upload X-ray images online?"
+],
+"howto_sign": [
+"How does the doctor confirm or sign a report in the system?",
+"Can you tell me about the approval process for a doctor's notes?",
+"How does the doctor finalize a report in the software we use?",
+"What is the process for a doctor to review and approve a report?",
+"Can you explain how a doctor signs off on a patient's file?",
+"How does a doctor complete and submit a report for review?",
+"What is the doctor's role in reviewing and finalizing a report online?"
+],
+"howto_report": [
+"How do I download the PDF report from the chat?",
+"Can you guide us on how to download the PDF report to our computers?",
+"How do we share this report with the doctor's office via email?",
+"What is the best way to send the report to a colleague at a different hospital?",
+"Can you explain the steps to print the report on our in-house printer?",
+"How do we make a copy of the report for a meeting with our team?",
+"Can you show us how to export the report to a presentation software?"
+],
+"howto_visit": [
+"Can someone tell me how to book a patient's appointment online?",
+"How do I arrange a visit for a new patient in the system?",
+"Can I book an appointment for a patient without logging in first?",
+"Is there a tutorial or guide on booking appointments in the software?",
+"How do I enter a patient's details to book an appointment?",
+"Can I book an appointment for a patient who hasn't had one before?",
+"Is there a way to automatically generate appointments for new patients?"
+],
+"quality": [
+"Is the AI assistant I use for patient info accurate most of the time?",
+"What is the error rate of the AI in our hospital setting?",
+"Does the AI provide reliable test results for lab work and meds?",
+"How often does the AI make mistakes with patient medication?",
+"Is the AI assistant trained to recognize and correct its own errors?",
+"Can I get a report on the AI's performance accuracy each month?",
+"How can I trust the AI's information when I'm making critical decisions?",
+"Do you have a way to verify the accuracy of the AI's cancer detection results?"
+],
+"s_result": [
+"Can you explain the lung issue I'm seeing on the scan?",
+"What's the verdict on the liver problems in the latest scan?",
+"Can you tell me about the tumor you found in the scan?",
+"What's the status on the kidney damage I saw in the last image?",
+"Can you walk me through the findings on the chest X-ray?",
+"Is the AI picking up any signs of infection in the blood vessels?",
+"Can you explain the enlarged spleen I'm seeing on the scan?"
+],
+"s_sure": [
+"Is the confidence level for this diagnosis within 95% of the clinical guidelines?",
+"Can you assess the likelihood of this scan result being accurate?",
+"How certain can we be that this finding is not an anomaly?",
+"Can we quantify the uncertainty of this scan result in a probability value?"
+],
+"s_map": [
+"What does the red area in the heatmap mean?",
+"Can you explain the red zone in the scan?",
+"What's causing the red spot in this scan image?",
+"Is the red part of the scan a blood vessel?",
+"How does the red color relate to the scan data?",
+"What's the significance of the red region in the heatmap?",
+"Is the red part of the scan a sign of something serious?"
+],
+"s_cancer": [
+"Are there any concerns about the tumor growth right now?",
+"Is the scan showing any suspicious cell growth at all?"
+],
+"s_summary": [
+"Is the patient currently under 18 years of age?",
+"What are the patient's current allergies and medical conditions?",
+"What symptoms is the patient currently experiencing?",
+"Does the patient have a history of any recent illnesses or hospitalizations?"
+],
+"s_doctor": [
+"Is the doctor's decision on the scan available in the system?",
+"Was the scan signed off by a doctor before it was sent to us?",
+"Can you check if the doctor has added any comments or notes to the scan?",
+"Is the scan marked as 'completed' by the doctor in the system?",
+"Has the doctor flagged this scan as requiring further review or action?",
+"Does the doctor think the scan shows any abnormal cell growth?"
+],
+"s_earlier": [
+"Does this patient have any older scans I can review?",
+"Can you check the system for previous scans on this patient?",
+"I'd like to see if there have been any changes in this patient.",
+"Have we done a CT scan on this patient before?",
+"Are there any prior scans I can look at before the current one?",
+"Can you check if there were any changes to this patient's scan?",
+"Did we do a CT scan on this patient previously today?"
+],
+"other": [
+"What is the current status of all admissions and discharges?",
+"Are there any on-going surgical procedures scheduled for today?",
+"What is the current list of patients in the ICU?",
+"What are the current wait times for lab results and radiology tests?",
+"Have there been any code blue or emergency situations reported today?",
+"Are there any patient transfers or transports planned for today?",
+"What is the current status of our supply inventory and medication stock?",
+"What is the status of the new equipment installation today?",
+"Did the lab results come in on schedule?",
+"Have all staff received the hospital's new safety protocols?",
+"Are the wards fully stocked with necessary supplies?",
+"How many patients have been discharged today?",
+"Is the patient currently taking any prescribed medications?",
+"Has the patient undergone any recent medical procedures or surgeries?",
+"What are the patient's current vital signs, including blood pressure, temperature, and oxygen saturation?"
+],
+"medical": [
+"What are the best foods for people with kidney problems?",
+"Can I smoke if I have kidney disease?",
+"How much water should I drink if I have kidney stones?",
+"Is it safe to exercise with kidney failure?",
+"Can I still eat meat if I have kidney problems?",
+"Will I be able to work if I have kidney disease?",
+"What are the common side effects of dialysis?",
+"Is breast cancer more common in women with a family history?",
+"Can genetics play a role in the development of breast cancer?",
+"Are certain genes more likely to increase the risk of breast cancer?",
+"Can breast cancer be caused by radiation exposure?",
+"Is there a link between hormonal changes and breast cancer risk?",
+"Do certain foods or lifestyle choices increase the risk of breast cancer?",
+"Can breast cancer be caused by certain medical conditions or viruses?",
+"Can I see a dentist for tooth pain?",
+"Is a dental X-ray necessary for toothache?",
+"Do I need a mouthwash test to check for gum disease?",
+"What are the symptoms of a mouth infection?",
+"Can a root canal be done without a general anesthetic?",
+"Should I get a CT scan to look at my jaw?",
+"Do I need to see an oral surgeon for a mouth tumor?",
+"Is lung cancer curable?",
+"Can it be treated at an early stage?",
+"How many stages does lung cancer have?",
+"What is the survival rate for lung cancer patients?",
+"Can lung cancer be cured with surgery?",
+"How long does a person live after diagnosis?",
+"Can radiation therapy cure lung cancer?",
+"Can brain cancer be completely cured",
+"Is brain cancer the same as brain tumor",
+"Will brain cancer always come back after treatment",
+"What are the different stages of brain cancer",
+"Will brain cancer affect my daily life more and more",
+"Is brain cancer treatable with just medication",
+"Can brain cancer be prevented naturally",
+"Is it possible to get skin cancer from a bug bite?",
+"I have a mole that's growing and becoming darker",
+"Can you get skin cancer if you have a scar from a burn",
+"What are the warning signs of skin cancer on the face",
+"How likely is it to get skin cancer if you have a history of sunburn",
+"Can skin cancer be spread from one part of the body to another",
+"Can moles with an irregular border be a sign of skin cancer"
+]
+}

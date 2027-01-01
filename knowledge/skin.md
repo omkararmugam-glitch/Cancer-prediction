@@ -8,6 +8,8 @@ sources:
   - American Cancer Society – Basal and squamous cell skin cancer risk factors: https://www.cancer.org/cancer/types/basal-and-squamous-cell-skin-cancer/causes-risks-prevention/risk-factors.html
   - National Cancer Institute – Common moles, dysplastic nevi and melanoma risk: https://www.cancer.gov/types/skin/moles-fact-sheet
   - Mayo Clinic – Melanoma: https://www.mayoclinic.org/diseases-conditions/melanoma/symptoms-causes/syc-20374884
+  - American Cancer Society – Skin cancer quiz: https://www.cancer.org/cancer/types/skin-cancer/skin-cancer-quiz.html
+  - National Cancer Institute, SEER – Melanoma of the skin survival: https://seer.cancer.gov/statfacts/html/melan.html
 ---
 ## Malignant skin lesion: what it means
 Tags: malignant melanoma basal squamous
@@ -28,6 +30,10 @@ Check moles for: A – Asymmetry (one half unlike the other); B – Border that 
 ## Skin cancer: recommended next steps
 Tags: malignant melanoma recommendation next steps diagnosis treatment
 Book a dermatologist appointment soon (within a few weeks; sooner if the lesion is bleeding or changing fast). The dermatologist will examine it with a dermatoscope and usually remove all or part of it for biopsy. If melanoma is confirmed, further steps can include wider excision, sentinel lymph node biopsy and imaging, depending on thickness. Basal and squamous cell cancers are usually cured with surgical removal or other local treatments. Do not try to remove or burn off a suspicious mole yourself.
+
+## Skin cancer: outlook and chance of cure
+Tags: malignant melanoma cure survival outlook prognosis
+Skin cancer can almost always be cured if it is found early, while it is small and has not spread. Most basal cell and squamous cell cancers can be cured. For melanoma, the 5-year relative survival is 100% when it has not spread from the skin, 76% when it has spread nearby and 34% when it has spread to distant organs; 94.7% for all stages together (people diagnosed 2016–2022). These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
 
 ## Skin protection and self-checks
 Tags: malignant benign care prevention sunscreen self-exam

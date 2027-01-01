@@ -9,6 +9,7 @@ sources:
   - National Cancer Institute – Non-small cell lung cancer treatment: https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq
   - US Preventive Services Task Force – Lung cancer screening (2021): https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening
   - Fleischner Society 2017 guidelines for incidental pulmonary nodules (MacMahon et al., Radiology): https://pubmed.ncbi.nlm.nih.gov/28240562/
+  - National Cancer Institute, SEER – Lung and bronchus cancer survival: https://seer.cancer.gov/statfacts/html/lungb.html
 ---
 ## Malignant lung finding: what it means
 Tags: malignant lung cancer CT
@@ -42,8 +43,12 @@ Seek medical care for: a cough that does not go away or changes, coughing up blo
 Tags: malignant adenocarcinoma squamous benign recommendation next steps diagnosis treatment
 Have the full CT reviewed by a radiologist and see a pulmonologist. Depending on the nodule, the next step is a repeat CT after a set interval, a PET-CT scan, or a biopsy (by bronchoscopy, CT-guided needle or surgery). If cancer is confirmed, staging tests and molecular / PD-L1 testing guide treatment, which may include surgery, radiotherapy, chemotherapy, targeted therapy or immunotherapy. A tissue-slide result from an AI model must always be confirmed by a pathologist.
 
+## Lung cancer: outlook and chance of cure
+Tags: malignant adenocarcinoma squamous cure survival outlook prognosis
+Lung cancer can be treated, and the chance of cure is best when it is found early. The 5-year relative survival is 65.5% when the cancer has not left the lung, 38.2% when it has spread to nearby lymph nodes and 10.5% when it has spread to distant organs; 29.5% for all stages together (people diagnosed 2016–2022). Treatment may be surgery, radiotherapy, chemotherapy, targeted therapy or immunotherapy. These are averages from the United States, not a forecast for one person: the outlook also depends on the grade, age, general health and how well treatment works. Ask the treating doctor which stage it is and whether the goal of treatment is cure or control.
+
 ## Lung health: self-care
-Tags: malignant adenocarcinoma squamous benign normal care lifestyle quit smoking
+Tags: malignant adenocarcinoma squamous benign normal care lifestyle quit smoking prevention
 The most important step is to stop smoking and avoid second-hand smoke; ask your doctor about nicotine replacement or medicines that help quitting. Test your home for radon where relevant, use protective equipment at work, and cook with good ventilation or cleaner fuels. Stay physically active, eat a balanced diet, keep vaccinations (flu, pneumococcal, COVID-19) up to date, and keep every follow-up scan appointment.
 
 ## Lung: which specialist to consult

@@ -9,7 +9,7 @@ from hospital.store import ROLES
 
 
 def show():
-    need("assistant"); notices(); head("Settings")
+    need("settings"); notices(); head("Settings")
     tabs = ["Assistant"] + ["Hospital", "Staff", "Activity", "Backup"] * may("admin"); draw = [lambda: engine_choice("set"), hospital, staff, activity, backup]
     for tab, f in zip(st.tabs(tabs), draw):
         with tab:

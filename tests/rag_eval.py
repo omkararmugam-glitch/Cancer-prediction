@@ -119,7 +119,7 @@ HELD_OUT_2 = [
     ("who treats a pituitary tumour", "brain", "Pituitary", "specialist"),
     ("what is melanoma", "skin", "Malignant", "Malignant skin"),
     ("are moles on the back more risky", "skin", "Benign", "ABCDE|causes|self-check"),
-    ("what happens at a skin biopsy", "skin", "Malignant", "next steps"),
+    ("what happens at a skin biopsy", "skin", "Malignant", "next steps|Biopsy: what happens"),
     ("does fair skin raise skin cancer risk", "skin", "Benign", "causes"),
     ("what does a normal breast ultrasound mean", "breast", "Normal", "Normal breast"),
     ("how do I examine my own breasts", "breast", "Normal", "self-care"),

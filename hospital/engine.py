@@ -23,6 +23,14 @@ def knowledge_base():
     return rag.KnowledgeBase()
 
 
+@st.cache_resource(show_spinner=False)
+def intents():
+    """Recognises what people want from the assistant when they word it freely."""
+    from hospital.intents import Intents
+    kb = knowledge_base()
+    return Intents(kb.emb, medical_words=kb.vocab)
+
+
 @st.cache_data
 def model_card(key):
     """Classes, thresholds and test results of a module, without loading its networks."""
